@@ -696,6 +696,11 @@
   .sheet .sbody{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
   .sheet,.sheet .stop,.sheet .sfoot{touch-action:pan-y;overflow-x:hidden}
   .sheet .sbody > *{max-width:100%}
+  /* iPhone : le champ date a une largeur minimale imposée qui dépassait de la fenêtre */
+  input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-align:left;min-height:41px}
+  input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+  input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
+  .sheet .f{min-width:0;max-width:100%}
 </style>
 </head>
 <body>
