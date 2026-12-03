@@ -692,6 +692,10 @@
   .sheet .restbtn{background:#fff}
   .sheet .btn-cancel{background:#e9eaf1}
   .sheet .gbox,.sheet .rangbox{border-color:#e6e7ef;box-shadow:0 1px 2px rgba(21,22,43,.04)}
+  /* le contenu des fenêtres ne défile que verticalement (iPhone : pas de glissement de côté) */
+  .sheet .sbody{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
+  .sheet,.sheet .stop,.sheet .sfoot{touch-action:pan-y;overflow-x:hidden}
+  .sheet .sbody > *{max-width:100%}
 </style>
 </head>
 <body>
