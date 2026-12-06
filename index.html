@@ -723,6 +723,12 @@
   .msbar{flex:1;height:6px;border-radius:3px;background:#f0f0f6;overflow:hidden}
   .msbar b{display:block;height:100%;border-radius:3px}
   .msa{font-size:14px;font-weight:800;min-width:72px;text-align:right}
+  .env.res .body small.rmon{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:1px}
+  .sheet input.money.mon{font-size:20px;padding:7px 34px}
+  .gbox .monf{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .restot{flex-wrap:wrap}
+  .restot small.rprev{flex-basis:100%;display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted)}
+  .restot small.rprev em{font-style:normal;font-weight:800;color:var(--ink);font-size:14px}
 </style>
 </head>
 <body>
@@ -1141,10 +1147,10 @@
       : `<div class="empty"><div class="e">${icon('note',26)}</div>Rien ce mois-ci.<br>Appuyez sur <span class="plusk">${icon('plus',12,3.2)}</span> pour ajouter une ligne.</div>`;
 
     { const tot = resTotals(); const rc = toReclaim(); const all = A.reserves.reduce((s,r)=>s+tot[r.id],0) + rc;
-      document.getElementById('resTotal').innerHTML = (A.reserves.length || rc) ? `<div class="restot"><span>Total sur le livret</span><b>${fmt(all)}</b></div>`
+      document.getElementById('resTotal').innerHTML = (A.reserves.length || rc) ? `<div class="restot"><span>Total sur le livret</span><b>${fmt(all)}</b>${(()=>{ const pm = A.reserves.reduce((t,r)=>t+(r.monthly||0),0); return pm ? `<small class="rprev">Prévu chaque mois<em>${fmt(pm)}</em></small>` : ''; })()}</div>`
         + (rc>0 ? `<div class="reclaim"><div class="rtxt"><span>À reprendre du livret</span><b>${fmt(rc)}</b><small>Achats payés avec vos réserves. Faites un virement du livret vers votre compte, puis appuyez sur le bouton.</small></div><button class="btn-main" id="reclaimBtn">J’ai fait le virement</button></div>` : '') : '';
       document.getElementById('resList').innerHTML = A.reserves.length ? A.reserves.map(r=>`<div class="env res" style="${cvars(r)}" data-res="${r.id}">
-          <div class="em">${r.emoji}</div><div class="body"><b>${esc(r.name)}</b></div><div class="ramt ${tot[r.id]<0?'neg':''}">${fmt(tot[r.id])}</div></div>`).join('')
+          <div class="em">${r.emoji}</div><div class="body"><b>${esc(r.name)}</b>${r.monthly?`<small class="rmon">${fmtS(r.monthly)} / mois</small>`:''}</div><div class="ramt ${tot[r.id]<0?'neg':''}">${fmt(tot[r.id])}</div></div>`).join('')
         : `<div class="list"><div class="empty"><div class="e">${icon('coins',26)}</div>Aucune réserve pour l'instant.</div></div>`; }
     document.getElementById('envHint').style.display = A.envs.length>1 ? '' : 'none';
     document.getElementById('resHint').style.display = A.reserves.length>1 ? '' : 'none';
@@ -1517,7 +1523,8 @@
       <div class="shead"><h3>${isNew?'Nouvelle réserve':'Modifier la réserve'}</h3>${isNew?'':'<button class="trash" id="delTop" aria-label="Supprimer"><span data-i="trash"></span></button>'}</div>
       <div class="f"><label for="iLab">Pour quoi ?</label><input id="iLab" placeholder="ex. Noël, taxe foncière…" value="${r?esc(r.name):''}" maxlength="30"></div>
       ${isNew
-        ? `<div class="f"><label for="iAmt">Déjà dans cette réserve</label><div class="money-wrap"><input id="iAmt" class="money" inputmode="decimal" placeholder="0"></div><div class="help">Ce que cette réserve contient déjà sur votre livret.</div></div>`
+        ? `<div class="f"><label for="iAmt">Déjà dans cette réserve</label><div class="money-wrap"><input id="iAmt" class="money" inputmode="decimal" placeholder="0"></div><div class="help">Ce que cette réserve contient déjà sur votre livret.</div></div>
+           <div class="f"><label for="iMon">Chaque mois, je prévois <span class="opt">(facultatif)</span></label><div class="money-wrap"><input id="iMon" class="money mon" inputmode="decimal" placeholder="0"></div><div class="help">Un simple rappel, rien n'est versé automatiquement.</div></div>`
         : `<div class="f"><div class="gbox"><div class="ghead"><label>Montant</label></div><div class="rescur"><span>Actuellement</span><b>${fmt(cur)}</b></div>
             <label>Corriger la réserve <span class="opt">(facultatif)</span></label>
             <div class="seg" id="adj" style="margin-bottom:8px">
@@ -1525,7 +1532,8 @@
               <button data-v="-1" class="o"><span data-i="minus"></span>Retirer</button>
             </div>
             <div class="money-wrap"><input id="iAmt" class="money" inputmode="decimal" placeholder="0"></div>
-            <div class="help" id="adjHelp"></div></div></div>`}
+            <div class="help" id="adjHelp"></div>
+            <div class="f monf"><label for="iMon">Chaque mois, je prévois <span class="opt">(facultatif)</span></label><div class="money-wrap"><input id="iMon" class="money mon" inputmode="decimal" placeholder="0" value="${r.monthly?toInput(r.monthly):''}"></div><div class="help">Un simple rappel, rien n'est versé automatiquement.</div></div></div></div>`}
       <div class="f"><div class="gbox"><div class="ghead"><label>Apparence</label></div>
         <div class="f"><label>Dessin</label><div class="chipsel" id="emo">${emoList(emoji).map(x=>`<button data-v="${x}" class="${x===emoji?'on':''}" style="font-size:17px;padding:5px 9px">${x}</button>`).join('')}</div></div>
         <div class="f"><label>Couleur</label><div class="chipsel" id="col">${COLORS.map((c,i)=>`<button data-v="${i}" class="${c===color?'on':''}" style="width:32px;height:32px;padding:0;border-radius:50%;background:${c[0]}"></button>`).join('')}</div></div>
@@ -1550,7 +1558,9 @@
       const want = isNew ? typed : cur + adj*typed;
       if (want < 0) return $('#err').textContent = 'Vous ne pouvez pas retirer plus que '+fmt(cur);
       const start = want - moves;   // le total devient exactement celui voulu, sans toucher aux lignes notées
-      const data = { name, emoji, color:color[0], soft:color[1], start };
+      const monRaw = $('#iMon').value.trim(), monthly = monRaw ? parseMoney(monRaw, true) : 0;
+      if (monthly===null) return $('#err').textContent = 'Le montant prévu chaque mois n’est pas valide, par exemple 50';
+      const data = { name, emoji, color:color[0], soft:color[1], start, monthly: monthly || null };
       if (isNew) A.reserves.push(Object.assign({ id:uid() }, data)); else Object.assign(r, data);
       save(); close(); render();
     };
