@@ -836,6 +836,39 @@
   .hxsrn{display:flex;justify-content:space-between} .hxsrn span:first-child{background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:3px 8px;font-size:12px;font-weight:700;color:var(--violet)}
   .hxbk{display:flex;align-items:center;gap:8px;background:#fef3c7;color:#92400e;border-radius:4px;padding:8px 10px;font-size:12.5px;font-weight:700} .hxbk span{flex:1} .hxbk b{background:#f59e0b;color:#fff;border-radius:4px;padding:4px 8px;font-size:12px}
 
+  /* ===== Code d'accès ===== */
+  html.locked body{overflow:hidden}
+  .lockscr{position:fixed;inset:0;z-index:60;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) 20px;
+    background:radial-gradient(120% 140% at 100% 0%,#c04bd9 0%,transparent 55%),radial-gradient(120% 120% at 0% 100%,#3b82f6 0%,transparent 55%),linear-gradient(135deg,#4f3df0,#6d5dfc)}
+  .lockscr[hidden]{display:none}
+  .lkmain{display:flex;flex-direction:column;align-items:center;width:100%;max-width:320px}
+  .lklogo{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center} .lklogo svg{width:28px;height:28px}
+  .lkmain h2{margin:14px 0 4px;font-size:20px;font-weight:800}
+  #lkMsg{margin:0;font-size:14px;opacity:.9;min-height:20px;text-align:center} #lkMsg.bad{opacity:1;font-weight:700;color:#fde68a}
+  .lkdots{display:flex;gap:16px;margin:22px 0 28px} .lkdots i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.75)} .lkdots i.f{background:#fff;border-color:#fff}
+  .lkdots.shake{animation:lkshake .35s}
+  @keyframes lkshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+  .lkkeys{display:grid;grid-template-columns:repeat(3,68px);gap:14px 24px}
+  .lkkeys button{height:68px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:26px;font-weight:700}
+  .lkkeys button:active{background:rgba(255,255,255,.32)}
+  .lkkeys .lkdel{background:none;font-size:24px}
+  .lkforgot{margin-top:30px;border:none;background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .lkpanel{display:none;background:#f5f6fa;color:var(--ink);border-radius:8px;padding:16px;width:100%;max-width:400px;max-height:100%;overflow:auto}
+  .lockscr.forgot .lkmain{display:none} .lockscr.forgot .lkpanel{display:block}
+  .lkpanel h3{margin:0 0 12px;font-size:18px;font-weight:800}
+  .lkopt{background:#fff;border:1.5px solid #e6e7ef;border-radius:4px;padding:12px;margin-bottom:10px}
+  .lkopt b{display:block;font-size:14.5px} .lkopt small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4;margin:3px 0 8px}
+  .lkopt input{font-size:16px;padding:9px 12px;margin-bottom:8px;background:#fff}
+  .lkopt .btn-main,.lkopt .btn-sec{padding:10px;font-size:14.5px}
+  .lkerr{color:var(--out);font-weight:700;font-size:13px;margin:0 2px 8px} .lkerr:empty{display:none}
+  .lknote{font-size:12.5px;color:var(--muted);font-weight:600;margin:0 2px 12px}
+  .lkh{display:flex;align-items:center} .lkh .ic svg{width:18px;height:18px}
+  .sw2btn{margin-left:auto;border:none;background:none;padding:4px;display:flex} .sw2btn .sw2{display:block} .sw2btn.on .sw2{background:var(--violet)} .sw2btn.on .sw2::after{left:18px} .sw2btn.dis{opacity:.4}
+  .lkwarn{display:flex;gap:8px;align-items:flex-start;background:#fef3c7;color:#92400e;border-radius:4px;padding:9px 11px;font-size:12.5px;font-weight:600;line-height:1.4}
+  .lkwarn svg{flex:none;margin-top:1px}
+  #lockCard p{margin-bottom:10px}
+  .sheet input.pinin{font-size:22px;letter-spacing:10px;text-align:center;font-weight:800}
+  .hxlock{border-radius:6px;padding:14px;color:#fff;text-align:center;display:grid;gap:4px;background:linear-gradient(135deg,#4f3df0,#6d5dfc)} .hxlock span{font-size:12px;opacity:.85} .hxlock i{font-style:normal;letter-spacing:4px;margin:4px 0} .hxlock u{font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -940,8 +973,18 @@
     <div class="hgrp">Ne rien perdre</div>
     <details class="hq"><summary><span class="hqi">💾</span><span class="hqt">Pourquoi et comment faire une sauvegarde</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Toutes vos données sont enregistrées <b>seulement dans ce téléphone</b>, pas sur internet. Si le téléphone est perdu, cassé ou remplacé, elles disparaissent… sauf si vous avez une sauvegarde. La sauvegarde est un petit fichier qui contient <b>tous vos comptes</b>.</p><p>Dans <b>Réglages</b> → carte Sauvegarder :</p><ul class="hlist"><li><b>Sauvegarder mes comptes</b> : le fichier est rangé dans les <b>Téléchargements</b> du téléphone.</li><li><b>Envoyer la sauvegarde</b> (sur téléphone) : ouvre le menu de partage pour l'envoyer par <b>mail</b> ou <b>WhatsApp</b> (à vous-même ou à Thomas), ou la ranger dans vos fichiers. C'est le plus sûr : la copie est hors du téléphone.</li></ul><figure class="hshot"><div class="hsc"><div class="hxbk">⬇ <span>Pas de sauvegarde depuis 9 jours</span><b>Y aller ›</b></div></div><figcaption>En bas de la carte violette</figcaption></figure><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Si la dernière sauvegarde date de <b>7 jours ou plus</b>, un bandeau jaune apparaît en bas de la carte violette, et une pastille orange sur l'onglet Réglages. « Y aller » vous emmène à la carte Sauvegarder. Le bandeau disparaît dès que vous avez sauvegardé, et revient 7 jours plus tard.</div><p><b>Sur un nouveau téléphone</b> : installez l'application, puis Réglages → <b>Récupérer une sauvegarde</b> → « Choisir le fichier » → choisissez le fichier reçu (dans vos mails, WhatsApp ou Téléchargements). Tous vos comptes reviennent.</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Récupérer une sauvegarde <b>remplace</b> ce qui est sur le téléphone. Prenez toujours le fichier <b>le plus récent</b> (sa date est dans son nom, ex. mes-comptes-2026-12-07).</div></div></details>
     <details class="hq"><summary><span class="hqi">📶</span><span class="hqt">Sans connexion, et les mises à jour</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Une fois ouverte au moins une fois avec internet, l'application <b>s'ouvre même sans réseau</b> (au supermarché, en mode avion…). Vos données sont dans le téléphone, rien ne se perd.</p><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Quand Thomas améliore l'application, la nouvelle version arrive <b>toute seule</b> à une prochaine ouverture avec internet. Vos données restent. Il peut falloir quelques minutes : si rien ne change, fermez complètement l'application et rouvrez-la.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🔒</span><span class="hqt">Le code d’accès (et si je l’oublie)</span><span class="hqc" data-i="down"></span></summary><div class="hqb">
+<p>Pour que personne ne puisse regarder vos comptes en prenant votre téléphone, vous pouvez demander un <b>code à 4 chiffres</b> à chaque ouverture de l’application.</p>
+<ol class="hsteps"><li><b>Réglages</b> → carte <b>Code d’accès</b> → touchez l’interrupteur.</li><li>Choisissez votre code et retapez-le.</li><li>Écrivez une <b>phrase secrète</b> dont vous vous souviendrez (ex. « mon chat s’appelait Pompon »). Elle servira si vous oubliez le code.</li><li>Touchez <b>Activer</b>.</li></ol>
+<div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Le code est demandé <b>à chaque fois</b> que vous revenez dans l’application, même après quelques secondes ailleurs. Il n’est pas redemandé quand vous revenez du menu de partage (envoyer la sauvegarde) ou du choix d’un fichier. Après 5 codes faux, il faut attendre 30 secondes.</div>
+<figure class="hshot"><div class="hsc"><div class="hxlock"><b>🔒 Mes comptes</b><span>Tapez votre code</span><i>● ● ○ ○</i><u>Code oublié ?</u></div></div></figure>
+<p><b>Si vous oubliez le code</b>, touchez <b>« Code oublié ? »</b> sous le clavier. Deux solutions :</p>
+<ul class="hlist"><li><b>Avec votre phrase secrète</b> : tapez-la (les majuscules, les accents et la ponctuation ne comptent pas), puis « Retirer le code ».</li><li><b>Avec un fichier de sauvegarde</b>, en dernier recours : choisissez une sauvegarde de ces comptes (dans vos mails, WhatsApp ou Téléchargements). Elle sert seulement de preuve : <b>vos lignes ne sont pas remplacées</b>.</li></ul>
+<p>Le code est alors retiré, et l’application s’ouvre. Vous pouvez en choisir un nouveau dans Réglages.</p>
+<div class="hbox htip"><b class="ht">Bon à savoir</b>Pour activer le code, il faut avoir fait <b>au moins une sauvegarde</b> : c’est votre roue de secours.<br><br><b>Changer le code</b>, <b>changer la phrase secrète</b> ou <b>désactiver</b> le code demandent d’abord le code actuel.<br><br>Le code et la phrase ne sont pas dans les sauvegardes : sur un nouveau téléphone, l’application s’ouvre sans code, et vous pouvez en remettre un.<br><br>Le code protège l’application, mais un fichier de sauvegarde laissé dans le téléphone reste lisible : pour plus de discrétion, envoyez vos sauvegardes par mail plutôt que de les garder dans les Téléchargements.</div>
+</div></details>
     <div class="hgrp">Questions fréquentes</div>
-    <div class="hfaq"><details class="hq hqs"><summary><span class="hqt">Je me suis trompée de montant ou de date.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Touchez le nom de la ligne, corrigez, puis Enregistrer.</p></div></details><details class="hq hqs"><summary><span class="hqt">Un achat a été annulé ou remboursé.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Soit vous supprimez la ligne (touchez-la → poubelle), soit vous touchez son rond jusqu'à la <b>croix grise</b> : elle reste visible, barrée, et ne compte plus.</p></div></details><details class="hq hqs"><summary><span class="hqt">« Sur mon compte aujourd’hui » ne correspond pas à la banque.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Vérifiez d'abord que toutes les lignes déjà passées à la banque sont <b>cochées en vert</b>, et qu'aucune ligne ne manque. Si tout est juste et qu'il reste un écart, corrigez le solde de départ avec le <b>crayon</b> de la carte violette.</p></div></details><details class="hq hqs"><summary><span class="hqt">Ma charge fixe n’est pas apparue ce mois-ci.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Elle s'ajoute à l'ouverture de l'application dans le nouveau mois. Vérifiez dans l'onglet Fixes qu'elle existe bien et qu'elle est « Chaque mois ».</p></div></details><details class="hq hqs"><summary><span class="hqt">Le budget a l’air faux.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Seules les dépenses rangées dans ce budget <b>et du mois en cours</b> comptent. Les lignes barrées et la part payée avec une réserve n'y sont pas.</p></div></details><details class="hq hqs"><summary><span class="hqt">Je ne vois pas l’onglet « Livret » ni « Ranger dans ».</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Ils n'apparaissent que si vous avez créé au moins une réserve (pour Livret) ou un budget ou une réserve (pour Ranger dans).</p></div></details></div>
+    <div class="hfaq"><details class="hq hqs"><summary><span class="hqt">J’ai oublié mon code.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Touchez « Code oublié ? » sous le clavier, puis utilisez votre <b>phrase secrète</b> ou, à défaut, un <b>fichier de sauvegarde</b> de ces comptes. Voir la rubrique « Le code d’accès ».</p></div></details><details class="hq hqs"><summary><span class="hqt">Je me suis trompée de montant ou de date.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Touchez le nom de la ligne, corrigez, puis Enregistrer.</p></div></details><details class="hq hqs"><summary><span class="hqt">Un achat a été annulé ou remboursé.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Soit vous supprimez la ligne (touchez-la → poubelle), soit vous touchez son rond jusqu'à la <b>croix grise</b> : elle reste visible, barrée, et ne compte plus.</p></div></details><details class="hq hqs"><summary><span class="hqt">« Sur mon compte aujourd’hui » ne correspond pas à la banque.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Vérifiez d'abord que toutes les lignes déjà passées à la banque sont <b>cochées en vert</b>, et qu'aucune ligne ne manque. Si tout est juste et qu'il reste un écart, corrigez le solde de départ avec le <b>crayon</b> de la carte violette.</p></div></details><details class="hq hqs"><summary><span class="hqt">Ma charge fixe n’est pas apparue ce mois-ci.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Elle s'ajoute à l'ouverture de l'application dans le nouveau mois. Vérifiez dans l'onglet Fixes qu'elle existe bien et qu'elle est « Chaque mois ».</p></div></details><details class="hq hqs"><summary><span class="hqt">Le budget a l’air faux.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Seules les dépenses rangées dans ce budget <b>et du mois en cours</b> comptent. Les lignes barrées et la part payée avec une réserve n'y sont pas.</p></div></details><details class="hq hqs"><summary><span class="hqt">Je ne vois pas l’onglet « Livret » ni « Ranger dans ».</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Ils n'apparaissent que si vous avez créé au moins une réserve (pour Livret) ou un budget ou une réserve (pour Ranger dans).</p></div></details></div>
     </div>
 
     <!-- ===== RÉGLAGES ===== -->
@@ -961,6 +1004,7 @@
       <div class="small" id="loadMsg"></div>
       <input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain" style="display:none">
     </div>
+    <div class="card" id="lockCard"></div>
     <button class="card helpcard" data-goto="v-help"><span class="ic" data-i="note"></span><span><b>Comment ça marche</b><small>Toutes les explications de l’application</small></span><span class="chev" data-i="right"></span></button>
   </div>
 </div>
@@ -973,6 +1017,24 @@
   <button data-v="v-settings"><span data-i="gear"></span>Réglages</button>
 </div></nav>
 
+<div class="lockscr" id="lockScr" hidden>
+  <div class="lkmain">
+    <div class="lklogo" data-i="lock"></div><h2>Mes comptes</h2><p id="lkMsg">Tapez votre code</p>
+    <div class="lkdots"><i></i><i></i><i></i><i></i></div>
+    <div class="lkkeys"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><span></span><button data-k="0">0</button><button data-k="del" class="lkdel" aria-label="Effacer">⌫</button></div>
+    <button class="lkforgot" id="lkForgot">Code oublié ?</button>
+  </div>
+  <div class="lkpanel">
+    <h3>Code oublié</h3>
+    <div class="lkopt"><b>💬 Avec ma phrase secrète</b><small>La phrase choisie en activant le code.</small>
+      <input id="lkPhrase" autocomplete="off" placeholder="Votre phrase secrète"><button class="btn-main" id="lkWithPhrase">Retirer le code</button></div>
+    <div class="lkopt"><b>💾 Avec un fichier de sauvegarde</b><small>En dernier recours : choisissez une sauvegarde de ces comptes. Elle sert seulement de preuve, vos lignes ne sont pas remplacées.</small>
+      <button class="btn-sec" id="lkWithFile" style="margin-top:8px">Choisir le fichier</button><input type="file" id="lkFile" accept=".json,.txt,application/json,text/plain" hidden></div>
+    <div class="lkerr" id="lkErr"></div>
+    <p class="lknote">Le code sera retiré ; vous pourrez en choisir un nouveau dans Réglages.</p>
+    <button class="btn-cancel" id="lkBack" style="width:100%">Retour</button>
+  </div>
+</div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="cfm" id="cfm" role="alertdialog" aria-modal="true"><div class="cbox"><div class="cic" data-i="trash"></div><p></p><div class="cbtns"><button class="no">Annuler</button><button class="yes"></button></div></div></div>
 <div class="cfm" id="payPick" role="dialog" aria-modal="true"><div class="cbox pbox"><p>Payé comment ?</p><div class="plist" id="pList"></div></div></div>
@@ -1008,6 +1070,7 @@
     chat:'<path d="M4 5h16v11H9l-5 4z"/>',
     sort:'<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>',
     search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     note:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>'
   };
   const icon = (n, s=22, w=2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
@@ -1902,7 +1965,7 @@
 
   /* ========== Sauvegarde ========== */
   const backupFile = () => new File([JSON.stringify(D, null, 1)], 'mes-comptes-'+today()+'.json', {type:'application/json'});
-  const markSaved = () => { D.lastSave = new Date().toISOString(); save(); render(); };
+  const markSaved = () => { D.lastSave = new Date().toISOString(); save(); render(); renderLockCard(); };
   document.getElementById('saveBtn').onclick = ()=>{
     try{
       const f = backupFile(), url = URL.createObjectURL(f), a = document.createElement('a');
@@ -1917,6 +1980,7 @@
     if (navigator.canShare && navigator.canShare({files:[shareFile()]})){
       const sb = document.getElementById('shareBtn'); sb.style.display='block';
       sb.onclick = async ()=>{
+        skipLock = true;
         try{ await navigator.share({files:[shareFile()], title:'Sauvegarde de mes comptes'}); markSaved(); note('lastSave', 'Sauvegarde envoyée aujourd’hui ✓'); }
         catch(e){
           if (e && e.name==='AbortError') return;   // elle a fermé le menu elle-même
@@ -1926,7 +1990,7 @@
       };
     }
   }catch(e){}
-  document.getElementById('loadBtn').onclick = ()=>document.getElementById('fileIn').click();
+  document.getElementById('loadBtn').onclick = ()=>{ skipLock = true; document.getElementById('fileIn').click(); };
   document.getElementById('fileIn').onchange = async e=>{
     const file = e.target.files[0]; e.target.value=''; if (!file) return;
     let data;
@@ -1938,7 +2002,7 @@
       <p style="font-size:16px;line-height:1.5;color:#4a4c66;margin-bottom:16px">${(()=>{ const accs = okNew ? data.accounts : [data]; const n = accs.reduce((s,a)=>s+((a.ops||[]).length),0); return 'Elle contient '+(okNew? accs.length+' compte'+(accs.length>1?'s':'')+' et ' : '')+n+' opération'+(n>1?'s':'')+'.'; })()} <b>Ce qui est actuellement sur ce téléphone sera remplacé.</b></p>
       <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Oui, récupérer</button></div>`);
     $('#cancel').onclick = close;
-    $('#ok').onclick = ()=>{ D = migrate(data); pickAccount(); save(); close(); viewMonth = mkey(new Date()); render(); goto('v-home'); toast('Vos comptes sont revenus ✓'); };
+    $('#ok').onclick = ()=>{ D = migrate(data); pickAccount(); save(); close(); viewMonth = mkey(new Date()); render(); renderLockCard(); goto('v-home'); toast('Vos comptes sont revenus ✓'); };
   };
 
   /* ===== Ordre des charges fixes : par jour, puis par nom ===== */
@@ -2013,6 +2077,124 @@
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
   } catch(e){}
 
+  /* ========== Code d'accès ========== */
+  // Enregistré à part (clé « mescomptes-lock »), jamais dans les sauvegardes. Le code et la phrase sont brouillés (empreinte SHA-256 salée).
+  const LKEY = 'mescomptes-lock';
+  const lockGet = () => { try { return JSON.parse(localStorage.getItem(LKEY)) || null; } catch(e){ return null; } };
+  const lockSet = v => { try { if (v) localStorage.setItem(LKEY, JSON.stringify(v)); else localStorage.removeItem(LKEY); } catch(e){} };
+  const normPhrase = t => norm(t).replace(/[^a-z0-9]+/g,' ').trim();
+  async function hashOf(salt, txt){
+    const data = new TextEncoder().encode(salt + '|' + txt);
+    if (window.crypto && crypto.subtle){ const h = await crypto.subtle.digest('SHA-256', data); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+    let x = 5381; for (const b of data) x = ((x*33) ^ b) >>> 0; return 'f'+x.toString(16);   // secours si le navigateur n'a pas crypto.subtle
+  }
+  const newSalt = () => [...(window.crypto ? crypto.getRandomValues(new Uint8Array(12)) : Array.from({length:12},()=>Math.random()*256|0))].map(b=>(b&255).toString(16).padStart(2,'0')).join('');
+  let skipLock = false;   // ne pas redemander le code au retour du menu de partage ou du choix de fichier
+  const lockEl = document.getElementById('lockScr');
+  let typed = '', tick = null;
+  function paintDots(){ lockEl.querySelectorAll('.lkdots i').forEach((d,i)=>d.classList.toggle('f', i<typed.length)); }
+  function lockMsg(t, bad){ const m = document.getElementById('lkMsg'); m.textContent = t; m.classList.toggle('bad', !!bad); }
+  function waitLeft(){ const L = lockGet(); return L && L.until ? Math.max(0, Math.ceil((L.until - Date.now())/1000)) : 0; }
+  function showWait(){
+    clearInterval(tick);
+    const run = ()=>{ const s = waitLeft(); if (s>0) lockMsg('Trop d’essais. Réessayez dans '+s+' s', true); else { clearInterval(tick); lockMsg('Tapez votre code'); } };
+    run(); tick = setInterval(run, 1000);
+  }
+  function showLock(){
+    if (!lockGet()) return;
+    typed = ''; paintDots(); lockEl.classList.remove('forgot'); lockEl.hidden = false; document.documentElement.classList.add('locked');
+    close();
+    if (waitLeft()) showWait(); else lockMsg('Tapez votre code');
+  }
+  function unlock(){ lockEl.hidden = true; document.documentElement.classList.remove('locked'); typed=''; clearInterval(tick); }
+  async function tryCode(){
+    const L = lockGet(); if (!L) return unlock();
+    if (await hashOf(L.salt, typed) === L.code){ L.fails = 0; L.until = 0; lockSet(L); unlock(); render(); return; }
+    L.fails = (L.fails||0) + 1;
+    if (L.fails >= 5){ L.fails = 0; L.until = Date.now() + 30000; }
+    lockSet(L);
+    const dots = lockEl.querySelector('.lkdots'); dots.classList.remove('shake'); void dots.offsetWidth; dots.classList.add('shake');
+    setTimeout(()=>{ typed=''; paintDots(); if (waitLeft()) showWait(); else lockMsg('Code incorrect, réessayez', true); }, 350);
+  }
+  lockEl.querySelector('.lkkeys').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if (!b || waitLeft()) return;
+    if (b.dataset.k==='del'){ typed = typed.slice(0,-1); paintDots(); return; }
+    if (typed.length>=4) return;
+    typed += b.dataset.k; paintDots();
+    if (typed.length===4) setTimeout(tryCode, 120);
+  });
+  // code oublié
+  document.getElementById('lkForgot').onclick = ()=>{ lockEl.classList.add('forgot'); document.getElementById('lkPhrase').value=''; document.getElementById('lkErr').textContent=''; };
+  document.getElementById('lkBack').onclick = ()=>{ lockEl.classList.remove('forgot'); };
+  document.getElementById('lkWithPhrase').onclick = async ()=>{
+    const L = lockGet(); const v = normPhrase(document.getElementById('lkPhrase').value);
+    if (!v) return document.getElementById('lkErr').textContent = 'Tapez votre phrase secrète';
+    if (L && await hashOf(L.salt, v) === L.phrase){ lockSet(null); unlock(); render(); renderLockCard(); }
+    else document.getElementById('lkErr').textContent = 'Ce n’est pas la bonne phrase. Vérifiez, ou utilisez un fichier de sauvegarde.';
+  };
+  document.getElementById('lkWithFile').onclick = ()=>document.getElementById('lkFile').click();
+  document.getElementById('lkFile').onchange = async e=>{
+    const f = e.target.files[0]; e.target.value=''; if (!f) return;
+    let data; try { data = JSON.parse(await f.text()); } catch(err){ return document.getElementById('lkErr').textContent = 'Ce fichier n’est pas une sauvegarde.'; }
+    const ids = new Set(D.accounts.map(a=>a.id));
+    const ok = data && Array.isArray(data.accounts) && data.accounts.some(a=>ids.has(a.id));
+    if (!ok) return document.getElementById('lkErr').textContent = 'Cette sauvegarde ne vient pas de ces comptes.';
+    lockSet(null); unlock(); render(); renderLockCard();   // le fichier sert seulement de preuve : rien n'est remplacé
+  };
+  document.addEventListener('visibilitychange', ()=>{
+    if (document.hidden){ if (!skipLock) showLock(); }
+    else skipLock = false;
+  });
+
+  // carte « Code d'accès » dans Réglages
+  function renderLockCard(){
+    const L = lockGet(), can = !!D.lastSave;
+    document.getElementById('lockCard').innerHTML = `
+      <div class="h lkh"><div class="ic">${icon('lock',18,2.2)}</div><h3>Code d’accès</h3><button class="sw2btn ${L?'on':''} ${!L&&!can?'dis':''}" id="lockSw" aria-label="Code d’accès"><i class="sw2"></i></button></div>
+      <p>${L ? 'Activé. Le code est demandé à chaque ouverture de l’application.' : 'Demande un code à 4 chiffres à chaque ouverture de l’application.'}</p>
+      ${!L && !can ? `<div class="lkwarn">${icon('save',15,2.4)}<span>Faites d’abord une sauvegarde : elle servira de secours si vous oubliez votre code.</span></div>` : ''}
+      ${L ? `<button class="btn-sec" id="lockChg" style="margin-top:0">Changer le code</button><button class="btn-sec" id="lockPhr">Changer la phrase secrète</button>` : ''}`;
+    document.getElementById('lockSw').onclick = ()=>{ if (L) askCode('Désactiver le code', ()=>{ lockSet(null); renderLockCard(); }); else if (can) openLockSetup(); };
+    if (L){ document.getElementById('lockChg').onclick = ()=>askCode('Changer le code', ()=>openLockSetup('code'));
+            document.getElementById('lockPhr').onclick = ()=>askCode('Changer la phrase secrète', ()=>openLockSetup('phrase')); }
+  }
+  const codeField = (id, lbl) => `<div class="f"><label for="${id}">${lbl}</label><input id="${id}" class="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••"></div>`;
+  // demande le code actuel avant une action sensible
+  function askCode(title, then){
+    show(`<div class="shead"><h3>${title}</h3></div>
+      <div class="f"><div class="gbox">${codeField('iCur','Votre code actuel')}</div></div>
+      <div class="err" id="err"></div>
+      <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Continuer</button></div>`);
+    $('#cancel').onclick = close; setTimeout(()=>{ const i=$('#iCur'); if(i) i.focus(); },150);
+    $('#ok').onclick = async ()=>{ const L = lockGet(); if (L && await hashOf(L.salt, $('#iCur').value) === L.code){ close(); then(); } else $('#err').textContent = 'Ce n’est pas le bon code.'; };
+  }
+  // what : undefined (activation : code + phrase), 'code' ou 'phrase'
+  function openLockSetup(what){
+    const wantCode = what!=='phrase', wantPhrase = what!=='code';
+    show(`<div class="shead"><h3>${what==='code'?'Nouveau code':what==='phrase'?'Nouvelle phrase secrète':'Choisir un code d’accès'}</h3></div>
+      ${wantCode?`<div class="f"><div class="gbox">${codeField('iC1','Votre code (4 chiffres)')}${codeField('iC2','Retapez-le')}</div></div>`:''}
+      ${wantPhrase?`<div class="f"><div class="gbox"><div class="f"><label for="iPh">Phrase secrète</label><input id="iPh" maxlength="80" autocomplete="off" placeholder="ex. mon chat s’appelait Pompon"></div>
+        <div class="help">Une phrase dont vous vous souviendrez, pour retrouver l’accès si vous oubliez le code. Les majuscules, les accents et la ponctuation ne comptent pas.</div></div></div>`:''}
+      <div class="err" id="err"></div>
+      <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">${what?'Enregistrer':'Activer'}</button></div>`);
+    $('#cancel').onclick = close; setTimeout(()=>{ const i=$(wantCode?'#iC1':'#iPh'); if(i) i.focus(); },150);
+    $('#ok').onclick = async ()=>{
+      const L = lockGet() || { salt:newSalt() };
+      if (wantCode){
+        const a = $('#iC1').value, b = $('#iC2').value;
+        if (!/^\d{4}$/.test(a)) return $('#err').textContent = 'Le code doit faire exactement 4 chiffres.';
+        if (a!==b) return $('#err').textContent = 'Les deux codes ne sont pas identiques.';
+        L.code = await hashOf(L.salt, a);
+      }
+      if (wantPhrase){
+        const p = normPhrase($('#iPh').value);
+        if (p.length < 4) return $('#err').textContent = 'Écrivez une phrase un peu plus longue (au moins 4 lettres).';
+        L.phrase = await hashOf(L.salt, p);
+      }
+      L.fails = 0; L.until = 0; lockSet(L); close(); renderLockCard();
+    };
+  }
+
   /* ===== Aide : une seule rubrique ouverte à la fois ===== */
   document.querySelectorAll('#v-help details').forEach(d=>d.addEventListener('toggle', ()=>{
     if (!d.open) return;
@@ -2023,7 +2205,9 @@
 
   /* ========== Démarrage ========== */
   render();
-  if (!A.start) openStart(true);
+  renderLockCard();
+  if (lockGet()) showLock();
+  else if (!A.start) openStart(true);
   document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) render(); });
 })();
 </script>
