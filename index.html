@@ -860,6 +860,10 @@
   .lkopt b{display:block;font-size:14.5px} .lkopt small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4;margin:3px 0 8px}
   .lkopt input{font-size:16px;padding:9px 12px;margin-bottom:8px;background:#fff}
   .lkopt .btn-main,.lkopt .btn-sec{padding:10px;font-size:14.5px}
+  .lkadminlnk{display:block;width:100%;border:none;background:none;color:var(--violet);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:2px 0 12px}
+  .lkadminlnk[hidden],.lkopt[hidden]{display:none}
+  .lkopt input.admin{font-size:17px;letter-spacing:2px;text-align:center;font-weight:800;font-family:ui-monospace,monospace}
+  .lkopt input.pinin{font-size:22px;letter-spacing:10px;text-align:center;font-weight:800}
   .lkerr{color:var(--out);font-weight:700;font-size:13px;margin:0 2px 8px} .lkerr:empty{display:none}
   .lknote{font-size:12.5px;color:var(--muted);font-weight:600;margin:0 2px 12px}
   .lkh{display:flex;align-items:center} .lkh .ic svg{width:18px;height:18px}
@@ -869,6 +873,7 @@
   #lockCard p{margin-bottom:10px}
   .sheet input.pinin{font-size:22px;letter-spacing:10px;text-align:center;font-weight:800}
   .hxlock{border-radius:6px;padding:14px;color:#fff;text-align:center;display:grid;gap:4px;background:linear-gradient(135deg,#4f3df0,#6d5dfc)} .hxlock span{font-size:12px;opacity:.85} .hxlock i{font-style:normal;letter-spacing:4px;margin:4px 0} .hxlock u{font-size:12px;font-weight:700}
+  .hxforgot{background:#fff;border-radius:6px;padding:12px;display:grid;gap:6px;font-size:13px} .hxforgot span{border:1.5px solid #e6e7ef;border-radius:4px;padding:7px 9px;font-weight:700} .hxforgot u{color:var(--violet);font-weight:700;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -971,20 +976,23 @@
     <details class="hq"><summary><span class="hqi">🧾</span><span class="hqt">Le moyen de paiement, le commentaire</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans la fenêtre d'une dépense, la carte <b>Détails</b> permet de choisir <b>comment vous avez payé</b> (Carte, Chèque, Virement, Espèces, Prélevé). Il s'affiche à droite de la ligne.</p><figure class="hshot"><div class="hsc"><div class="hxl "><span class="hxst ok">✓</span><span class="hxb"><span class="hxr"><b>Boulangerie</b><em class="">−4,50 €</em></span><span class="hxr"><small>lun. 7 déc. <span class="hxcm">💬</span></small><span class="hxp">💳 Carte</span></span></span></div><div class="hxl "><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Fleuriste</b><em class="">−18,90 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp"><span class="hxpe">💳</span></span></span></span></div></div></figure><ul class="hlist"><li><b>Raccourci</b> : touchez directement l'étiquette du moyen de paiement sur la ligne (ou le petit cadre pointillé s'il n'y en a pas) pour le choisir sans ouvrir la dépense.</li><li>Le <b>commentaire</b> (en bas de la fenêtre) sert à noter un détail, ex. « cadeau pour Julie, à rembourser ». Une petite bulle 💬 apparaît sur la ligne. On peut le retrouver avec la recherche.</li></ul></div></details>
     <details class="hq"><summary><span class="hqi">👛</span><span class="hqt">Plusieurs comptes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le nom du compte, en haut de l'accueil (avec une petite flèche), ouvre la liste de vos comptes : touchez-en un pour <b>changer de compte</b>, le crayon pour le <b>renommer ou changer sa couleur</b>, ou « Ajouter un compte ».</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Chaque compte a <b>ses propres</b> lignes, budgets, charges fixes et réserves, et une couleur de fond différente pour ne pas les confondre. Le montant affiché à côté de chaque compte est celui « Sur mon compte aujourd’hui ».</div></div></details>
     <div class="hgrp">Ne rien perdre</div>
-    <details class="hq"><summary><span class="hqi">💾</span><span class="hqt">Pourquoi et comment faire une sauvegarde</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Toutes vos données sont enregistrées <b>seulement dans ce téléphone</b>, pas sur internet. Si le téléphone est perdu, cassé ou remplacé, elles disparaissent… sauf si vous avez une sauvegarde. La sauvegarde est un petit fichier qui contient <b>tous vos comptes</b>.</p><p>Dans <b>Réglages</b> → carte Sauvegarder :</p><ul class="hlist"><li><b>Sauvegarder mes comptes</b> : le fichier est rangé dans les <b>Téléchargements</b> du téléphone.</li><li><b>Envoyer la sauvegarde</b> (sur téléphone) : ouvre le menu de partage pour l'envoyer par <b>mail</b> ou <b>WhatsApp</b> (à vous-même ou à Thomas), ou la ranger dans vos fichiers. C'est le plus sûr : la copie est hors du téléphone.</li></ul><figure class="hshot"><div class="hsc"><div class="hxbk">⬇ <span>Pas de sauvegarde depuis 9 jours</span><b>Y aller ›</b></div></div><figcaption>En bas de la carte violette</figcaption></figure><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Si la dernière sauvegarde date de <b>7 jours ou plus</b>, un bandeau jaune apparaît en bas de la carte violette, et une pastille orange sur l'onglet Réglages. « Y aller » vous emmène à la carte Sauvegarder. Le bandeau disparaît dès que vous avez sauvegardé, et revient 7 jours plus tard.</div><p><b>Sur un nouveau téléphone</b> : installez l'application, puis Réglages → <b>Récupérer une sauvegarde</b> → « Choisir le fichier » → choisissez le fichier reçu (dans vos mails, WhatsApp ou Téléchargements). Tous vos comptes reviennent.</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Récupérer une sauvegarde <b>remplace</b> ce qui est sur le téléphone. Prenez toujours le fichier <b>le plus récent</b> (sa date est dans son nom, ex. mes-comptes-2026-12-07).</div></div></details>
+    <details class="hq"><summary><span class="hqi">💾</span><span class="hqt">Pourquoi et comment faire une sauvegarde</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Toutes vos données sont enregistrées <b>seulement dans ce téléphone</b>, pas sur internet. Si le téléphone est perdu, cassé ou remplacé, elles disparaissent… sauf si vous avez une sauvegarde. La sauvegarde est un petit fichier qui contient <b>tous vos comptes</b>.</p><p>Dans <b>Réglages</b> → carte Sauvegarder :</p><ul class="hlist"><li><b>Sauvegarder mes comptes</b> : le fichier est rangé dans les <b>Téléchargements</b> du téléphone.</li><li><b>Envoyer la sauvegarde</b> (sur téléphone) : ouvre le menu de partage pour l'envoyer par <b>mail</b> ou <b>WhatsApp</b> (à vous-même ou à Thomas), ou la ranger dans vos fichiers. C'est le plus sûr : la copie est hors du téléphone.</li></ul><figure class="hshot"><div class="hsc"><div class="hxbk">⬇ <span>Pas de sauvegarde depuis 9 jours</span><b>Y aller ›</b></div></div><figcaption>En bas de la carte violette</figcaption></figure><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Si la dernière sauvegarde date de <b>7 jours ou plus</b> un bandeau jaune apparaît en bas de la carte violette, et une pastille orange sur l'onglet Réglages. « Y aller » vous emmène à la carte Sauvegarder. Le bandeau disparaît dès que vous avez sauvegardé, et revient 7 jours plus tard.</div><p><b>Sur un nouveau téléphone</b> : installez l'application, puis Réglages → <b>Récupérer une sauvegarde</b> → « Choisir le fichier » → choisissez le fichier reçu (dans vos mails, WhatsApp ou Téléchargements). Tous vos comptes reviennent.</p><div class="hbox hauto"><b class="ht">Sauvegardes protégées</b>Si le <b>code d’accès</b> est activé, vos sauvegardes sont <b>chiffrées</b> : le fichier est illisible si on l’ouvre à la main. Pour la récupérer, l’application demande <b>le code administrateur</b> (12 lettres et chiffres, ex. ABCD-EFGH-JKLM), toujours le même, quelle que soit la date de la sauvegarde. Votre code d’accès et votre phrase secrète ne servent pas ici.<br><br>Sur un <b>nouveau téléphone</b>, l’application vous demande ensuite de choisir un code d’accès et une phrase secrète. Sur le même téléphone, votre code actuel reste en place.<br><br>Sans code d’accès, les sauvegardes ne sont pas chiffrées : n’importe qui qui trouve le fichier peut le lire.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Récupérer une sauvegarde <b>remplace</b> ce qui est sur le téléphone. Prenez toujours le fichier <b>le plus récent</b> (sa date est dans son nom, ex. mes-comptes-2026-12-07).</div></div></details>
     <details class="hq"><summary><span class="hqi">📶</span><span class="hqt">Sans connexion, et les mises à jour</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Une fois ouverte au moins une fois avec internet, l'application <b>s'ouvre même sans réseau</b> (au supermarché, en mode avion…). Vos données sont dans le téléphone, rien ne se perd.</p><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Quand Thomas améliore l'application, la nouvelle version arrive <b>toute seule</b> à une prochaine ouverture avec internet. Vos données restent. Il peut falloir quelques minutes : si rien ne change, fermez complètement l'application et rouvrez-la.</div></div></details>
     <details class="hq"><summary><span class="hqi">🔒</span><span class="hqt">Le code d’accès (et si je l’oublie)</span><span class="hqc" data-i="down"></span></summary><div class="hqb">
 <p>Pour que personne ne puisse regarder vos comptes en prenant votre téléphone, vous pouvez demander un <b>code à 4 chiffres</b> à chaque ouverture de l’application.</p>
 <ol class="hsteps"><li><b>Réglages</b> → carte <b>Code d’accès</b> → touchez l’interrupteur.</li><li>Choisissez votre code et retapez-le.</li><li>Écrivez une <b>phrase secrète</b> dont vous vous souviendrez (ex. « mon chat s’appelait Pompon »). Elle servira si vous oubliez le code.</li><li>Touchez <b>Activer</b>.</li></ol>
 <div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Le code est demandé <b>à chaque fois</b> que vous revenez dans l’application, même après quelques secondes ailleurs. Il n’est pas redemandé quand vous revenez du menu de partage (envoyer la sauvegarde) ou du choix d’un fichier. Après 5 codes faux, il faut attendre 30 secondes.</div>
 <figure class="hshot"><div class="hsc"><div class="hxlock"><b>🔒 Mes comptes</b><span>Tapez votre code</span><i>● ● ○ ○</i><u>Code oublié ?</u></div></div></figure>
-<p><b>Si vous oubliez le code</b>, touchez <b>« Code oublié ? »</b> sous le clavier. Deux solutions :</p>
-<ul class="hlist"><li><b>Avec votre phrase secrète</b> : tapez-la (les majuscules, les accents et la ponctuation ne comptent pas), puis « Retirer le code ».</li><li><b>Avec un fichier de sauvegarde</b>, en dernier recours : choisissez une sauvegarde de ces comptes (dans vos mails, WhatsApp ou Téléchargements). Elle sert seulement de preuve : <b>vos lignes ne sont pas remplacées</b>.</li></ul>
-<p>Le code est alors retiré, et l’application s’ouvre. Vous pouvez en choisir un nouveau dans Réglages.</p>
-<div class="hbox htip"><b class="ht">Bon à savoir</b>Pour activer le code, il faut avoir fait <b>au moins une sauvegarde</b> : c’est votre roue de secours.<br><br><b>Changer le code</b>, <b>changer la phrase secrète</b> ou <b>désactiver</b> le code demandent d’abord le code actuel.<br><br>Le code et la phrase ne sont pas dans les sauvegardes : sur un nouveau téléphone, l’application s’ouvre sans code, et vous pouvez en remettre un.<br><br>Le code protège l’application, mais un fichier de sauvegarde laissé dans le téléphone reste lisible : pour plus de discrétion, envoyez vos sauvegardes par mail plutôt que de les garder dans les Téléchargements.</div>
+<p><b>Si vous oubliez le code</b>, touchez <b>« Code oublié ? »</b> sous le clavier :</p>
+<ol class="hsteps"><li><b>Avec votre phrase secrète</b> : tapez-la (les majuscules, les accents et la ponctuation ne comptent pas), puis « Continuer ». L’application s’ouvre et vous demande de <b>choisir un nouveau code</b>. Votre phrase reste la même.</li>
+<li><b>Phrase oubliée aussi ?</b> Touchez « Phrase oubliée aussi ? Code administrateur » et tapez le <b>code administrateur</b> que Thomas vous a donné (12 lettres et chiffres, ex. ABCD-EFGH-JKLM ; les tirets et les minuscules ne comptent pas). L’application vous demande alors de choisir <b>un nouveau code et une nouvelle phrase</b>.</li></ol>
+<figure class="hshot"><div class="hsc"><div class="hxforgot"><b>Code oublié</b><span>💬 Avec ma phrase secrète</span><u>Phrase oubliée aussi ? Code administrateur</u></div></div></figure>
+<p>Dans les deux cas, impossible de passer sans choisir un nouveau code : votre application reste protégée.</p>
+<p><b>Vos sauvegardes sont protégées aussi</b> : une fois le code activé, chaque nouvelle sauvegarde est chiffrée. Pour la récupérer (sur un nouveau téléphone, par exemple), il faudra <b>le code administrateur</b>. Changer votre code ou votre phrase ne change rien pour les sauvegardes. Voir « Pourquoi et comment faire une sauvegarde ».</p>
+<div class="hbox htip"><b class="ht">Bon à savoir</b>Après avoir activé le code, faites une <b>nouvelle sauvegarde</b> : elle sera protégée. Supprimez ensuite les anciennes (non protégées) de vos mails et de vos Téléchargements.<br><br>En tout dernier recours (code, phrase et code administrateur introuvables), on peut effacer les données de l’application dans les réglages du téléphone et récupérer une sauvegarde, qui demandera le code administrateur si elle est protégée.<br><br>Les mauvaises phrases et les mauvais codes administrateur comptent aussi dans les 5 essais avant l’attente de 30 secondes.<br><br><b>Changer le code</b>, <b>changer la phrase secrète</b> ou <b>désactiver</b> le code demandent d’abord le code actuel.<br><br>Si vous désactivez le code, les sauvegardes suivantes ne sont plus protégées.</div>
 </div></details>
     <div class="hgrp">Questions fréquentes</div>
-    <div class="hfaq"><details class="hq hqs"><summary><span class="hqt">J’ai oublié mon code.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Touchez « Code oublié ? » sous le clavier, puis utilisez votre <b>phrase secrète</b> ou, à défaut, un <b>fichier de sauvegarde</b> de ces comptes. Voir la rubrique « Le code d’accès ».</p></div></details><details class="hq hqs"><summary><span class="hqt">Je me suis trompée de montant ou de date.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Touchez le nom de la ligne, corrigez, puis Enregistrer.</p></div></details><details class="hq hqs"><summary><span class="hqt">Un achat a été annulé ou remboursé.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Soit vous supprimez la ligne (touchez-la → poubelle), soit vous touchez son rond jusqu'à la <b>croix grise</b> : elle reste visible, barrée, et ne compte plus.</p></div></details><details class="hq hqs"><summary><span class="hqt">« Sur mon compte aujourd’hui » ne correspond pas à la banque.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Vérifiez d'abord que toutes les lignes déjà passées à la banque sont <b>cochées en vert</b>, et qu'aucune ligne ne manque. Si tout est juste et qu'il reste un écart, corrigez le solde de départ avec le <b>crayon</b> de la carte violette.</p></div></details><details class="hq hqs"><summary><span class="hqt">Ma charge fixe n’est pas apparue ce mois-ci.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Elle s'ajoute à l'ouverture de l'application dans le nouveau mois. Vérifiez dans l'onglet Fixes qu'elle existe bien et qu'elle est « Chaque mois ».</p></div></details><details class="hq hqs"><summary><span class="hqt">Le budget a l’air faux.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Seules les dépenses rangées dans ce budget <b>et du mois en cours</b> comptent. Les lignes barrées et la part payée avec une réserve n'y sont pas.</p></div></details><details class="hq hqs"><summary><span class="hqt">Je ne vois pas l’onglet « Livret » ni « Ranger dans ».</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Ils n'apparaissent que si vous avez créé au moins une réserve (pour Livret) ou un budget ou une réserve (pour Ranger dans).</p></div></details></div>
+    <div class="hfaq"><details class="hq hqs"><summary><span class="hqt">J’ai oublié mon code.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Touchez « Code oublié ? » sous le clavier, puis tapez votre <b>phrase secrète</b> : vous choisirez un nouveau code. Si vous avez aussi oublié la phrase, utilisez le <b>code administrateur</b> que Thomas vous a donné. Voir la rubrique « Le code d’accès ».</p></div></details><details class="hq hqs"><summary><span class="hqt">Ma sauvegarde me demande le code administrateur.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>C’est une <b>sauvegarde protégée</b>, faite avec le code d’accès activé. Tapez le <b>code administrateur</b> que Thomas vous a donné (les tirets et les minuscules ne comptent pas). Votre code d’accès à 4 chiffres ne marche pas ici, c’est normal.</p></div></details><details class="hq hqs"><summary><span class="hqt">Je me suis trompée de montant ou de date.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Touchez le nom de la ligne, corrigez, puis Enregistrer.</p></div></details><details class="hq hqs"><summary><span class="hqt">Un achat a été annulé ou remboursé.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Soit vous supprimez la ligne (touchez-la → poubelle), soit vous touchez son rond jusqu'à la <b>croix grise</b> : elle reste visible, barrée, et ne compte plus.</p></div></details><details class="hq hqs"><summary><span class="hqt">« Sur mon compte aujourd’hui » ne correspond pas à la banque.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Vérifiez d'abord que toutes les lignes déjà passées à la banque sont <b>cochées en vert</b>, et qu'aucune ligne ne manque. Si tout est juste et qu'il reste un écart, corrigez le solde de départ avec le <b>crayon</b> de la carte violette.</p></div></details><details class="hq hqs"><summary><span class="hqt">Ma charge fixe n’est pas apparue ce mois-ci.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Elle s'ajoute à l'ouverture de l'application dans le nouveau mois. Vérifiez dans l'onglet Fixes qu'elle existe bien et qu'elle est « Chaque mois ».</p></div></details><details class="hq hqs"><summary><span class="hqt">Le budget a l’air faux.</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Seules les dépenses rangées dans ce budget <b>et du mois en cours</b> comptent. Les lignes barrées et la part payée avec une réserve n'y sont pas.</p></div></details><details class="hq hqs"><summary><span class="hqt">Je ne vois pas l’onglet « Livret » ni « Ranger dans ».</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Ils n'apparaissent que si vous avez créé au moins une réserve (pour Livret) ou un budget ou une réserve (pour Ranger dans).</p></div></details></div>
     </div>
 
     <!-- ===== RÉGLAGES ===== -->
@@ -1026,12 +1034,12 @@
   </div>
   <div class="lkpanel">
     <h3>Code oublié</h3>
-    <div class="lkopt"><b>💬 Avec ma phrase secrète</b><small>La phrase choisie en activant le code.</small>
-      <input id="lkPhrase" autocomplete="off" placeholder="Votre phrase secrète"><button class="btn-main" id="lkWithPhrase">Retirer le code</button></div>
-    <div class="lkopt"><b>💾 Avec un fichier de sauvegarde</b><small>En dernier recours : choisissez une sauvegarde de ces comptes. Elle sert seulement de preuve, vos lignes ne sont pas remplacées.</small>
-      <button class="btn-sec" id="lkWithFile" style="margin-top:8px">Choisir le fichier</button><input type="file" id="lkFile" accept=".json,.txt,application/json,text/plain" hidden></div>
+    <div class="lkopt" id="lkOptPhrase"><b>💬 Avec ma phrase secrète</b><small>La phrase choisie en activant le code. Vous choisirez ensuite un nouveau code.</small>
+      <input id="lkPhrase" autocomplete="off" placeholder="Votre phrase secrète"><button class="btn-main" id="lkWithPhrase">Continuer</button></div>
+    <button class="lkadminlnk" id="lkAdminLnk">Phrase oubliée aussi ? Code administrateur</button>
+    <div class="lkopt" id="lkOptAdmin" hidden><b>🔑 Code administrateur</b><small>Le code de secours que Thomas vous a donné (ex. ABCD-EFGH-JKLM). Vous choisirez ensuite un nouveau code et une nouvelle phrase.</small>
+      <input id="lkAdmin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX" class="admin"><button class="btn-main" id="lkWithAdmin">Continuer</button></div>
     <div class="lkerr" id="lkErr"></div>
-    <p class="lknote">Le code sera retiré ; vous pourrez en choisir un nouveau dans Réglages.</p>
     <button class="btn-cancel" id="lkBack" style="width:100%">Retour</button>
   </div>
 </div>
@@ -1422,7 +1430,8 @@
   /* ========== Fenêtre ========== */
   const modal = document.getElementById('modal'), sheet = document.getElementById('sheet');
   const close = () => modal.classList.remove('open');
-  modal.addEventListener('click', e=>{ if (e.target===modal) close(); });
+  let modalLocked = false;   // fenêtre obligatoire (nouveau code après « code oublié ») : on ne peut pas la fermer
+  modal.addEventListener('click', e=>{ if (e.target===modal && !modalLocked) close(); });
   const $ = s => sheet.querySelector(s);
   function seg(sel, cb){ sheet.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{ sheet.querySelectorAll(sel+' button').forEach(x=>x.classList.toggle('on',x===b)); cb(b.dataset.v); }); }
   function paintSign(sign){
@@ -1964,24 +1973,70 @@
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>goto(b.dataset.v));
 
   /* ========== Sauvegarde ========== */
-  const backupFile = () => new File([JSON.stringify(D, null, 1)], 'mes-comptes-'+today()+'.json', {type:'application/json'});
-  const markSaved = () => { D.lastSave = new Date().toISOString(); save(); render(); renderLockCard(); };
-  document.getElementById('saveBtn').onclick = ()=>{
+  /* ----- Sauvegardes chiffrées (quand le code d'accès est activé) -----
+     Une clé aléatoire chiffre la sauvegarde (AES-GCM). Cette clé est elle-même enfermée trois fois :
+     avec le code à 4 chiffres, avec la phrase secrète, et avec la clé publique de l'administrateur
+     (dont la clé privée n'est déverrouillable qu'avec le code administrateur). */
+  const ADMIN_PUB = {"kty": "RSA", "n": "tmBS6Kvr6wUYF5-jPQQopQNPmqCcxVwyo_PyoBWChj7DXbn-Bf8zpkfyxxHArppgiUwGW9rmA2MIj6-CUX0MXgqXQ1t4_VnQ1Pcsza0DxheHQpDmuBIp-ORYEDV3hL-K0QnP7e6_1YsRiXnZGJ8oWmmS_6dWRiGYS9YhhxAYcZE8NE-gjUHq9eJFsu2hp66p5jlRjK6RCr8-S1ItKBkmxr3pfQ8o36o3DtTsaSe_BiBBgIrrOYjtqftiZG7DRGX9u_GrmOUE6wAG8s1sApCti0bfLFSs1-ETq3qT1YBbDY9K5dH7POfrA93CPF6LKm9iAQ2cIt8LUqw8cXR9er9t4w", "e": "AQAB", "alg": "RSA-OAEP-256"};
+  const ADMIN_PRIV = {"s": "+i63PbUK5Jkn+w7CEYNmzw==", "iv": "odAmO+M0wZIzJ3MN", "ct": "IMi1yBWbW5KbgFkE6eHtB4rs+NTcklAuCa2xfRf24z1Y22icCX9IdI+EpftxMdeOix3fAoXuWReJ/5uD8bzdZmwq1+8XnKuwySZMO/8C1WiSTVA6Y5cUKr9vavceb+Duf1VNXf6+4l9LMVR1knlKeTuwQ8ls4f7uSvRbS1ZrnAp38+repp03R5XusPHTFttxm1OiW6CsonN2mz5/00tvJFIEKzQ7OsipOjYVTCDnfN3hNY/uJYkCHcowk55wN999cU5YB4sNO7hCmkLfLxJgLbkqadcuDI1SqIdkw4yNT3UcQCOac+gxBn2Ou0twtr5tj/feu8LJ8yKGrqXj9GBewFDxyVVDwIuRGqlIQuJgpRQ9/KwOOumrSky0CFVKRAYKlhD8zR4eSpD2zYPtdjMlo/O1/T7zbYVYmUfNIxMGaXjlEPCTCKNMbRgQsd5c4Vhapbl2W7jxGmfvPNMg7xrfuA144CrAXJfIAVyTREThdm6XxkiYIWKPzDFS8c0uITEmH1oTZMhcVaa4LLCnhsutd1NzHFY7h6LletpnVCg8+Uv9BoEByHchaVzc3l4louTgziHQGuB0rMZj+eQEka6fYrnZkCfT90X7/J/CXBvGVSw2qdIFde2TLmJz0ftMqRqWiKCv5XqNMcnN3NFaSBdqysi/VRddI+UTwR6Yim/KG25Q7pCxvvyNZNpPIojqJqoISXISQ+FG5MKtD+AV7ISya3GTjhp+3ON1roPEVEgoQtHpxSlWSGhfO65CrtkVOACu6dleNcQn/hG2Nfp0Rj7q8dLy1v/4jf2WxpaxPsatSpx3ODybZVgZjWIfU61ayiKIo55I+wExbPMlY7FsYIlsbmcPupN+OdR/BTv+qUclUE1y4m5VllfnTNM+HsVKNPvBBqQge4RhJ+G8iq/cD7fkNho+LnWqwdH65Ct23tsTkgOTJmVs2RIiVF4uqPaHadhw/8Fj2ptxInYA4SrJ7SHniC3amIo1grvbEPQUQUeXPf31p9P2+MnfUeXmRs0qd++IX3rKwjI8O89IQ302neTuY01BKFz2PHtDU95DGD616JQaq8M3Vkd0yJO8iycvQszQ0a0tGtTpw5wOmNtJ4ePgZpKoh0kiTf3EBwBwcRbTYQAfGOYpUK/KfI9JU0YWWFrbgYcq8jR4SrOZHFExE1kCUVWSuj7xY934kL2g9wcqFZ/fBz7eB+PkuHqQ56iC+vmbuNMTqsgEKDQLBjEn3Pxcik4s8nQqy3tfhAGRy7gTiQ4yuGclGRfc+hGOFxaKJPI1slLuYYyuGzTpHOXyukaLb0CY+KFg7drW0+f62QXYoQ6q8DNODFwMlej1Grxluw0CsWBPrZrB3oGmW4AI3cnR5mAiZ9LTx4zoAaB0MHekO6O3bpbkmqxhB3JEC4hsVXT0uFb6z+diV4FzUGbIqwpCUvLOa7MssE/ZRIIFlfMGuz+qqylYIzEJCb5xf44J7ZFT4Lb/8ahHw0EyrlN8h73X+sd5FB3jrCytELl4Zd6P7Ycrn2yxw4w19CsRDtLbA2Z7JN2HEB5p6tb8SpRNlp3T1d4yRKO46rRgT4vDGe8yiP6uM4TEQ36MAOfVMLSvnC85y8HG3LuOtVj6oz7m4KRnIcrJXXQgyi0k8M6F4KsVwxKU"};
+  const b64e = u8 => { let s=''; for (let i=0;i<u8.length;i+=0x8000) s += String.fromCharCode.apply(null, u8.subarray(i,i+0x8000)); return btoa(s); };
+  const b64d = t => Uint8Array.from(atob(t), c=>c.charCodeAt(0));
+  const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+  const canCrypt = () => !!(window.crypto && crypto.subtle);
+  async function kdf(secret, salt){
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:150000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+  }
+  async function wrapWith(secret, raw){ const s = rnd(16), iv = rnd(12); const k = await kdf(secret, s); return { s:b64e(s), iv:b64e(iv), ct:b64e(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, k, raw))) }; }
+  async function unwrapWith(secret, w){ const k = await kdf(secret, b64d(w.s)); return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(w.iv)}, k, b64d(w.ct))); }
+  async function wrapAdmin(raw){ const pub = await crypto.subtle.importKey('jwk', ADMIN_PUB, {name:'RSA-OAEP', hash:'SHA-256'}, false, ['encrypt']); return { ct:b64e(new Uint8Array(await crypto.subtle.encrypt({name:'RSA-OAEP'}, pub, raw))) }; }
+  async function unwrapAdmin(code, w){
+    const pk8 = await unwrapWith(code, ADMIN_PRIV);
+    const priv = await crypto.subtle.importKey('pkcs8', pk8, {name:'RSA-OAEP', hash:'SHA-256'}, false, ['decrypt']);
+    return new Uint8Array(await crypto.subtle.decrypt({name:'RSA-OAEP'}, priv, b64d(w.ct)));
+  }
+  // prépare ou met à jour la clé des sauvegardes dans les réglages du code
+  async function ensureKey(L, code, phrase){
+    if (!canCrypt()) return;
+    let raw = L.key ? b64d(L.key) : rnd(32); L.key = b64e(raw); L.w = L.w || {};
+    delete L.w.code; delete L.w.phrase;   // les sauvegardes ne s'ouvrent plus qu'avec le code administrateur
+    if (!L.w.admin) L.w.admin = await wrapAdmin(raw);
+  }
+  async function backupText(){
+    const L = lockGet();
+    const clean = Object.assign({}, D); delete clean.bkStale;   // ancien rappel, n'existe plus
+    if (!L || !L.key || !L.w || !canCrypt()) return JSON.stringify(clean, null, 1);
+    const k = await crypto.subtle.importKey('raw', b64d(L.key), 'AES-GCM', false, ['encrypt']);
+    const iv = rnd(12), body = new TextEncoder().encode(JSON.stringify({ D:clean }));
+    const data = b64e(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, k, body)));
+    return JSON.stringify({ format:'mescomptes-chiffre', v:2, w:{ admin:L.w.admin }, iv:b64e(iv), data });   // seul le code administrateur ouvre une sauvegarde
+  }
+  async function decryptBackup(f, how, secret){
+    let raw;
+    if (how==='admin') raw = await unwrapAdmin(secret, f.w.admin);
+    else raw = await unwrapWith(secret, f.w[how]);
+    const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(f.iv)}, k, b64d(f.data))));
+  }
+
+  const markSaved = () => { D.lastSave = new Date().toISOString(); delete D.bkStale; save(); render(); renderLockCard(); };
+  document.getElementById('saveBtn').onclick = async ()=>{
     try{
-      const f = backupFile(), url = URL.createObjectURL(f), a = document.createElement('a');
+      const f = new File([await backupText()], 'mes-comptes-'+today()+'.json', {type:'application/json'});
+      const url = URL.createObjectURL(f), a = document.createElement('a');
       a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url), 5000);
       markSaved(); note('lastSave', 'Sauvegarde enregistrée aujourd’hui dans vos Téléchargements.');
     }catch(e){ note('lastSave', 'La sauvegarde n’a pas marché.', true); }
   };
   // Android (Chrome) refuse de partager un fichier .json : on l'envoie en .txt (le contenu est le même, la restauration l'accepte)
-  const shareFile = () => new File([JSON.stringify(D, null, 1)], 'mes-comptes-'+today()+'.txt', {type:'text/plain'});
+  const shareFile = txt => new File([txt], 'mes-comptes-'+today()+'.txt', {type:'text/plain'});
   try{
-    if (navigator.canShare && navigator.canShare({files:[shareFile()]})){
+    if (navigator.canShare && navigator.canShare({files:[shareFile('{}')]})){
       const sb = document.getElementById('shareBtn'); sb.style.display='block';
       sb.onclick = async ()=>{
         skipLock = true;
-        try{ await navigator.share({files:[shareFile()], title:'Sauvegarde de mes comptes'}); markSaved(); note('lastSave', 'Sauvegarde envoyée aujourd’hui ✓'); }
+        try{ const f = shareFile(await backupText()); await navigator.share({files:[f], title:'Sauvegarde de mes comptes'}); markSaved(); note('lastSave', 'Sauvegarde envoyée aujourd’hui ✓'); }
         catch(e){
           if (e && e.name==='AbortError') return;   // elle a fermé le menu elle-même
           document.getElementById('saveBtn').click();   // l'envoi n'a pas marché : on enregistre le fichier sur le téléphone
@@ -1991,18 +2046,45 @@
     }
   }catch(e){}
   document.getElementById('loadBtn').onclick = ()=>{ skipLock = true; document.getElementById('fileIn').click(); };
+  function confirmRestore(data, prot){
+    const okNew = Array.isArray(data.accounts);
+    show(`<h3>Récupérer cette sauvegarde ?</h3>
+      <p style="font-size:16px;line-height:1.5;color:#4a4c66;margin-bottom:16px">${(()=>{ const accs = okNew ? data.accounts : [data]; const n = accs.reduce((s,a)=>s+((a.ops||[]).length),0); return 'Elle contient '+(okNew? accs.length+' compte'+(accs.length>1?'s':'')+' et ' : '')+n+' opération'+(n>1?'s':'')+'.'; })()} <b>Ce qui est actuellement sur ce téléphone sera remplacé.</b>${prot && !lockGet()?' Vous choisirez ensuite un code d’accès.':''}</p>
+      <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Oui, récupérer</button></div>`);
+    $('#cancel').onclick = close;
+    $('#ok').onclick = ()=>{ D = migrate(data); pickAccount(); save(); close(); viewMonth = mkey(new Date()); render(); renderLockCard(); goto('v-home');
+      if (prot && !lockGet()) openLockSetup(undefined, true);   // sauvegarde protégée sur un téléphone sans code : on en choisit un tout de suite
+    };
+  }
+  // sauvegarde chiffrée : seul le code administrateur l'ouvre (le code d'accès et la phrase n'y servent pas)
+  function openDecrypt(f){
+    show(`<div class="shead"><h3>Sauvegarde protégée</h3></div>
+      <p class="accline" style="margin-bottom:10px">Tapez le <b>code administrateur</b> que Thomas vous a donné.</p>
+      <div class="f"><div class="gbox"><input id="iKeyA" class="admin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX">
+        <div class="help">12 lettres et chiffres. Les tirets et les minuscules ne comptent pas. Votre code à 4 chiffres ne marche pas ici.</div></div></div>
+      <div class="err" id="err"></div>
+      <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Déverrouiller</button></div>`);
+    $('#cancel').onclick = close; setTimeout(()=>{ const i=$('#iKeyA'); if (i) i.focus(); },150);
+    $('#ok').onclick = async ()=>{
+      const v = $('#iKeyA').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if (!v) return $('#err').textContent = 'Tapez le code administrateur.';
+      if (!f.w || !f.w.admin) return $('#err').textContent = 'Cette sauvegarde ne peut pas s’ouvrir.';
+      $('#ok').disabled = true; $('#err').textContent = 'Vérification…';
+      try { const out = await decryptBackup(f, 'admin', v); confirmRestore(out.D, true); }
+      catch(e){ $('#err').textContent = 'Ce n’est pas le bon code administrateur.'; $('#ok').disabled = false; }
+    };
+  }
   document.getElementById('fileIn').onchange = async e=>{
     const file = e.target.files[0]; e.target.value=''; if (!file) return;
     let data;
     try{ data = JSON.parse(await file.text()); }catch(err){ return note('loadMsg', 'Ce fichier n’est pas une sauvegarde.', true); }
+    if (data && data.format==='mescomptes-chiffre'){
+      if (!canCrypt()) return note('loadMsg', 'Ce téléphone ne sait pas ouvrir les sauvegardes protégées.', true);
+      note('loadMsg', ''); return openDecrypt(data);
+    }
     const okOld = data && Array.isArray(data.ops) && Array.isArray(data.fixed), okNew = data && Array.isArray(data.accounts);
     if (!okOld && !okNew) return note('loadMsg', 'Ce fichier n’est pas une sauvegarde.', true);
-    note('loadMsg', '');
-    show(`<h3>Récupérer cette sauvegarde ?</h3>
-      <p style="font-size:16px;line-height:1.5;color:#4a4c66;margin-bottom:16px">${(()=>{ const accs = okNew ? data.accounts : [data]; const n = accs.reduce((s,a)=>s+((a.ops||[]).length),0); return 'Elle contient '+(okNew? accs.length+' compte'+(accs.length>1?'s':'')+' et ' : '')+n+' opération'+(n>1?'s':'')+'.'; })()} <b>Ce qui est actuellement sur ce téléphone sera remplacé.</b></p>
-      <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Oui, récupérer</button></div>`);
-    $('#cancel').onclick = close;
-    $('#ok').onclick = ()=>{ D = migrate(data); pickAccount(); save(); close(); viewMonth = mkey(new Date()); render(); renderLockCard(); goto('v-home'); toast('Vos comptes sont revenus ✓'); };
+    note('loadMsg', ''); confirmRestore(data, false);
   };
 
   /* ===== Ordre des charges fixes : par jour, puis par nom ===== */
@@ -2102,6 +2184,7 @@
   }
   function showLock(){
     if (!lockGet()) return;
+    modalLocked = false;
     typed = ''; paintDots(); lockEl.classList.remove('forgot'); lockEl.hidden = false; document.documentElement.classList.add('locked');
     close();
     if (waitLeft()) showWait(); else lockMsg('Tapez votre code');
@@ -2109,7 +2192,7 @@
   function unlock(){ lockEl.hidden = true; document.documentElement.classList.remove('locked'); typed=''; clearInterval(tick); }
   async function tryCode(){
     const L = lockGet(); if (!L) return unlock();
-    if (await hashOf(L.salt, typed) === L.code){ L.fails = 0; L.until = 0; lockSet(L); unlock(); render(); return; }
+    if (await hashOf(L.salt, typed) === L.code){ L.fails = 0; L.until = 0; if (!L.key){ try { await ensureKey(L, typed, null); } catch(e){} } lockSet(L); unlock(); render(); return; }
     L.fails = (L.fails||0) + 1;
     if (L.fails >= 5){ L.fails = 0; L.until = Date.now() + 30000; }
     lockSet(L);
@@ -2124,22 +2207,25 @@
     if (typed.length===4) setTimeout(tryCode, 120);
   });
   // code oublié
-  document.getElementById('lkForgot').onclick = ()=>{ lockEl.classList.add('forgot'); document.getElementById('lkPhrase').value=''; document.getElementById('lkErr').textContent=''; };
+  const ADMIN = 'f0a6503cb2012393788a6e24eb42ab59752238635bfc8073ffc2c9ce0e87e72e';   // empreinte du code administrateur (12 caractères, détenu par Thomas et deux proches)
+  document.getElementById('lkForgot').onclick = ()=>{ lockEl.classList.add('forgot'); document.getElementById('lkPhrase').value=''; document.getElementById('lkAdmin').value=''; document.getElementById('lkOptAdmin').hidden = true; document.getElementById('lkAdminLnk').hidden = false; document.getElementById('lkErr').textContent=''; };
   document.getElementById('lkBack').onclick = ()=>{ lockEl.classList.remove('forgot'); };
+  document.getElementById('lkAdminLnk').onclick = ()=>{ document.getElementById('lkOptAdmin').hidden = false; document.getElementById('lkAdminLnk').hidden = true; document.getElementById('lkAdmin').focus(); };
+  // compte les essais ratés (code, phrase ou code administrateur) : 5 erreurs = 30 s d'attente
+  function failOnce(){ const L = lockGet(); if (!L) return; L.fails = (L.fails||0)+1; if (L.fails>=5){ L.fails=0; L.until=Date.now()+30000; } lockSet(L); }
+  function waitMsg(){ const w = waitLeft(); if (w){ document.getElementById('lkErr').textContent = 'Trop d’essais. Réessayez dans '+w+' s'; return true; } return false; }
   document.getElementById('lkWithPhrase').onclick = async ()=>{
+    if (waitMsg()) return;
     const L = lockGet(); const v = normPhrase(document.getElementById('lkPhrase').value);
     if (!v) return document.getElementById('lkErr').textContent = 'Tapez votre phrase secrète';
-    if (L && await hashOf(L.salt, v) === L.phrase){ lockSet(null); unlock(); render(); renderLockCard(); }
-    else document.getElementById('lkErr').textContent = 'Ce n’est pas la bonne phrase. Vérifiez, ou utilisez un fichier de sauvegarde.';
+    if (L && await hashOf(L.salt, v) === L.phrase){ L.fails=0; L.until=0; lockSet(L); unlock(); render(); openLockSetup('code', true); }
+    else { failOnce(); document.getElementById('lkErr').textContent = 'Ce n’est pas la bonne phrase. Vérifiez, ou utilisez le code administrateur.'; }
   };
-  document.getElementById('lkWithFile').onclick = ()=>document.getElementById('lkFile').click();
-  document.getElementById('lkFile').onchange = async e=>{
-    const f = e.target.files[0]; e.target.value=''; if (!f) return;
-    let data; try { data = JSON.parse(await f.text()); } catch(err){ return document.getElementById('lkErr').textContent = 'Ce fichier n’est pas une sauvegarde.'; }
-    const ids = new Set(D.accounts.map(a=>a.id));
-    const ok = data && Array.isArray(data.accounts) && data.accounts.some(a=>ids.has(a.id));
-    if (!ok) return document.getElementById('lkErr').textContent = 'Cette sauvegarde ne vient pas de ces comptes.';
-    lockSet(null); unlock(); render(); renderLockCard();   // le fichier sert seulement de preuve : rien n'est remplacé
+  document.getElementById('lkWithAdmin').onclick = async ()=>{
+    if (waitMsg()) return;
+    const v = document.getElementById('lkAdmin').value.toUpperCase().replace(/[^A-Z0-9]/g,'');   // tirets, espaces et minuscules acceptés
+    if (await hashOf('mescomptes-admin', v) === ADMIN){ const L = lockGet(); if (L){ L.fails=0; L.until=0; lockSet(L); } unlock(); render(); openLockSetup(undefined, true); }
+    else { failOnce(); document.getElementById('lkErr').textContent = 'Ce n’est pas le bon code administrateur.'; }
   };
   document.addEventListener('visibilitychange', ()=>{
     if (document.hidden){ if (!skipLock) showLock(); }
@@ -2148,11 +2234,10 @@
 
   // carte « Code d'accès » dans Réglages
   function renderLockCard(){
-    const L = lockGet(), can = !!D.lastSave;
+    const L = lockGet(), can = true;   // plus besoin d'une sauvegarde avant d'activer le code
     document.getElementById('lockCard').innerHTML = `
       <div class="h lkh"><div class="ic">${icon('lock',18,2.2)}</div><h3>Code d’accès</h3><button class="sw2btn ${L?'on':''} ${!L&&!can?'dis':''}" id="lockSw" aria-label="Code d’accès"><i class="sw2"></i></button></div>
-      <p>${L ? 'Activé. Le code est demandé à chaque ouverture de l’application.' : 'Demande un code à 4 chiffres à chaque ouverture de l’application.'}</p>
-      ${!L && !can ? `<div class="lkwarn">${icon('save',15,2.4)}<span>Faites d’abord une sauvegarde : elle servira de secours si vous oubliez votre code.</span></div>` : ''}
+      <p>${L ? 'Activé. Le code est demandé à chaque ouverture de l’application, et vos sauvegardes sont protégées : il faudra le code administrateur pour les récupérer.' : 'Demande un code à 4 chiffres à chaque ouverture de l’application, et protège vos sauvegardes.'}</p>
       ${L ? `<button class="btn-sec" id="lockChg" style="margin-top:0">Changer le code</button><button class="btn-sec" id="lockPhr">Changer la phrase secrète</button>` : ''}`;
     document.getElementById('lockSw').onclick = ()=>{ if (L) askCode('Désactiver le code', ()=>{ lockSet(null); renderLockCard(); }); else if (can) openLockSetup(); };
     if (L){ document.getElementById('lockChg').onclick = ()=>askCode('Changer le code', ()=>openLockSetup('code'));
@@ -2169,29 +2254,34 @@
     $('#ok').onclick = async ()=>{ const L = lockGet(); if (L && await hashOf(L.salt, $('#iCur').value) === L.code){ close(); then(); } else $('#err').textContent = 'Ce n’est pas le bon code.'; };
   }
   // what : undefined (activation : code + phrase), 'code' ou 'phrase'
-  function openLockSetup(what){
+  function openLockSetup(what, forced){
     const wantCode = what!=='phrase', wantPhrase = what!=='code';
-    show(`<div class="shead"><h3>${what==='code'?'Nouveau code':what==='phrase'?'Nouvelle phrase secrète':'Choisir un code d’accès'}</h3></div>
+    modalLocked = !!forced;
+    show(`<div class="shead"><h3>${what==='code'?'Nouveau code':what==='phrase'?'Nouvelle phrase secrète':forced?'Nouveau code et nouvelle phrase':'Choisir un code d’accès'}</h3></div>
+      ${forced?`<p class="accline" style="margin-bottom:10px">Choisissez ${what==='code'?'un nouveau code. Votre phrase secrète reste la même.':'un nouveau code et une nouvelle phrase secrète.'}</p>`:''}
       ${wantCode?`<div class="f"><div class="gbox">${codeField('iC1','Votre code (4 chiffres)')}${codeField('iC2','Retapez-le')}</div></div>`:''}
       ${wantPhrase?`<div class="f"><div class="gbox"><div class="f"><label for="iPh">Phrase secrète</label><input id="iPh" maxlength="80" autocomplete="off" placeholder="ex. mon chat s’appelait Pompon"></div>
         <div class="help">Une phrase dont vous vous souviendrez, pour retrouver l’accès si vous oubliez le code. Les majuscules, les accents et la ponctuation ne comptent pas.</div></div></div>`:''}
       <div class="err" id="err"></div>
-      <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">${what?'Enregistrer':'Activer'}</button></div>`);
-    $('#cancel').onclick = close; setTimeout(()=>{ const i=$(wantCode?'#iC1':'#iPh'); if(i) i.focus(); },150);
+      ${forced?`<button class="btn-main" id="ok">Enregistrer</button>`:`<div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">${what?'Enregistrer':'Activer'}</button></div>`}`);
+    if ($('#cancel')) $('#cancel').onclick = close; setTimeout(()=>{ const i=$(wantCode?'#iC1':'#iPh'); if(i) i.focus(); },150);
     $('#ok').onclick = async ()=>{
       const L = lockGet() || { salt:newSalt() };
       if (wantCode){
         const a = $('#iC1').value, b = $('#iC2').value;
         if (!/^\d{4}$/.test(a)) return $('#err').textContent = 'Le code doit faire exactement 4 chiffres.';
         if (a!==b) return $('#err').textContent = 'Les deux codes ne sont pas identiques.';
-        L.code = await hashOf(L.salt, a);
+        L.code = await hashOf(L.salt, a); L._c = a;
       }
       if (wantPhrase){
         const p = normPhrase($('#iPh').value);
         if (p.length < 4) return $('#err').textContent = 'Écrivez une phrase un peu plus longue (au moins 4 lettres).';
-        L.phrase = await hashOf(L.salt, p);
+        L.phrase = await hashOf(L.salt, p); L._p = p;
       }
-      L.fails = 0; L.until = 0; lockSet(L); close(); renderLockCard();
+      try { await ensureKey(L, L._c, L._p); } catch(e){}
+      delete L._c; delete L._p;
+      L.fails = 0; L.until = 0; lockSet(L); modalLocked = false; close();
+      render(); renderLockCard();
     };
   }
 
