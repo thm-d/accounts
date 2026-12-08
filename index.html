@@ -874,6 +874,77 @@
   .sheet input.pinin{font-size:22px;letter-spacing:10px;text-align:center;font-weight:800}
   .hxlock{border-radius:6px;padding:14px;color:#fff;text-align:center;display:grid;gap:4px;background:linear-gradient(135deg,#4f3df0,#6d5dfc)} .hxlock span{font-size:12px;opacity:.85} .hxlock i{font-style:normal;letter-spacing:4px;margin:4px 0} .hxlock u{font-size:12px;font-weight:700}
   .hxforgot{background:#fff;border-radius:6px;padding:12px;display:grid;gap:6px;font-size:13px} .hxforgot span{border:1.5px solid #e6e7ef;border-radius:4px;padding:7px 9px;font-weight:700} .hxforgot u{color:var(--violet);font-weight:700;font-size:12.5px}
+
+  /* ===== Appui long sur une ligne ===== */
+  #ops .op,.lpm,.lpm *,.seldock,.seldock *,#markPick,#markPick *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .lpm{position:fixed;inset:0;z-index:30;background:rgba(21,22,43,.45)}
+  .lpm .lift{position:fixed;margin:0;background:#fff!important;border-radius:6px!important;outline:2px solid #fff;pointer-events:none}
+  .lpmenu{position:fixed;width:212px;background:#fff;border-radius:10px;overflow:hidden;animation:pop .14s ease}
+  .lpmenu button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:10px 14px;font-size:14px;font-weight:600;color:var(--ink);text-align:left;border-top:1px solid var(--line)}
+  .lpmenu button:first-child{border-top:none}
+  .lpmenu button svg{width:16px;height:16px;color:var(--muted);flex:none}
+  .lpmenu .sep{height:5px;background:#f3f3f8}
+  .lpmenu .sep + button{border-top:none}
+  .lpmenu .red,.lpmenu .red svg{color:var(--out)}
+  /* choix du repère */
+  #markPick .pbox{max-width:260px;padding:14px 14px 10px}
+  #markPick .pbox p{font-size:14px;font-weight:700;margin-bottom:12px}
+  .mkdots{display:flex;flex-wrap:nowrap;justify-content:center;gap:9px;padding:0 0 12px}
+  .mkdots button{width:24px;height:24px;border-radius:50%;border:none;background:var(--d);padding:0;flex:none}
+  .mkdots button.on{outline:2px solid var(--ink);outline-offset:2px}
+  .mknone{width:100%;border:none;border-top:1px solid var(--line);background:none;padding:10px 0 2px;font-size:13px;font-weight:600;color:var(--muted)}
+  /* ===== Sélection de plusieurs lignes ===== */
+  body.selmode nav{display:none}
+  body.selmode .view{padding-bottom:130px}
+  body.selmode #ops .op.line{padding-left:50px}
+  body.selmode #ops .op .st{pointer-events:none}
+  body.selmode{background:#e4e4ec}
+  body.selmode #v-home > :not(#ops){opacity:.28;filter:grayscale(.7);pointer-events:none;transition:opacity .2s}
+  body.selmode #ops{background:transparent}
+  body.selmode #ops .op.line{background:#f1f1f6!important}
+  body.selmode #ops .op.line > :not(.selcb){opacity:.42;transition:opacity .15s}
+  body.selmode #ops .op.line.marked::before{opacity:.35}
+  body.selmode #ops .op.picked{background:#fff!important}
+  body.selmode #ops .op.picked > :not(.selcb){opacity:1}
+  body.selmode #ops .op.picked.marked::before{opacity:1}
+  body.selmode .selcb{border-color:var(--violet);outline:4px solid rgba(109,93,252,.16)}
+  body.selmode #ops .op{cursor:pointer}
+  #ops .op.fresh{animation:fresh 1.4s ease}
+  @keyframes fresh{0%,35%{background:var(--violet-soft)}}
+  #ops .op.picked{background:var(--violet-soft)!important}
+  .selcb{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid #c9c9d8;background:#fff;display:grid;place-items:center;color:#fff;z-index:2;pointer-events:none}
+  .picked .selcb{background:var(--violet);border-color:var(--violet)}
+  .seldock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:516px;margin:0 auto;z-index:15;border-radius:12px;padding:13px 12px 12px 16px;color:#fff;background:linear-gradient(135deg,#6d5dfc,#c04bd9)}
+  .seldock[hidden]{display:none}
+  .sdh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .sdt{flex:1;min-width:0}
+  .sdt{display:flex;align-items:baseline;gap:10px}
+  .sdt b{font-size:14px;font-weight:700;white-space:nowrap}
+  .sdall{border:none;background:none;color:#fff;padding:0;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;opacity:.85;white-space:nowrap}
+  .sdx{width:30px;height:30px;border:none;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;padding:0;flex:none}
+  .sdx svg{width:16px;height:16px}
+  .sda{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-right:4px}
+  .sda button{height:42px;border:none;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;padding:0}
+  .sda button em{font-style:normal;font-size:13px;font-weight:700}
+  .sda button svg{width:15px;height:15px}
+  .sda .red{background:#fff;color:var(--out)}
+  .sda button:disabled{opacity:.45}
+  /* ===== Calculette ===== */
+  .calcu{display:block}
+  .calcu .cdisp{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-align:right;margin-bottom:12px;min-height:78px}
+  .calcu .cexp{font-size:15px;color:var(--muted);font-weight:600;min-height:20px;word-break:break-all}
+  .calcu .cres{font-size:32px;font-weight:800;color:var(--ink);word-break:break-all;line-height:1.2}
+  .calcu .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .calcu .ckeys button{height:54px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:21px;font-weight:700;color:var(--ink);padding:0}
+  .calcu .ckeys .op2{background:var(--violet-soft);border-color:transparent;color:var(--violet)}
+  .calcu .ckeys .cl{color:var(--out);font-size:17px}
+  .calcu .ckeys .eq{background:var(--violet);border-color:transparent;color:#fff}
+  .calcu .ckeys .zero{grid-column:span 2}
+  .hxlpm{display:grid;background:#fff;border-radius:8px;overflow:hidden;font-size:13px;font-weight:700;max-width:230px;margin:0 auto}
+  .hxlpm span{padding:8px 12px;border-top:1px solid var(--line)}.hxlpm span:first-child{border-top:none}.hxlpm .r{color:var(--out);border-top:5px solid var(--bg)}
+  .hxsel{border-radius:10px;padding:10px 12px;color:#fff;background:linear-gradient(135deg,#6d5dfc,#c04bd9);font-size:13px}
+  .hxsel b{font-size:13px;margin-right:8px}.hxsel u{font-weight:600;font-size:11.5px;opacity:.85}
+  .hxsel div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.hxsel div span{background:rgba(255,255,255,.18);border-radius:6px;padding:6px 0;text-align:center;font-weight:700;font-size:11.5px}.hxsel div .r{background:#fff;color:var(--out)}
 </style>
 </head>
 <body>
@@ -903,7 +974,7 @@
     </div>
     <div class="listhead">
       <button class="addbtn" id="fab" aria-label="Ajouter une dépense ou une rentrée"><span data-i="plus"></span></button>
-      <div class="lh-right"><button class="srbtn" id="srOpen" aria-label="Rechercher une ligne"><span data-i="search"></span></button><button class="infobtn" id="infoBtn" aria-label="Que veulent dire les ronds ?">?</button></div>
+      <div class="lh-right"><button class="srbtn" id="calcOpen" aria-label="Calculette"><span data-i="calc"></span></button><button class="srbtn" id="srOpen" aria-label="Rechercher une ligne"><span data-i="search"></span></button><button class="infobtn" id="infoBtn" aria-label="Que veulent dire les ronds ?">?</button></div>
     </div>
     <div class="srbar" id="srBar" hidden>
       <span class="sri" data-i="search"></span>
@@ -957,7 +1028,7 @@
     <div class="top"><div><div class="hello">Mon application</div><h1>Comment ça marche</h1></div></div>
     <p class="intro">Tout ce qu'il faut savoir pour utiliser l'application. Touchez un titre pour l'ouvrir. Les petites images sont des exemples : vos montants à vous seront différents.</p>
     <div class="hgrp">Les premiers pas</div>
-    <details class="hq"><summary><span class="hqi">➕</span><span class="hqt">Ajouter une dépense ou une rentrée</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Sur l'accueil, touchez le bouton violet <b>+</b> (au-dessus de la liste).</li><li>En haut de la fenêtre, choisissez <b>Dépense</b> (de l'argent qui part), <b>Rentrée</b> (de l'argent qui arrive, ex. la retraite) ou <b>Livret</b> (un virement avec votre livret, voir plus bas).</li><li>Tapez le <b>montant</b> sans signe moins : c'est le choix Dépense / Rentrée qui décide si l'argent part ou arrive.</li><li>Écrivez <b>ce que c'est</b> (ex. « Leclerc »), vérifiez <b>le jour</b>, puis touchez <b>Enregistrer</b>.</li></ol><div class="hbox hex"><b class="ht">Exemple</b>Vous payez 45 € chez Leclerc : <b>+</b> → Dépense → tapez <b>45</b> → écrivez <b>Leclerc</b> → Enregistrer. La ligne apparaît dans la liste du mois, en rouge : <b>−45,00 €</b>.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Tout le reste (budget, réserve, moyen de paiement, couleur, commentaire) est <b>facultatif</b>. Vous pouvez le remplir plus tard.<br><br><b>Pour corriger une ligne</b>, touchez son nom : la même fenêtre s'ouvre avec « Modifier ». <b>Pour la supprimer</b>, touchez la petite poubelle rouge en haut à droite de cette fenêtre.</div></div></details>
+    <details class="hq"><summary><span class="hqi">➕</span><span class="hqt">Ajouter une dépense ou une rentrée</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Sur l'accueil, touchez le bouton violet <b>+</b> (au-dessus de la liste).</li><li>En haut de la fenêtre, choisissez <b>Dépense</b> (de l'argent qui part), <b>Rentrée</b> (de l'argent qui arrive, ex. la retraite) ou <b>Livret</b> (un virement avec votre livret, voir plus bas).</li><li>Tapez le <b>montant</b> sans signe moins : c'est le choix Dépense / Rentrée qui décide si l'argent part ou arrive.</li><li>Écrivez <b>ce que c'est</b> (ex. « Leclerc »), vérifiez <b>le jour</b>, puis touchez <b>Enregistrer</b>.</li></ol><div class="hbox hex"><b class="ht">Exemple</b>Vous payez 45 € chez Leclerc : <b>+</b> → Dépense → tapez <b>45</b> → écrivez <b>Leclerc</b> → Enregistrer. La ligne apparaît dans la liste du mois, en rouge : <b>−45,00 €</b>.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Tout le reste (budget, réserve, moyen de paiement, couleur, commentaire) est <b>facultatif</b>. Vous pouvez le remplir plus tard.<br><br><b>Pour corriger une ligne</b>, touchez son nom : la même fenêtre s'ouvre avec « Modifier ». <b>Pour la supprimer</b>, touchez la petite poubelle rouge en haut à droite de cette fenêtre.<br><br><b>Raccourci</b> : restez appuyé sur une ligne pour ouvrir un petit menu (Modifier, Dupliquer, Repère, Supprimer…). Voir « Le petit menu d’une ligne ».</div></div></details>
     <details class="hq"><summary><span class="hqi">⭕</span><span class="hqt">Les trois ronds : notée, vue sur la banque, mise de côté</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Chaque ligne a un rond à gauche. Il dit où en est la ligne. <b>Touchez le rond</b> pour passer d'un état au suivant : vide → coche verte → croix grise → vide…</p><figure class="hshot"><div class="hsc"><div class="hxl "><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Pharmacie</b><em class="">−12,50 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp">💳 Carte</span></span></span></div><div class="hxl "><span class="hxst ok">✓</span><span class="hxb"><span class="hxr"><b>Leclerc</b><em class="">−45,00 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp">💳 Carte</span></span></span></div><div class="hxl off"><span class="hxst off">✕</span><span class="hxb"><span class="hxr"><b>Restaurant</b><em class="">−38,00 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp">💳 Carte</span></span></span></div></div></figure><ul class="hlist"><li><b>Rond vide — « notée »</b> : vous l'avez notée, mais elle n'est pas encore passée sur votre compte en banque (ex. un chèque pas encore encaissé).</li><li><b>Coche verte — « vue sur la banque »</b> : vous l'avez vue sur votre relevé ou sur l'appli de la banque. Cochez-la à ce moment-là.</li><li><b>Croix grise — « mise de côté »</b> : la ligne reste visible mais barrée, et <b>ne compte plus nulle part</b> (ni dans le solde, ni dans les budgets). Pratique pour un achat annulé ou remboursé, si vous préférez le garder en souvenir plutôt que le supprimer.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Le bouton <b>?</b> à droite, au-dessus de la liste, rappelle ce que veulent dire les ronds.</div></div></details>
     <details class="hq"><summary><span class="hqi">🟣</span><span class="hqt">Lire la carte violette</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><figure class="hshot"><div class="hsc"><div class="hxhero"><div class="hxhl">🏛 Sur mon compte aujourd’hui <i class="hn">1</i></div><div class="hxha">520,97 €</div><div class="hxhs"><div class="hxhr"><span>Quand tout sera passé <i class="hn">2</i></span><b>468,22 €</b></div><small>2 opérations en attente</small><div class="hxhr hxsep"><span>Après mes budgets <i class="hn">3</i></span><b>290,00 €</b></div><small>178,22 € encore prévus pour mes budgets</small></div></div></div></figure><ul class="hlist hnum"><li><i class="hn">1</i><b>Sur mon compte aujourd’hui</b> : ce que la banque devrait afficher. On part de votre solde de départ, et on ne compte que les lignes <b>cochées en vert</b>. C'est ce chiffre qu'on compare au relevé.</li><li><i class="hn">2</i><b>Quand tout sera passé</b> : le même calcul, mais en comptant aussi les lignes <b>notées</b> (rond vide), qui ne sont pas encore passées à la banque. C'est ce qui vous restera vraiment. Juste en dessous, « 2 opérations en attente » : le nombre de lignes encore notées.</li><li><i class="hn">3</i><b>Après mes budgets</b> (seulement si vous avez des budgets) : ce qui reste une fois mis de côté ce que vous avez encore prévu de dépenser dans vos budgets ce mois-ci. C'est l'argent vraiment <b>libre</b>.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Votre compte affiche 520,97 € à la banque. Vous avez noté 52,75 € de dépenses pas encore passées : quand elles passeront, il restera 468,22 €. Il vous reste aussi 178,22 € prévus pour les courses et les loisirs : l'argent libre pour le reste est donc de 290 €.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Le petit <b>crayon</b> à côté du titre sert à corriger le <b>montant de départ</b> : voir la rubrique juste en dessous.<br><br>La carte regarde toujours le <b>mois en cours</b> et les mois passés : les lignes notées dans les mois à venir ne changent pas ces chiffres.</div></div></details>
     <details class="hq"><summary><span class="hqi">🏁</span><span class="hqt">Le montant de départ (et le crayon pour le corriger)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Au tout premier lancement, l'application demande : <b>« Combien avez-vous sur votre compte aujourd’hui ? »</b>. C'est le <b>point de départ</b>. Ensuite, elle n'a plus besoin de la banque : elle part de ce montant, ajoute les rentrées et retire les dépenses que vous notez.</p><div class="hbox hex"><b class="ht">Exemple</b>Le 1er décembre, la banque affiche <b>1 000 €</b>. Vous tapez 1 000 au démarrage.<br>Le 3, vous payez 45 € chez Leclerc et vous le notez. Le 5, la dépense apparaît à la banque : vous la cochez en vert.<br>➜ L'application affiche <b>955 €</b>, exactement comme la banque. 🎯</div><p><b>À quoi sert le crayon ?</b> Le petit crayon à côté de « Sur mon compte aujourd’hui » permet de <b>changer ce montant de départ</b>. On ne s'en sert que s'il y a eu un <b>couac</b> au début, par exemple :</p><ul class="hlist"><li>vous vous êtes <b>trompée en le tapant</b> (1 000 au lieu de 1 100) ;</li><li>une dépense faite <b>avant</b> de commencer l'application n'était pas encore passée à la banque le jour où vous avez tapé le montant ;</li><li>après toutes les vérifications, il reste un <b>petit écart</b> que vous n'arrivez pas à expliquer.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>L'application dit <b>955 €</b>, la banque dit <b>950 €</b>. 🔍 Vous vérifiez : toutes les lignes passées sont cochées, rien n'est oublié ce mois-ci. Les 5 € d'écart datent d'avant le départ.<br>➜ Crayon → vous remplacez <b>1 000</b> par <b>995</b> → Enregistrer. L'application affiche maintenant <b>950 €</b>, comme la banque. ✅</div><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Avant de toucher au crayon</b>, vérifiez toujours d'abord : les lignes passées sont-elles bien <b>cochées en vert</b> ? Une dépense a-t-elle été <b>oubliée</b> ? Si l'écart vient d'une dépense récente (frais de banque du mois, par exemple), notez-la plutôt comme une dépense normale : le crayon, c'est pour ce qui date d'avant le départ.<br><br><b>Positif / Négatif</b> : si le compte était à découvert au départ, choisissez Négatif.<br><br>Changer le montant de départ décale <b>tous</b> les chiffres de la carte violette d'autant, mais ne touche à aucune ligne.</div></div></details>
@@ -965,7 +1036,7 @@
     <div class="hgrp">Organiser ses dépenses</div>
     <details class="hq"><summary><span class="hqi">🛒</span><span class="hqt">Les budgets</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Un budget, c'est une somme que vous vous fixez <b>chaque mois</b> pour un type de dépense : par exemple 250 € pour le quotidien, 100 € pour les loisirs. Il <b>ne déplace pas d'argent</b> : c'est un repère, pour savoir où vous en êtes.</p><p><b>Créer un budget</b> : onglet <b>Budgets</b> → « Créer un budget » → un nom, un montant par mois, un petit dessin et une couleur.</p><p><b>Mettre une dépense dans un budget</b> : dans la fenêtre de la dépense, bloc <b>« Ranger dans »</b>, touchez le nom du budget.</p><figure class="hshot"><div class="hsc"><div class="hxbud"><span>🛒</span><b>Quotidien</b><i><u style="width:23%"></u></i><em>192,67 €</em><small>/ 250 €</small></div><div class="hxbud"><span>✨</span><b>Loisirs</b><i><u style="width:100%;background:#f0586a"></u></i><em style="color:#c8475a">−12 €</em><small>/ 100 €</small></div></div><figcaption>Sur l’accueil, « Mes budgets du mois »</figcaption></figure><p>Sur l'accueil, le montant en couleur est <b>ce qu'il vous reste</b> dans le budget, et le petit chiffre gris est le budget total. « <b>192,67 € / 250 €</b> » veut dire : il reste 192,67 € sur les 250 € prévus (57,33 € ont déjà été dépensés). Si le montant devient <b style="color:#c8475a">rouge avec un moins</b>, le budget est dépassé de cette somme.</p><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Les budgets <b>repartent à zéro le 1er de chaque mois</b>. Les dépenses du mois précédent restent dans l'historique, mais ne comptent plus.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Les lignes rangées dans un budget prennent un fond clair de la couleur du budget, avec une étiquette à son nom. Le budget ne compte que les lignes <b>notées ou cochées</b>, pas les lignes barrées.<br><br>Dans l'onglet Budgets, restez appuyée sur un budget pour le <b>déplacer</b> dans la liste.</div></div></details>
     <details class="hq"><summary><span class="hqi">🗂</span><span class="hqt">« Ranger dans » et « Répartir »</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans la fenêtre d'une dépense, le bloc <b>« Ranger dans »</b> sert à dire <b>où va l'argent</b>. Il a deux parties :</p><ul class="hlist"><li><b>BUDGET</b> : la dépense compte dans ce budget.</li><li><b>PAYÉ AVEC UNE RÉSERVE</b> : la dépense est payée avec l'argent mis de côté sur le livret (voir « Payer un achat avec une réserve »).</li></ul><p>Un seul choix possible : toucher un bouton met <b>toute</b> la dépense dedans.</p><p><b>Répartir</b> (le petit bouton en haut à droite du bloc) sert quand une même dépense va à <b>plusieurs endroits</b>. Une ligne s'affiche pour chaque budget et chaque réserve, avec un montant à taper. En dessous, une phrase fait le compte :</p><figure class="hshot"><div class="hsc"><div class="hxsum">Rangé : <b class="ok">40,00 €</b> sur 50,00 € · <span>10,00 € non rangés</span></div></div></figure><ul class="hlist"><li><b>« Rangé : 40 € sur 50 € »</b> : vous avez réparti 40 € des 50 € de la dépense.</li><li><b>« 10 € non rangés »</b> : le reste n'est ni dans un budget ni payé avec une réserve. C'est permis : ce n'est ni une erreur ni une obligation.</li><li>Si vous rangez <b>plus</b> que la dépense, la phrase l'indique en rouge et l'application refuse d'enregistrer.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Au supermarché, vous payez 50 € : 10 € de cadeaux de Noël, 25 € de courses, 15 € de pharmacie. Répartir → Noël <b>10</b>, Courses <b>25</b>, Pharmacie <b>15</b>. Chaque budget ne compte que sa part, et les 10 € de Noël seront « à reprendre du livret ».</div><div class="hbox htip"><b class="ht">Bon à savoir</b>« Un seul choix » (au même endroit que Répartir) ramène aux boutons.</div></div></details>
-    <details class="hq"><summary><span class="hqi">🎨</span><span class="hqt">Les repères de couleur</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le <b>repère</b> est une couleur que vous pouvez donner à une dépense (fenêtre de la dépense → <b>Détails</b> → <b>Repère</b>). La ligne a alors un <b>trait de couleur</b> à gauche. Le repère est indépendant des budgets : c'est à vous de décider ce que veut dire chaque couleur (ex. gris = voiture, violet = sorties).</p><figure class="hshot"><div class="hsc"><div class="hxrep"><div class="hxrh"><b>Par repère</b><span><b>131,15 €</b> sur 184,73 € dépensés</span></div><div class="hxbar"><i style="flex:60;background:#6d5dfc"></i><i style="flex:25;background:#f0586a"></i><i style="flex:16;background:#f59e0b"></i><i style="flex:6;background:#6b7280"></i><i style="flex:54;background:#e6e7ef"></i></div></div></div><figcaption>Au-dessus de la liste du mois</figcaption></figure><p>Dès qu'une dépense du mois a un repère, un bloc <b>« Par repère »</b> apparaît au-dessus de la liste :</p><ul class="hlist"><li>« <b>131,15 € sur 184,73 € dépensés</b> » : 131,15 € de dépenses ont une couleur, sur 184,73 € dépensés en tout ce mois-ci.</li><li>La <b>barre</b> est découpée selon la part de chaque couleur. Le gris clair à la fin, ce sont les dépenses sans repère.</li><li>Touchez le bloc pour le <b>déplier</b> : une ligne par couleur, de la plus grosse à la plus petite, avec le nombre de dépenses, le pourcentage du mois et le montant.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Seules les <b>dépenses</b> du mois affiché comptent : pas les rentrées, pas les lignes barrées, pas les virements avec le livret. Le bloc se cache pendant une recherche.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🎨</span><span class="hqt">Les repères de couleur</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le <b>repère</b> est une couleur que vous pouvez donner à une dépense (fenêtre de la dépense → <b>Détails</b> → <b>Repère</b>, ou plus vite : <b>restez appuyé</b> sur la ligne → <b>Repère couleur</b>). Pour en colorer plusieurs d’un coup, voir « Choisir plusieurs lignes d’un coup ». La ligne a alors un <b>trait de couleur</b> à gauche. Le repère est indépendant des budgets : c'est à vous de décider ce que veut dire chaque couleur (ex. gris = voiture, violet = sorties).</p><figure class="hshot"><div class="hsc"><div class="hxrep"><div class="hxrh"><b>Par repère</b><span><b>131,15 €</b> sur 184,73 € dépensés</span></div><div class="hxbar"><i style="flex:60;background:#6d5dfc"></i><i style="flex:25;background:#f0586a"></i><i style="flex:16;background:#f59e0b"></i><i style="flex:6;background:#6b7280"></i><i style="flex:54;background:#e6e7ef"></i></div></div></div><figcaption>Au-dessus de la liste du mois</figcaption></figure><p>Dès qu'une dépense du mois a un repère, un bloc <b>« Par repère »</b> apparaît au-dessus de la liste :</p><ul class="hlist"><li>« <b>131,15 € sur 184,73 € dépensés</b> » : 131,15 € de dépenses ont une couleur, sur 184,73 € dépensés en tout ce mois-ci.</li><li>La <b>barre</b> est découpée selon la part de chaque couleur. Le gris clair à la fin, ce sont les dépenses sans repère.</li><li>Touchez le bloc pour le <b>déplier</b> : une ligne par couleur, de la plus grosse à la plus petite, avec le nombre de dépenses, le pourcentage du mois et le montant.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Seules les <b>dépenses</b> du mois affiché comptent : pas les rentrées, pas les lignes barrées, pas les virements avec le livret. Le bloc se cache pendant une recherche.</div></div></details>
     <details class="hq"><summary><span class="hqi">🔁</span><span class="hqt">Les charges fixes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Ce qui revient tout seul : loyer, électricité, téléphone, retraite… Onglet <b>Fixes</b> → « Ajouter une charge fixe » → à payer ou à recevoir, le nom, <b>Chaque mois</b> ou <b>Chaque année</b>, le jour (et le mois pour une annuelle), le montant.</p><figure class="hshot"><div class="hsc"><div class="hxl fix"><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Loyer</b><em class="">−650,00 €</em></span><span class="hxr"><small>ven. 1 déc.</small><span class="hxp">⬇ Prélevé</span></span></span></div></div><figcaption>Une charge fixe dans la liste : fond bleu clair</figcaption></figure><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b><ul class="hlist"><li><b>Charges mensuelles</b> : au début de chaque mois, elles s'ajoutent toutes seules dans la liste, au jour choisi, en <b>notée</b> (rond vide). Quand vous les voyez passer à la banque, cochez-les comme les autres.</li><li><b>Charges annuelles</b> (ex. la taxe foncière) : elles sont <b>déjà placées à l'avance</b> dans les mois à venir. Vous pouvez les voir en avançant les mois. Elles ne comptent dans la carte violette qu'une fois leur mois arrivé.</li><li>Si vous <b>modifiez</b> une charge fixe, la ligne du mois en cours (si elle n'est pas encore cochée) et celles des mois à venir sont mises à jour. Les mois passés ne bougent pas.</li></ul></div><div class="hbox htip"><b class="ht">Bon à savoir</b>Dans l'onglet Fixes, elles sont rangées par jour (<b>Du 1 au 31</b>) et les annuelles par date (<b>De janvier à décembre</b>). Le bouton à droite du titre inverse l'ordre.<br><br>Pour arrêter une charge : ouvrez-la → poubelle → « Oui, arrêter ». Elle ne s'ajoutera plus, l'historique reste.</div></div></details>
     <div class="hgrp">Le livret et les réserves</div>
     <details class="hq"><summary><span class="hqi">🎄</span><span class="hqt">À quoi servent les réserves</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le livret contient de l'argent mis de côté pour plusieurs choses à la fois. Les <b>réserves</b> servent à savoir <b>combien est prévu pour quoi</b> : par exemple 100 € pour Noël, 300 € pour les impôts. Vous les trouvez dans l'onglet <b>Réserves</b>.</p><figure class="hshot"><div class="hsc"><div class="hxtot"><span>Total sur le livret</span><b>150,00 €</b><small>Prévu chaque mois<em>80,00 €</em></small></div><div class="hxres"><span>🎄</span><span><b>Noël</b><small>50 € / mois</small></span><em>100,00 €</em></div><div class="hxres"><span>✨</span><span><b>Sport</b><small>30 € / mois</small></span><em style="color:#6d5dfc">50,00 €</em></div></div></figure><ul class="hlist"><li><b>Total sur le livret</b> : l'addition de toutes les réserves. Il devrait correspondre à ce que la banque affiche pour le livret.</li><li><b>« 50 € / mois »</b> sous le nom : le montant que vous avez prévu de mettre <b>chaque mois</b> dans cette réserve (fenêtre de la réserve → « Chaque mois, je prévois »). C'est <b>un simple rappel</b> : rien n'est versé automatiquement.</li><li><b>Prévu chaque mois</b> : l'addition de ces rappels, c'est-à-dire le virement à faire chaque mois vers le livret.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Corriger une réserve</b> : touchez-la → « Corriger la réserve » → Ajouter ou Retirer un montant. Cela change la réserve <b>sans</b> ajouter de ligne sur le compte (pour rattraper un oubli, par exemple).<br><br>Chaque compte a ses propres réserves. Restez appuyée sur une réserve pour la déplacer dans la liste.</div></div></details>
@@ -973,6 +1044,9 @@
     <details class="hq"><summary><span class="hqi">💳</span><span class="hqt">Payer un achat avec une réserve, et l’argent « à reprendre »</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Parfois, vous payez à la carte depuis votre compte quelque chose qui était prévu dans une réserve (ex. les cadeaux de Noël). L'argent est encore sur le livret : il faudra le faire revenir.</p><ol class="hsteps"><li>Notez la dépense normalement, et dans <b>« Ranger dans »</b>, partie <b>PAYÉ AVEC UNE RÉSERVE</b>, touchez la réserve (ex. Noël).</li><li>Un petit encadré violet le rappelle : « Cet argent sera à reprendre du livret ».</li></ol><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>La réserve <b>baisse tout de suite</b>. Le montant s'ajoute à <b>« À reprendre du livret »</b> : un encadré dans l'onglet Réserves et un rappel sur l'accueil, sous la carte violette.</div><figure class="hshot"><div class="hsc"><div class="hxrec"><div><b>À reprendre du livret</b><em>110,00 €</em></div><small>Achats payés avec vos réserves. Faites un virement du livret vers votre compte, puis appuyez sur le bouton.</small><span class="hxbtn">J’ai fait le virement</span></div></div></figure><p>Quand vous avez fait le virement du livret vers le compte (sur l'appli de la banque), touchez <b>« J’ai fait le virement »</b>. Le montant est déjà rempli. Une seule ligne <b>« Retour du livret »</b> s'ajoute sur le compte, et le compteur revient à zéro.</p><div class="hbox hex"><b class="ht">Exemple</b>Vous achetez 50 € de cadeaux puis 60 € de sapin et décorations, payés avec la réserve Noël. Noël baisse de 110 €, et « À reprendre du livret » affiche 110 €. Vous faites <b>un seul virement</b> de 110 € du livret vers le compte, puis « J’ai fait le virement ».</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Si vous n'avez viré qu'une partie, corrigez le montant dans la fenêtre : le reste restera « à reprendre ».<br><br>Le « Total sur le livret » compte aussi cet argent pas encore repris : il est toujours sur le livret.</div></div></details>
     <div class="hgrp">Les outils pratiques</div>
     <details class="hq"><summary><span class="hqi">🔍</span><span class="hqt">Chercher une dépense</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Sur l'accueil, touchez la <b>loupe</b> (à droite, au-dessus de la liste).</li><li>Tapez un mot. La liste du mois ne garde que les lignes qui le contiennent, au fur et à mesure.</li><li>Pour fermer la recherche et retrouver toute la liste, touchez la <b>croix</b>.</li></ol><figure class="hshot"><div class="hsc"><div class="hxsr">🔍 <b>coiff</b><span>✕</span></div><div class="hxsri"><b>1 résultat</b> en décembre · 6 au total sur 6 mois</div><div class="hxsrn"><span>‹ nov. (1)</span><span></span></div></div></figure><ul class="hlist"><li>La recherche regarde le <b>nom</b> de la ligne et son <b>commentaire</b>.</li><li>Elle trouve un <b>morceau de mot</b> : « coiff » trouve « Coiffeur », et « ur » trouve « Courses », « Fleuriste »… Plus vous tapez de lettres, plus c'est précis.</li><li>Les <b>majuscules et les accents</b> ne comptent pas : « ecole » trouve « École ».</li><li>Sous la recherche : le nombre de résultats <b>dans le mois affiché</b>, et le total sur tous les mois.</li><li>Le bouton <b>‹ nov. (1)</b> emmène directement au mois <b>précédent</b> qui a un résultat, et <b>oct. (2) ›</b> au suivant. Les mois sans résultat sont sautés. Les flèches du mois marchent aussi : la recherche reste active.</li><li>Pendant une recherche, les totaux rouge et vert sous le mois ne comptent <b>que les résultats</b> : pratique pour savoir combien vous avez dépensé chez le coiffeur ce mois-ci.</li></ul></div></details>
+    <details class="hq"><summary><span class="hqi">👆</span><span class="hqt">Le petit menu d’une ligne (rester appuyé)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p><b>Restez appuyé</b> une demi-seconde sur une ligne de la liste : le reste de l’écran s’assombrit et un petit menu s’ouvre.</p><figure class="hshot"><div class="hsc"><div class="hxlpm"><span>✏️ Modifier</span><span>📄 Dupliquer</span><span>📄 Dupliquer à aujourd’hui</span><span>⚪ Repère couleur</span><span>☑️ Sélectionner plusieurs</span><span class="r">🗑 Supprimer</span></div></div></figure><ul class="hlist"><li><b>Modifier</b> : ouvre la fenêtre de la ligne, comme quand on la touche.</li><li><b>Dupliquer</b> : ajoute tout de suite une copie identique de la ligne (même montant, même date, même rond, même repère…). Elle apparaît dans la liste, un court instant surlignée.</li><li><b>Dupliquer à aujourd’hui</b> : même chose, mais la copie est datée d’aujourd’hui, avec un rond vide (pas encore passée à la banque). Pratique pour un achat qui revient souvent (boulangerie, pharmacie…).</li><li>Pour changer quelque chose sur la copie, touchez-la ensuite comme d’habitude.</li><li><b>Repère couleur</b> : choisissez une couleur, ou « Retirer le repère ».</li><li><b>Sélectionner plusieurs</b> : voir « Choisir plusieurs lignes d’un coup ».</li><li><b>Supprimer</b> : l’application demande confirmation avant d’effacer.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Touchez à côté du menu pour le fermer sans rien faire. Si vous bougez le doigt pendant l’appui (pour faire défiler), le menu ne s’ouvre pas. Toucher simplement une ligne ouvre toujours sa fenêtre, comme avant.</div></div></details>
+    <details class="hq"><summary><span class="hqi">☑️</span><span class="hqt">Choisir plusieurs lignes d’un coup</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Restez appuyé sur une ligne, puis touchez <b>Sélectionner plusieurs</b>. Cette ligne est déjà cochée.</li><li>Touchez les autres lignes pour les <b>cocher</b> ou les décocher. Une case violette apparaît à gauche de chaque ligne, et le reste de l’écran s’efface pour qu’on la repère. Les lignes cochées s’éclairent ; leurs petits ronds restent visibles, pour voir tout de suite l’effet de « Passées ».</li><li>En bas, un bloc violet montre le <b>nombre de lignes et leur total</b>, et trois boutons.</li></ol><figure class="hshot"><div class="hsc"><div class="hxsel"><b>3 lignes · −87,60 €</b><u>Tout cocher</u><div><span>✓ Passées</span><span>○ Repère</span><span class="r">🗑 Supprimer</span></div></div></div></figure><ul class="hlist"><li><b>Passées</b> : met la coche verte (vue sur la banque) sur toutes les lignes choisies. Si elles l’ont déjà toutes, le bouton devient <b>Pas passées</b> et enlève la coche.</li><li><b>Repère</b> : donne la même couleur à toutes les lignes choisies, ou retire leur repère.</li><li><b>Supprimer</b> : efface les lignes choisies, après confirmation.</li><li><b>Tout cocher</b> : coche toutes les lignes du mois affiché (ou seulement les résultats, pendant une recherche). Il devient ensuite « Tout décocher ».</li><li>La <b>croix</b> en haut à droite du bloc ferme la sélection.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Vous voulez savoir combien ont coûté vos trois passages à la pharmacie : cochez-les, le total s’affiche dans le bloc violet, puis touchez la croix. Rien n’a été modifié.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Pendant la sélection, les onglets du bas sont cachés et toucher une ligne la coche au lieu de l’ouvrir. Après « Passées » ou « Repère », les lignes restent cochées : vous pouvez enchaîner. Les virements avec le livret ne prennent pas de repère.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🧮</span><span class="hqt">La calculette</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Pour un petit calcul sans quitter l’application : sur l’accueil, touchez la <b>calculette</b>, à gauche de la loupe, au-dessus de la liste.</p><ul class="hlist"><li>Tapez votre calcul avec <b>+ − × ÷</b>. Le résultat s’affiche en grand au fur et à mesure ; <b>=</b> le garde pour continuer à calculer avec.</li><li><b>C</b> efface tout, la touche <b>⌫</b> efface le dernier chiffre.</li><li>Le <b>%</b> marche comme sur une calculette de poche : <b>50 + 10 %</b> donne 55, <b>50 − 20 %</b> donne 40, <b>50 × 10 %</b> donne 5.</li><li>Les multiplications et divisions passent avant les additions : <b>2 + 3 × 4</b> donne 14.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>3 baguettes à 1,20 € et un croissant à 1,10 € : tapez <b>3 × 1,2 + 1,1</b> → <b>4,7</b>.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>La calculette ne note rien dans vos comptes. Touchez « Fermer » pour revenir à la liste.</div></div></details>
     <details class="hq"><summary><span class="hqi">🧾</span><span class="hqt">Le moyen de paiement, le commentaire</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans la fenêtre d'une dépense, la carte <b>Détails</b> permet de choisir <b>comment vous avez payé</b> (Carte, Chèque, Virement, Espèces, Prélevé). Il s'affiche à droite de la ligne.</p><figure class="hshot"><div class="hsc"><div class="hxl "><span class="hxst ok">✓</span><span class="hxb"><span class="hxr"><b>Boulangerie</b><em class="">−4,50 €</em></span><span class="hxr"><small>lun. 7 déc. <span class="hxcm">💬</span></small><span class="hxp">💳 Carte</span></span></span></div><div class="hxl "><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Fleuriste</b><em class="">−18,90 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp"><span class="hxpe">💳</span></span></span></span></div></div></figure><ul class="hlist"><li><b>Raccourci</b> : touchez directement l'étiquette du moyen de paiement sur la ligne (ou le petit cadre pointillé s'il n'y en a pas) pour le choisir sans ouvrir la dépense.</li><li>Le <b>commentaire</b> (en bas de la fenêtre) sert à noter un détail, ex. « cadeau pour Julie, à rembourser ». Une petite bulle 💬 apparaît sur la ligne. On peut le retrouver avec la recherche.</li></ul></div></details>
     <details class="hq"><summary><span class="hqi">👛</span><span class="hqt">Plusieurs comptes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le nom du compte, en haut de l'accueil (avec une petite flèche), ouvre la liste de vos comptes : touchez-en un pour <b>changer de compte</b>, le crayon pour le <b>renommer ou changer sa couleur</b>, ou « Ajouter un compte ».</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Chaque compte a <b>ses propres</b> lignes, budgets, charges fixes et réserves, et une couleur de fond différente pour ne pas les confondre. Le montant affiché à côté de chaque compte est celui « Sur mon compte aujourd’hui ».</div></div></details>
     <div class="hgrp">Ne rien perdre</div>
@@ -1045,6 +1119,12 @@
 </div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="cfm" id="cfm" role="alertdialog" aria-modal="true"><div class="cbox"><div class="cic" data-i="trash"></div><p></p><div class="cbtns"><button class="no">Annuler</button><button class="yes"></button></div></div></div>
+<div class="lpm" id="lpm" hidden><div class="lpmenu" id="lpMenu"></div></div>
+<div class="cfm" id="markPick" role="dialog" aria-modal="true"><div class="cbox pbox"><p>Repère</p><div class="mkdots" id="mkDots"></div><button class="mknone" id="mkNone">Retirer le repère</button></div></div>
+<div class="seldock" id="selDock" hidden>
+  <div class="sdh"><div class="sdt"><b id="selN"></b><button class="sdall" id="selAll"></button></div><button class="sdx" id="selX" aria-label="Fermer la sélection" data-i="x"></button></div>
+  <div class="sda"><button id="selOk"><span data-i="check"></span><em>Passées</em></button><button id="selMk"><span data-i="dot"></span><em>Repère</em></button><button class="red" id="selDel"><span data-i="trash"></span><em>Supprimer</em></button></div>
+</div>
 <div class="cfm" id="payPick" role="dialog" aria-modal="true"><div class="cbox pbox"><p>Payé comment ?</p><div class="plist" id="pList"></div></div></div>
 
 
@@ -1068,6 +1148,10 @@
     save:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
     folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+    dot:'<circle cx="12" cy="12" r="6"/>',
+    boxes:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>',
     down:'<path d="M6 9l6 6 6-6"/>', up:'<path d="M6 15l6-6 6 6"/>',
     refresh:'<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>',
     p_cb:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
@@ -1254,6 +1338,8 @@
 
   /* ========== Affichage ========== */
   let viewMonth = mkey(new Date());
+  let selMode = false, shownOps = [], freshId = null;
+  const sel = new Set();
 
   function envCard(st, compact){
     const pct = Math.min(100, st.e.budget ? Math.round(st.spent/st.e.budget*100) : 0);
@@ -1335,6 +1421,9 @@
     document.getElementById('nextM').disabled = viewMonth >= maxMonth();
     const ops = A.ops.filter(o=>o.date.startsWith(viewMonth) && srMatch(o)).sort((a,b)=> b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
     const cops = ops.filter(counted);
+    shownOps = ops.map(o=>o.id);
+    if (freshId) setTimeout(()=>{ freshId = null; }, 0);
+    if (selMode){ [...sel].forEach(id=>{ if (!shownOps.includes(id)) sel.delete(id); }); renderSel(); }
     document.getElementById('mOut').textContent = '−'+fmt(-cops.filter(o=>o.amount<0).reduce((s,o)=>s+o.amount,0));
     document.getElementById('mIn').innerHTML = '<span class="plus">+</span>'+fmt(cops.filter(o=>o.amount>0).reduce((s,o)=>s+o.amount,0));
     // recherche : nombre de résultats et autres mois où l'on trouve quelque chose
@@ -1381,8 +1470,8 @@
       const sk = o.envSplit ? Object.keys(o.envSplit).filter(k=>envOf(k)).sort((a,b)=>o.envSplit[b]-o.envSplit[a]) : [];
       const e = sk.length ? envOf(sk[0]) : (o.env && envOf(o.env));
       const stIcon = o.status==='ok' ? icon('check',16,3) : o.status==='off' ? icon('x',15,3) : '';
-      return `<div class="op line ${o.mark?'marked':''} ${e?'hasbud':''} ${o.fixedId?'fixed':''} ${o.status==='off'?'cancel':''} ${o.date>t&&o.status==='note'?'future':''}" style="${e?'--bc:'+e.color+';--bs:'+e.soft+';':''}${o.mark?'--mk:'+o.mark:''}">
-        <button class="st ${o.status}" data-st="${o.id}" aria-label="Changer le statut">${stIcon}</button>
+      return `<div data-id="${o.id}" class="op line ${o.id===freshId?'fresh':''} ${selMode && sel.has(o.id)?'picked':''} ${o.mark?'marked':''} ${e?'hasbud':''} ${o.fixedId?'fixed':''} ${o.status==='off'?'cancel':''} ${o.date>t&&o.status==='note'?'future':''}" style="${e?'--bc:'+e.color+';--bs:'+e.soft+';':''}${o.mark?'--mk:'+o.mark:''}">
+        ${selMode?`<span class="selcb">${sel.has(o.id)?icon('check',15,3):''}</span>`:''}<button class="st ${o.status}" data-st="${o.id}" aria-label="Changer le statut">${stIcon}</button>
         <div class="opbody">
           <div class="r1" data-edit="${o.id}"><b>${esc(o.label)}</b><span class="opamt ${o.amount<0?'neg':'pos'}">${o.amount<0?'−':'<span class="plus">+</span>'}${fmt(Math.abs(o.amount))}</span></div>
           <div class="r2"><span class="meta" data-edit="${o.id}"><span class="dt">${dateFr(o.date)}</span>${o.note?`<span class="notei" title="${esc(o.note)}">${icon('chat',13,2.2)}</span>`:''}${e?`<span class="tag bud" style="${cvars(e)}"><i>${sk.length>1?sk.map(k=>envOf(k).emoji).join(''):e.emoji}</i><u>${sk.length>1?'Budgets':esc(e.name)}</u></span>`:''}${(o.res||o.fromRes)?(()=>{ const ks=Object.keys(o.res||o.fromRes).filter(k=>resOf(k)); if(!ks.length) return ''; const r1=resOf(ks[0]); return `<span class="tag resg"><i>${ks.length>1?ks.map(k=>resOf(k).emoji).join(''):r1.emoji}</i><u>${ks.length>1?'Réserves':esc(r1.name)}</u></span>`; })():''}</span>
@@ -1490,8 +1579,8 @@
     </div>`;
 
   // Dépense / rentrée / virement avec le livret
-  function openOp(op, type){
-    const isNew = !op;
+  function openOp(op, type, dupe){
+    const isNew = !op || !!dupe;   // dupe : copie d'une ligne existante, enregistrée comme une nouvelle ligne
     const isReclaim = !!(op && op.reclaim);
     // kind : 'out' dépense, 'in' rentrée, 'liv' virement avec le livret
     let kind = op ? (op.res ? 'liv' : (op.amount<0 ? 'out' : 'in')) : (type==='in' ? 'in' : 'out');
@@ -1942,11 +2031,142 @@
   document.getElementById('addEnv').onclick = ()=>openEnv(null);
   document.getElementById('addRes').onclick = ()=>openRes(null);
   document.getElementById('ops').addEventListener('click', e=>{
+    if (lpFired){ lpFired = false; return; }   // le doigt vient de se relever après un appui long
+    if (selMode){ const r = e.target.closest('.op[data-id]'); if (r){ const id = r.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id); render(); } return; }
     const s = e.target.closest('[data-st]');
     if (s){ const o = A.ops.find(x=>x.id===s.dataset.st); o.status = {note:'ok', ok:'off', off:'note'}[o.status] || 'note'; save(); render(); return; }
     const pb = e.target.closest('[data-pay]'); if (pb) return openPayPick(A.ops.find(x=>x.id===pb.dataset.pay));
     const ed = e.target.closest('[data-edit]'); if (ed) openOp(A.ops.find(x=>x.id===ed.dataset.edit));
   });
+  /* ===== Appui long sur une ligne : petit menu ===== */
+  const opsEl = document.getElementById('ops'), lpm = document.getElementById('lpm'), lpMenu = document.getElementById('lpMenu');
+  let lpT = null, lpX = 0, lpY = 0, lpFired = false;
+  const lpCancel = ()=>{ clearTimeout(lpT); lpT = null; };
+  opsEl.addEventListener('contextmenu', e=>e.preventDefault());   // pas de menu du navigateur sur Android
+  opsEl.addEventListener('pointerdown', e=>{
+    if (selMode) return;
+    const row = e.target.closest('.op[data-id]'); if (!row) return;
+    lpX = e.clientX; lpY = e.clientY; lpFired = false; lpCancel();
+    lpT = setTimeout(()=>{ lpT = null; lpFired = true; setTimeout(()=>{ lpFired = false; }, 350); openLp(row); }, 480);
+  });
+  opsEl.addEventListener('pointermove', e=>{ if (lpT && Math.hypot(e.clientX-lpX, e.clientY-lpY) > 10) lpCancel(); });
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>opsEl.addEventListener(t, lpCancel));
+  window.addEventListener('scroll', lpCancel, {passive:true});
+  function closeLp(){ lpm.hidden = true; lpm.querySelectorAll('.lift').forEach(x=>x.remove()); }
+  lpm.addEventListener('click', e=>{ if (!e.target.closest('.lpmenu')) closeLp(); });
+  function askYes(msg, yes, onYes){
+    const L = document.getElementById('cfm');
+    L.querySelector('p').textContent = msg; L.querySelector('.yes').textContent = yes; L.classList.add('open');
+    L.querySelector('.no').onclick = ()=> L.classList.remove('open');
+    L.querySelector('.yes').onclick = ()=>{ L.classList.remove('open'); onYes(); };
+  }
+  function openLp(row){
+    const o = A.ops.find(x=>x.id===row.dataset.id); if (!o) return;
+    const bb = row.getBoundingClientRect();
+    const lift = row.cloneNode(true); lift.classList.add('lift');
+    Object.assign(lift.style, { left:bb.left+'px', top:bb.top+'px', width:bb.width+'px' });
+    lpm.appendChild(lift);
+    lpMenu.innerHTML = `<button data-a="edit">${icon('pencil',19)}Modifier</button>`
+      + (o.reclaim ? '' : `<button data-a="dup">${icon('copy',19)}Dupliquer</button><button data-a="dupt">${icon('copy',19)}Dupliquer à aujourd’hui</button>`)
+      + (o.res ? '' : `<button data-a="mark">${icon('dot',19)}Repère couleur</button>`)
+      + `<button data-a="sel">${icon('boxes',19)}Sélectionner plusieurs</button><div class="sep"></div><button data-a="del" class="red">${icon('trash',19)}Supprimer</button>`;
+    lpm.hidden = false;
+    const mh = lpMenu.offsetHeight, mw = lpMenu.offsetWidth, vh = window.innerHeight;
+    lpMenu.style.left = Math.max(8, Math.min(bb.right - mw, window.innerWidth - mw - 8)) + 'px';
+    lpMenu.style.top = (bb.bottom + 8 + mh < vh - 8 ? bb.bottom + 8 : Math.max(8, bb.top - 8 - mh)) + 'px';
+    lpMenu.onclick = e=>{
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      closeLp();
+      const a = b.dataset.a;
+      if (a==='edit') openOp(o);
+      if (a==='dup' || a==='dupt'){
+        const c = JSON.parse(JSON.stringify(o)); c.id = uid(); delete c.fixedId; delete c.reclaim;   // copie à l'identique (la copie n'est plus une charge fixe)
+        if (a==='dupt'){ c.date = today(); c.status = 'note'; }
+        A.ops.push(c); save(); viewMonth = c.date.slice(0,7) > maxMonth() ? maxMonth() : c.date.slice(0,7); freshId = c.id; render();
+      }
+      if (a==='mark') openMarkPick(o.mark, m=>{ o.mark = m; save(); render(); });
+      if (a==='sel') startSel(o.id);
+      if (a==='del') askYes('Supprimer « '+o.label+' » pour toujours ?', 'Oui, supprimer', ()=>{ A.ops = A.ops.filter(x=>x!==o); save(); render(); });
+    };
+  }
+  // choix d'une couleur de repère (une ligne ou plusieurs)
+  function openMarkPick(cur, onPick){
+    const L = document.getElementById('markPick');
+    document.getElementById('mkDots').innerHTML = COLORS.map(c=>`<button data-v="${c[0]}" class="${cur===c[0]?'on':''}" style="--d:${c[0]}" aria-label="Couleur"></button>`).join('');
+    L.classList.add('open');
+    L.onclick = e=>{
+      if (e.target===L) return L.classList.remove('open');
+      if (e.target.closest('#mkNone')){ L.classList.remove('open'); return onPick(null); }
+      const b = e.target.closest('#mkDots button'); if (!b) return;
+      L.classList.remove('open'); onPick(b.dataset.v);
+    };
+  }
+
+  /* ===== Sélection de plusieurs lignes ===== */
+  const selDock = document.getElementById('selDock');
+  function startSel(id){ selMode = true; sel.clear(); if (id) sel.add(id); document.body.classList.add('selmode'); selDock.hidden = false; render(); }
+  function endSel(){ selMode = false; sel.clear(); document.body.classList.remove('selmode'); selDock.hidden = true; render(); }
+  const selOps = () => A.ops.filter(o=>sel.has(o.id));
+  function renderSel(){
+    const list = selOps(), n = list.length, tot = list.reduce((t,o)=>t+o.amount, 0);
+    document.getElementById('selN').textContent = n ? n+' ligne'+(n>1?'s':'')+' · '+(tot<0?'−':tot>0?'+':'')+fmt(Math.abs(tot)) : 'Touchez les lignes à choisir';
+    const all = shownOps.length && shownOps.every(id=>sel.has(id));
+    document.getElementById('selAll').textContent = all ? 'Tout décocher' : 'Tout cocher';
+    const allOk = n && list.every(o=>o.status==='ok');
+    document.querySelector('#selOk em').textContent = allOk ? 'Pas passées' : 'Passées';
+    ['selOk','selMk','selDel'].forEach(id=>document.getElementById(id).disabled = !n);
+  }
+  document.getElementById('selX').onclick = endSel;
+  document.getElementById('selAll').onclick = ()=>{ const all = shownOps.every(id=>sel.has(id)); if (all) sel.clear(); else shownOps.forEach(id=>sel.add(id)); render(); };
+  document.getElementById('selOk').onclick = ()=>{ const list = selOps(); const allOk = list.every(o=>o.status==='ok'); list.forEach(o=>o.status = allOk ? 'note' : 'ok'); save(); render(); };
+  document.getElementById('selMk').onclick = ()=>{ const list = selOps().filter(o=>!o.res); const cur = list.length && list.every(o=>o.mark===list[0].mark) ? list[0].mark : null; openMarkPick(cur, m=>{ list.forEach(o=>o.mark = m); save(); render(); }); };
+  document.getElementById('selDel').onclick = ()=>{ const n = sel.size; askYes('Supprimer '+(n>1?'ces '+n+' lignes':'cette ligne')+' pour toujours ?', 'Oui, supprimer', ()=>{ A.ops = A.ops.filter(o=>!sel.has(o.id)); save(); endSel(); }); };
+  document.addEventListener('keydown', e=>{ if (e.key==='Escape' && selMode) endSel(); });
+
+  /* ===== Calculette ===== */
+  function calcEval(exp){
+    // calcul simple sans eval : + − × ÷ et %, avec la priorité habituelle.
+    // « 50 + 10 % » = 55 (comme une calculette de poche), « 50 × 10 % » = 5
+    const t = exp.replace(/,/g,'.').match(/(\d+\.?\d*|\.\d+|[+\-×÷%])/g); if (!t) return null;
+    const nums = [], pct = [], ops = []; let neg = false, expectNum = true;
+    for (const k of t){
+      if (expectNum){
+        if (k==='-'){ neg = !neg; continue; }
+        if (/[+×÷%]/.test(k)) return null;
+        nums.push((neg?-1:1)*parseFloat(k)); pct.push(false); neg = false; expectNum = false;
+      } else if (k==='%'){ pct[pct.length-1] = true; }
+      else { ops.push(k); expectNum = true; }
+    }
+    if (expectNum) ops.pop();
+    const n2 = [pct[0] ? nums[0]/100 : nums[0]], p2 = [false], o2 = [];
+    ops.forEach((op,i)=>{ const b = nums[i+1]; if (b===undefined) return;
+      if (op==='×' || op==='÷'){ const bb = pct[i+1] ? b/100 : b; n2[n2.length-1] = op==='×' ? n2[n2.length-1]*bb : n2[n2.length-1]/bb; }
+      else { o2.push(op); n2.push(b); p2.push(pct[i+1]); } });
+    let v = n2[0]; o2.forEach((op,i)=>{ const b = p2[i+1] ? v*n2[i+1]/100 : n2[i+1]; v = op==='+' ? v + b : v - b; });
+    return isFinite(v) ? Math.round(v*1e8)/1e8 : null;
+  }
+  const calcFmt = v => v===null ? '' : v.toLocaleString('fr-FR', {maximumFractionDigits:8});
+  document.getElementById('calcOpen').onclick = ()=>{
+    let exp = '';
+    const keys = [['C','cl'],['⌫','cl'],['%','op2'],['÷','op2'],['7'],['8'],['9'],['×','op2'],['4'],['5'],['6'],['-','op2'],['1'],['2'],['3'],['+','op2'],['0','zero'],[','],['=','eq']];
+    show(`<div class="shead"><h3>Calculette</h3></div>
+      <div class="calcu"><div class="cdisp"><div class="cexp" id="cExp"></div><div class="cres" id="cRes">0</div></div>
+      <div class="ckeys">${keys.map(([k,c])=>`<button data-k="${k}" class="${c||''}">${k==='-'?'−':k}</button>`).join('')}</div></div>
+      <button class="btn-main" id="ok">Fermer</button>`);
+    const paint = ()=>{ $('#cExp').textContent = exp.replace(/-/g,'−'); const v = calcEval(exp); $('#cRes').textContent = exp ? (v===null ? '…' : calcFmt(v)) : '0'; };
+    sheet.querySelector('.ckeys').onclick = e=>{
+      const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k;
+      if (k==='C') exp = '';
+      else if (k==='⌫') exp = exp.slice(0,-1);
+      else if (k==='='){ const v = calcEval(exp); if (v!==null) exp = String(v).replace('.',','); }
+      else if (/[+\-×÷]/.test(k) && /[+\-×÷]$/.test(exp) && k!=='-') exp = exp.slice(0,-1) + k;
+      else if (k===',' && /\d*,\d*$/.test(exp.split(/[+\-×÷]/).pop()) && exp.split(/[+\-×÷]/).pop().includes(',')) return;
+      else exp += k;
+      paint();
+    };
+    $('#ok').onclick = close;
+  };
+
   ['fixes','fixesY'].forEach(id=>document.getElementById(id).addEventListener('click', e=>{ const r = e.target.closest('[data-fix]'); if (r) openFix(A.fixed.find(x=>x.id===r.dataset.fix)); }));
   document.getElementById('markSum').addEventListener('click', e=>{ if (e.target.closest('#msTog')){ D.markOpen = !D.markOpen; save(); render(); } });
   document.getElementById('accTabs').addEventListener('click', e=>{ if (e.target.closest('#accSel')) openAccounts(); });
@@ -1966,6 +2186,7 @@
   document.getElementById('prevM').onclick = ()=>shiftMonth(-1);
   document.getElementById('nextM').onclick = ()=>shiftMonth(1);
   function goto(v){
+    if (selMode && v!=='v-home') endSel();
     document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('cur',x.dataset.v===(v==='v-help'?'v-settings':v)));
     document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
     window.scrollTo({top:0});
