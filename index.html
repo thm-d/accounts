@@ -981,7 +981,7 @@
     <details class="hq"><summary><span class="hqi">🔒</span><span class="hqt">Le code d’accès (et si je l’oublie)</span><span class="hqc" data-i="down"></span></summary><div class="hqb">
 <p>Pour que personne ne puisse regarder vos comptes en prenant votre téléphone, vous pouvez demander un <b>code à 4 chiffres</b> à chaque ouverture de l’application.</p>
 <ol class="hsteps"><li><b>Réglages</b> → carte <b>Code d’accès</b> → touchez l’interrupteur.</li><li>Choisissez votre code et retapez-le.</li><li>Écrivez une <b>phrase secrète</b> dont vous vous souviendrez (ex. « mon chat s’appelait Pompon »). Elle servira si vous oubliez le code.</li><li>Touchez <b>Activer</b>.</li></ol>
-<div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Le code est demandé <b>à chaque fois</b> que vous revenez dans l’application, même après quelques secondes ailleurs. Il n’est pas redemandé quand vous revenez du menu de partage (envoyer la sauvegarde) ou du choix d’un fichier. Après 5 codes faux, il faut attendre 30 secondes.</div>
+<div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Le code est demandé <b>à chaque ouverture</b> de l’application. Si vous allez voir autre chose (un SMS, la calculatrice…) et revenez <b>en moins de 2 minutes</b>, il n’est pas redemandé. Au-delà de 2 minutes ailleurs (ou écran éteint), il l’est. Si l’application a été fermée complètement, il est toujours demandé. Il n’est pas redemandé non plus quand vous revenez du menu de partage (envoyer la sauvegarde) ou du choix d’un fichier. Après 5 codes faux, il faut attendre 30 secondes.</div>
 <figure class="hshot"><div class="hsc"><div class="hxlock"><b>🔒 Mes comptes</b><span>Tapez votre code</span><i>● ● ○ ○</i><u>Code oublié ?</u></div></div></figure>
 <p><b>Si vous oubliez le code</b>, touchez <b>« Code oublié ? »</b> sous le clavier :</p>
 <ol class="hsteps"><li><b>Avec votre phrase secrète</b> : tapez-la (les majuscules, les accents et la ponctuation ne comptent pas), puis « Continuer ». L’application s’ouvre et vous demande de <b>choisir un nouveau code</b>. Votre phrase reste la même.</li>
@@ -2227,9 +2227,16 @@
     if (await hashOf('mescomptes-admin', v) === ADMIN){ const L = lockGet(); if (L){ L.fails=0; L.until=0; lockSet(L); } unlock(); render(); openLockSetup(undefined, true); }
     else { failOnce(); document.getElementById('lkErr').textContent = 'Ce n’est pas le bon code administrateur.'; }
   };
+  // on peut quitter l'appli 2 minutes sans retaper le code ; au-delà (ou appli fermée), le code est redemandé
+  const GRACE = 2*60*1000;
+  let hiddenAt = 0;
   document.addEventListener('visibilitychange', ()=>{
-    if (document.hidden){ if (!skipLock) showLock(); }
-    else skipLock = false;
+    if (document.hidden){
+      hiddenAt = Date.now();
+    } else {
+      if (!skipLock && hiddenAt && Date.now() - hiddenAt >= GRACE) showLock();
+      skipLock = false; hiddenAt = 0;
+    }
   });
 
   // carte « Code d'accès » dans Réglages
@@ -2237,7 +2244,7 @@
     const L = lockGet(), can = true;   // plus besoin d'une sauvegarde avant d'activer le code
     document.getElementById('lockCard').innerHTML = `
       <div class="h lkh"><div class="ic">${icon('lock',18,2.2)}</div><h3>Code d’accès</h3><button class="sw2btn ${L?'on':''} ${!L&&!can?'dis':''}" id="lockSw" aria-label="Code d’accès"><i class="sw2"></i></button></div>
-      <p>${L ? 'Activé. Le code est demandé à chaque ouverture de l’application, et vos sauvegardes sont protégées : il faudra le code administrateur pour les récupérer.' : 'Demande un code à 4 chiffres à chaque ouverture de l’application, et protège vos sauvegardes.'}</p>
+      <p>${L ? 'Activé. Le code est demandé à chaque ouverture de l’application et après 2 minutes passées ailleurs, et vos sauvegardes sont protégées : il faudra le code administrateur pour les récupérer.' : 'Demande un code à 4 chiffres à chaque ouverture de l’application, et protège vos sauvegardes.'}</p>
       ${L ? `<button class="btn-sec" id="lockChg" style="margin-top:0">Changer le code</button><button class="btn-sec" id="lockPhr">Changer la phrase secrète</button>` : ''}`;
     document.getElementById('lockSw').onclick = ()=>{ if (L) askCode('Désactiver le code', ()=>{ lockSet(null); renderLockCard(); }); else if (can) openLockSetup(); };
     if (L){ document.getElementById('lockChg').onclick = ()=>askCode('Changer le code', ()=>openLockSetup('code'));
