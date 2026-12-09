@@ -14,12 +14,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var m=localStorage.getItem('mescomptes-mode');if(m?m==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>
   :root{
     --bg:#f4f4fa; --card:#ffffff; --ink:#15162b; --muted:#7b7d95; --line:#ebebf3;
     --violet:#6d5dfc; --violet-soft:#efedff; --pink:#c04bd9;
     --out:#f0586a; --out-soft:#feecee; --in:#14b88a; --in-soft:#e3f7f0;
-    --r:18px; --shadow:0 10px 30px -18px rgba(40,30,120,.35);
+    --r:18px;
+    --field:#fafafd; --soft:#f2f2f8; --soft2:#e9eaf1; --row:#f6f7f9; --sheet:#f5f6fa; --swoff:#dcdce8; --selbg:#e4e4ec; --ink2:#4a4c66; --faint:#a3a5bb; --posc:#13946f; --negc:#c8475a; --bd:#d6d6e4; --navbg:rgba(255,255,255,.96); --navbg:rgba(255,255,255,.92); --shadow:0 10px 30px -18px rgba(40,30,120,.35);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:17px}
@@ -69,18 +71,18 @@
   .env .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .env .row b{font-weight:800;font-size:16px}
   .env .row span{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
-  .bar{height:8px;border-radius:79px;background:#f0f0f6;margin:8px 0 6px;overflow:hidden}
+  .bar{height:8px;border-radius:79px;background:var(--soft);margin:8px 0 6px;overflow:hidden}
   .bar i{display:block;height:100%;border-radius:79px;background:var(--c);transition:width .3s}
-  .env .left{font-size:13.5px;font-weight:700;color:var(--c)}
+  .env .left{font-size:13.5px;font-weight:700;color:var(--ink)}
   .env .left.over{color:var(--out)}
   .envmini{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:4px 14px}
   .em-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
   .em-row:first-child{border-top:none}
   .em-row .e{font-size:17px;width:24px;text-align:center;flex:none}
   .em-row .n{font-weight:700;font-size:14.5px;width:84px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .em-row .b{flex:1;height:6px;border-radius:79px;background:#f0f0f6;overflow:hidden}
+  .em-row .b{flex:1;height:6px;border-radius:79px;background:var(--soft);overflow:hidden}
   .em-row .b i{display:block;height:100%;border-radius:79px;background:var(--c)}
-  .em-row .l{font-weight:800;font-size:14px;color:var(--c);white-space:nowrap;min-width:78px;text-align:right}
+  .em-row .l{font-weight:800;font-size:14px;color:var(--ink);white-space:nowrap;min-width:78px;text-align:right}
   .em-row .l.over{color:var(--out)}
   .hero .sub{font-size:13.5px;font-weight:600;opacity:.85;margin:-10px 0 14px}
 
@@ -98,39 +100,39 @@
   .list{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
   .op{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--line)}
   .op:first-child{border-top:none}
-  .st{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid #d6d6e4;background:#fff;padding:0;color:#fff}
+  .st{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid var(--bd);background:var(--card);padding:0;color:#fff}
   .st.ok{background:var(--in);border-color:var(--in)}
-  .st.off{background:#ececf3;border-color:#ececf3;color:#9a9cb3}
+  .st.off{background:var(--soft);border-color:var(--bd);color:var(--faint)}
   .mini{width:18px;height:18px;border-width:2px}
   .opmain{flex:1;min-width:0}
   .opmain b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .opmain small{color:var(--muted);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
-  .tag{font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px;background:#f1f1f7;color:#6b6d86}
+  .tag{font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px;background:var(--soft);color:var(--ink2)}
   .tag.soon{background:#e8f0ff;color:#3b6fd6}
-  .tag.bud{background:var(--c-soft);color:var(--c)}
+  .tag.bud{background:color-mix(in srgb, var(--c) 22%, #fff);color:var(--ink)}
   .opamt{font-size:16.5px;font-weight:800;white-space:nowrap}
   .opamt.neg{color:var(--ink)} .opamt.pos{color:var(--in)}
-  .op.cancel .opmain b,.op.cancel .opamt{text-decoration:line-through;color:#a3a5bb}
+  .op.cancel .opmain b,.op.cancel .opamt{text-decoration:line-through;color:var(--faint)}
   .op.future{opacity:.65}
   .empty{padding:30px 18px;text-align:center;color:var(--muted);font-weight:600;font-size:15px;line-height:1.5}
   .empty .e{width:56px;height:56px;border-radius:14px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;margin:0 auto 10px}
 
   /* pages */
-  .intro{font-size:15.5px;line-height:1.5;color:#4a4c66;margin:0 2px 16px}
-  .btn-add{width:100%;border:2px dashed #cfcbe9;background:transparent;color:var(--violet);border-radius:16px;padding:15px;font-size:16px;font-weight:800;margin-top:12px;display:flex;justify-content:center;gap:8px;align-items:center}
+  .intro{font-size:15.5px;line-height:1.5;color:var(--ink2);margin:0 2px 16px}
+  .btn-add{width:100%;border:2px dashed var(--bd);background:transparent;color:var(--violet);border-radius:16px;padding:15px;font-size:16px;font-weight:800;margin-top:12px;display:flex;justify-content:center;gap:8px;align-items:center}
   .card{background:var(--card);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
   .card .h{display:flex;gap:12px;align-items:center;margin-bottom:8px}
   .card .h .ic{width:42px;height:42px;border-radius:11px;background:var(--violet-soft);color:var(--violet);display:grid;place-items:center;flex:none}
   .card h3{font-size:17px;font-weight:800}
-  .card p{color:#4a4c66;line-height:1.5;font-size:15px;margin-bottom:14px}
+  .card p{color:var(--ink2);line-height:1.5;font-size:15px;margin-bottom:14px}
   .btn-main{width:100%;border:none;background:linear-gradient(135deg,#5b4bf5,#8a5cf6);color:#fff;border-radius:13px;padding:15px;font-size:16.5px;font-weight:800;box-shadow:0 10px 20px -12px #5b4bf5}
   .btn-sec{width:100%;border:none;background:var(--violet-soft);color:var(--violet);border-radius:13px;padding:14px;font-size:16px;font-weight:800;margin-top:10px}
   .small{font-size:13px;color:var(--muted);margin-top:10px;font-weight:600}
 
   /* nav */
-  nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:516px;margin:0 auto;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:19px;box-shadow:0 12px 30px -12px rgba(40,30,120,.35);padding:6px}
+  nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:516px;margin:0 auto;background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:19px;box-shadow:0 12px 30px -12px rgba(40,30,120,.35);padding:6px}
   nav .in{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-  nav button{border:none;background:none;height:58px;padding:0;color:#a3a5bb;font-size:11.5px;font-weight:700;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:color .15s}
+  nav button{border:none;background:none;height:58px;padding:0;color:var(--faint);font-size:11.5px;font-weight:700;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:color .15s}
   nav button > span{width:24px;height:24px;display:grid;place-items:center}
   nav button.cur{color:var(--violet)}
   .view{display:none}.view.on{display:block}
@@ -138,37 +140,38 @@
   /* fenêtre */
   .modal{position:fixed;inset:0;background:rgba(21,22,43,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
   .modal.open{display:flex}
-  .sheet{background:#fff;width:100%;max-width:540px;border-radius:22px 22px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto;animation:up .22s ease}
-  .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:7px;background:#e2e2ec;margin:0 auto 14px}
+  .sheet{background:var(--card);width:100%;max-width:540px;border-radius:22px 22px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto;animation:up .22s ease}
+  .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:7px;background:var(--soft2);margin:0 auto 14px}
   @keyframes up{from{transform:translateY(40px)}to{transform:none}}
   .sheet h3{font-size:21px;font-weight:800;margin-bottom:14px}
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f2f2f8;border-radius:13px;padding:5px;margin-bottom:16px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:13px;padding:5px;margin-bottom:16px}
   .seg.three{grid-template-columns:repeat(3,1fr)}
   .seg button{border:none;background:none;border-radius:10px;padding:11px 6px;font-size:14.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
-  .seg button.on{background:#fff;box-shadow:0 4px 12px -6px rgba(0,0,0,.25)}
-  .seg button.on.o{color:var(--out)} .seg button.on.i{color:var(--in)} .seg button.on.v{color:var(--violet)} .seg button.on.g{color:#6b6d86}
-  label{display:block;font-weight:700;font-size:14px;color:#4a4c66;margin:0 0 6px 2px}
+  .seg button.on{background:var(--card);box-shadow:0 4px 12px -6px rgba(0,0,0,.25)}
+  .seg button.on.o{color:var(--out)} .seg button.on.i{color:var(--in)} .seg button.on.v{color:var(--violet)} .seg button.on.g{color:var(--ink2)}
+  label{display:block;font-weight:700;font-size:14px;color:var(--ink2);margin:0 0 6px 2px}
   .f{margin-bottom:14px}
-  input{width:100%;font:inherit;font-size:18px;font-weight:600;padding:14px 15px;border:2px solid var(--line);border-radius:13px;background:#fafafd;color:var(--ink)}
-  input:focus{outline:none;border-color:var(--violet);background:#fff}
+  input{width:100%;font:inherit;font-size:18px;font-weight:600;padding:14px 15px;border:2px solid var(--line);border-radius:13px;background:var(--field);color:var(--ink)}
+  input:focus{outline:none;border-color:var(--violet);background:var(--card)}
   .money-wrap{position:relative}
   input.money{font-size:36px;font-weight:800;text-align:center;padding:16px 40px;letter-spacing:-.5px}
-  .money-wrap::after{content:"€";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:800;color:#b8b9cc}
+  .money-wrap::after{content:"€";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:800;color:var(--faint)}
   .chipsel{display:flex;gap:8px;flex-wrap:wrap}
-  .chipsel button{border:2px solid var(--line);background:#fff;border-radius:79px;padding:8px 12px;font-size:14.5px;font-weight:700;color:#4a4c66}
+  .chipsel button{border:2px solid var(--line);background:var(--card);border-radius:79px;padding:8px 12px;font-size:14.5px;font-weight:700;color:var(--ink2)}
   .chipsel button.on{border-color:var(--c,var(--violet));background:var(--c-soft,var(--violet-soft));color:var(--c,var(--violet))}
+  .chipsel button.on[style*="--c:"]{background:color-mix(in srgb, var(--c) 22%, #fff);color:var(--ink)}
   .help{font-size:13px;color:var(--muted);font-weight:600;margin:6px 2px 0;line-height:1.4}
   .err{color:var(--out);font-weight:700;font-size:14px;min-height:18px;margin:-4px 2px 8px}
   .row2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:4px}
-  .btn-cancel{border:none;background:#f2f2f8;color:var(--ink);border-radius:13px;padding:15px;font-size:16px;font-weight:800}
+  .btn-cancel{border:none;background:var(--soft);color:var(--ink);border-radius:13px;padding:15px;font-size:16px;font-weight:800}
   .btn-del{width:100%;border:none;background:none;color:var(--out);font-size:15px;font-weight:800;padding:14px;margin-top:4px}
   .confirm{background:var(--out-soft);border-radius:13px;padding:14px;margin-top:8px;text-align:center;font-weight:700;font-size:15px;display:none}
   .confirm.open{display:block}
   .confirm .row2{grid-template-columns:1fr 1fr;margin-top:10px}
   .confirm .yes{border:none;background:var(--out);color:#fff;border-radius:11px;padding:13px;font-size:15px;font-weight:800}
-  .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fafafd;border:2px solid var(--line);border-radius:13px;padding:12px 14px;font-weight:700;font-size:15.5px}
-  .sw{width:52px;height:30px;border-radius:79px;background:#dcdce8;position:relative;border:none;flex:none;transition:background .2s}
-  .sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--field);border:2px solid var(--line);border-radius:13px;padding:12px 14px;font-weight:700;font-size:15.5px}
+  .sw{width:52px;height:30px;border-radius:79px;background:var(--swoff);position:relative;border:none;flex:none;transition:background .2s}
+  .sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--card);transition:left .2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
   .sw.on{background:var(--out)} .sw.on::after{left:25px}
   .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:13px;font-weight:700;font-size:15px;opacity:0;transition:all .25s;z-index:30;pointer-events:none;max-width:90%;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%)}
@@ -341,17 +344,17 @@
   .iconbtn,.arrow,.addbtn,.btn-main,.btn-sec,.btn-cancel,.btn-add,input,.toggle,.seg,.confirm{border-radius:4px}
   .seg button,.chipsel button,.confirm .yes,.toast{border-radius:4px}
   .env .em,.card .h .ic,.empty .e{border-radius:4px}
-  .money-wrap.signed{display:flex;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--line);border-radius:4px;background:#fafafd;padding:0 36px;min-height:64px}
-  .money-wrap.signed:focus-within{border-color:var(--violet);background:#fff}
+  .money-wrap.signed{display:flex;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--line);border-radius:4px;background:var(--field);padding:0 36px;min-height:64px}
+  .money-wrap.signed:focus-within{border-color:var(--violet);background:var(--card)}
   .money-wrap.signed .sgn{font-size:28px;font-weight:800;color:var(--ink);line-height:1}
   .money-wrap.signed input.money{border:none;background:transparent;padding:0;width:2ch;min-width:1.2ch;max-width:100%;text-align:left;font-size:28px}
   .money-wrap.signed input.money:focus{background:transparent}
   .lh-right{display:flex;align-items:center;gap:10px}
-  .infobtn{width:24px;height:24px;border-radius:50%;border:1.5px solid #cfd0de;background:#fff;color:var(--muted);font-size:13px;font-weight:800;padding:0;display:grid;place-items:center}
+  .infobtn{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);color:var(--muted);font-size:13px;font-weight:800;padding:0;display:grid;place-items:center}
   .infobtn.on{background:var(--violet);border-color:var(--violet);color:#fff}
   .legend-pop{background:var(--card);border-radius:4px;box-shadow:var(--shadow);padding:10px 12px;margin:0 0 10px;justify-content:space-between}
   .legend-pop[hidden]{display:none}
-  .sgnbtn{border:1.5px solid var(--line);background:#fff;border-radius:4px;width:36px;height:36px;padding:0;display:grid;place-items:center;font-family:inherit;margin-right:4px;flex:none}
+  .sgnbtn{border:1.5px solid var(--line);background:var(--card);border-radius:4px;width:36px;height:36px;padding:0;display:grid;place-items:center;font-family:inherit;margin-right:4px;flex:none}
   .sgnbtn:active{background:var(--violet-soft)}
   .shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
   .shead h3{margin:0}
@@ -374,11 +377,11 @@
   .bkh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 2px 5px}
   .bkh b{color:var(--muted)}
   .bk{border:1.5px solid var(--line);border-radius:4px;overflow:hidden}
-  .bk .bkh{margin:0;padding:9px 12px 7px;background:#fafafd;border-bottom:1px solid var(--line)}
+  .bk .bkh{margin:0;padding:9px 12px 7px;background:var(--field);border-bottom:1px solid var(--line)}
   .ac{display:flex;align-items:center;border-top:1px solid var(--line)}
   .bkh + .ac{border-top:none}
   .acgo{flex:1;border:none;background:none;display:flex;align-items:center;gap:10px;padding:11px 12px;text-align:left;font-size:14.5px}
-  .acgo .dot{width:8px;height:8px;border-radius:50%;background:transparent;border:1.5px solid #cfd0de;flex:none}
+  .acgo .dot{width:8px;height:8px;border-radius:50%;background:transparent;border:1.5px solid var(--bd);flex:none}
   .ac.cur .acgo .dot{background:var(--violet);border-color:var(--violet)}
   .acgo .nm{flex:1;font-weight:600}
   .ac.cur .acgo .nm{font-weight:800;color:var(--violet)}
@@ -391,33 +394,33 @@
   .confirm{display:none!important}
   .cfm{position:fixed;inset:0;z-index:25;background:rgba(21,22,43,.35);display:none;align-items:center;justify-content:center;padding:24px}
   .cfm.open{display:flex}
-  .cbox{background:#fff;border-radius:8px;padding:18px 16px 14px;width:100%;max-width:300px;text-align:center;box-shadow:0 24px 50px -16px rgba(21,22,43,.5);animation:pop .16s ease}
+  .cbox{background:var(--card);border-radius:8px;padding:18px 16px 14px;width:100%;max-width:300px;text-align:center;box-shadow:0 24px 50px -16px rgba(21,22,43,.5);animation:pop .16s ease}
   .cic{width:38px;height:38px;border-radius:50%;background:var(--out-soft);color:var(--out);display:grid;place-items:center;margin:0 auto 10px}
   .cic svg{width:18px;height:18px}
-  .cbox p{font-size:14px;line-height:1.45;color:#3a3c55;font-weight:600;margin:0 0 14px}
+  .cbox p{font-size:14px;line-height:1.45;color:var(--ink2);font-weight:600;margin:0 0 14px}
   .cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .cbtns button{border:none;border-radius:4px;padding:10px;font-size:14px;font-weight:800}
-  .cbtns .no{background:#f2f2f8;color:var(--ink)}
+  .cbtns .no{background:var(--soft);color:var(--ink)}
   .cbtns .yes{background:var(--out);color:#fff}
   .refresh{border:none;background:rgba(255,255,255,.18);color:#fff;width:24px;height:24px;border-radius:4px;padding:0;display:inline-grid;place-items:center;vertical-align:middle;margin-left:8px}
   .refresh:active{background:rgba(255,255,255,.3)}
   .linkbtn{display:block;width:100%;border:none;background:none;color:var(--muted);font-size:13px;font-weight:700;padding:12px 0 2px;text-decoration:underline;text-underline-offset:3px}
-  .opt{font-weight:600;color:#a3a5bb;font-size:11.5px;margin-left:4px}
+  .opt{font-weight:600;color:var(--faint);font-size:11.5px;margin-left:4px}
   #paySel button{display:flex;align-items:center;gap:5px}
   #paySel button span{display:grid;place-items:center}
-  .paytag{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#6b6d86;background:#f3f3f8;border-radius:4px;padding:3px 6px;flex:none}
+  .paytag{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--soft);border-radius:4px;padding:3px 6px;flex:none}
   .paytag svg{flex:none}
   @media (max-width:370px){ .paytag span{display:none} }
   button.paytag{border:none;font-family:inherit;cursor:pointer}
-  .paytag.empty{background:none;border:1.5px dashed #d6d6e4;color:#c3c4d6;padding:2px 5px}
+  .paytag.empty{background:none;border:1.5px dashed var(--bd);color:var(--faint);padding:2px 5px}
   .pbox{padding:16px 14px 12px;max-width:280px}
   .pbox p{margin-bottom:10px}
   .plist{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .plist button{border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:10px 8px;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:#4a4c66}
+  .plist button{border:1.5px solid var(--line);background:var(--card);border-radius:4px;padding:10px 8px;display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--ink2)}
   .plist button.on{border-color:var(--violet);background:var(--violet-soft);color:var(--violet)}
   .plist button.none{grid-column:1/-1;justify-content:center;color:var(--muted)}
-  .opamt.neg{color:#c8475a} .opamt.pos{color:#13946f}
-  .op.cancel .opamt{color:#a3a5bb}
+  .opamt.neg{color:var(--negc)} .opamt.pos{color:var(--posc)}
+  .op.cancel .opamt{color:var(--faint)}
 
   /* ===== Fenêtre d'ajout compacte ===== */
   .sheet{padding:14px 14px 0;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
@@ -436,7 +439,7 @@
   .sheet .help{font-size:11.5px;margin-top:4px}
   #statHelp{display:none}
   .sheet .err:empty{min-height:0;margin:0}
-  .sheet > .row2{position:sticky;bottom:0;background:#fff;margin:6px -14px 0;padding:10px 14px 14px;border-top:1px solid var(--line)}
+  .sheet > .row2{position:sticky;bottom:0;background:var(--card);margin:6px -14px 0;padding:10px 14px 14px;border-top:1px solid var(--line)}
   .sheet .row2 .btn-cancel,.sheet .row2 .btn-main{padding:11px}
 
   /* moyens de paiement : 5 petites tuiles visibles d'un coup */
@@ -451,12 +454,12 @@
   .sheet > :last-child:not(.row2){margin-bottom:0}
   .sheet > .btn-main:last-child{margin-top:4px}
   /* menu collé en bas, pleine largeur */
-  nav{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;box-shadow:0 -6px 20px -14px rgba(40,30,120,.35);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96)}
+  nav{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;box-shadow:0 -6px 20px -14px rgba(40,30,120,.35);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:var(--navbg)}
   nav .in{max-width:540px;margin:0 auto}
   .wrap{padding-bottom:84px}
   .f.when{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .f.when > div:only-child,.f.when > div:first-child:has(+ [style*="display:none"]),.f.when > div:first-child:has(+ [style*="display: none"]){grid-column:1/-1}
-  .sheet select{width:100%;font:inherit;font-size:15.5px;font-weight:600;padding:9px 12px;border:1.5px solid var(--line);border-radius:4px;background:#fafafd;color:var(--ink);height:41px}
+  .sheet select{width:100%;font:inherit;font-size:15.5px;font-weight:600;padding:9px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink);height:41px}
   .sheet select:focus{outline:none;border-color:var(--violet)}
   .op.fixed{background:#e6efff}
   .op.fixed .tag{background:#cfe0ff;color:#2f5fc4}
@@ -507,10 +510,10 @@
   .r2 .paytag{flex:none}
   .r2 .paytag span{display:inline!important}
   .r2 .paytag.empty{padding:0 5px;border-width:1.5px}
-  .op.cancel .r1 b,.op.cancel .r1 .opamt{text-decoration:line-through;color:#a3a5bb}
+  .op.cancel .r1 b,.op.cancel .r1 .opamt{text-decoration:line-through;color:var(--faint)}
   .op.line{position:relative}
   .op.line.hasbud{background:var(--bs)}
-  .op.line.hasbud .tag.bud{background:rgba(255,255,255,.75)}
+  .op.line.hasbud .tag.bud{background:color-mix(in srgb, var(--c) 26%, #fff)}
   .op.line.hasbud .paytag:not(.empty){background:rgba(255,255,255,.75)}
   .op.line.hasbud .paytag.empty{border-color:color-mix(in srgb, var(--bc) 35%, transparent);color:color-mix(in srgb, var(--bc) 45%, transparent)}
   .op.line.hasbud .st:not(.ok):not(.off){border-color:color-mix(in srgb, var(--bc) 35%, #fff)}
@@ -536,46 +539,49 @@
   .dotsel button{width:24px;height:24px;border-radius:50%;border:none;background:var(--d);padding:0;position:relative;opacity:.55}
   .dotsel button.on{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
   .accsel .adot{width:10px;height:10px;border-radius:50%;flex:none}
+  .accsel .adot.none,.acgo .dot.none{background:none!important;border:1.5px dashed var(--faint)!important;box-sizing:border-box}
   .acgo .dot{width:10px;height:10px;border-width:0}
   .ac.cur .acgo .dot{outline:2px solid var(--ink);outline-offset:2px}
-  .themesel{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .themesel{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+  .themesel button.none i{background:none;border:1.5px dashed var(--faint);box-sizing:border-box}
+  .thnote{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:6px}
   .themesel button{height:40px;border-radius:4px;border:1.5px solid var(--line);padding:0;display:grid;place-items:center}
   .themesel button i{width:12px;height:12px;border-radius:50%;background:var(--d);display:block}
   .themesel button.on{border:2px solid var(--ink)}
   body{transition:background .2s}
   #ops.list{border:1px solid rgba(21,22,43,.08)}
   /* les lignes colorées sont posées sur le blanc de la liste, jamais directement sur le fond du compte */
-  #ops.list{padding:5px;background:#fff;overflow:visible}
+  #ops.list{padding:5px;background:var(--card);overflow:visible}
   #ops .op.line{border-top:none;border-radius:4px;overflow:hidden}
   #ops .op.line + .op.line{margin-top:4px}
-  #ops .op.line:not(.hasbud):not(.fixed){background:#f6f7f9}
-  #ops .op.line:not(.hasbud):not(.fixed) .paytag:not(.empty){background:#fff}
+  #ops .op.line:not(.hasbud):not(.fixed){background:var(--row)}
+  #ops .op.line:not(.hasbud):not(.fixed) .paytag:not(.empty){background:var(--card)}
   /* ===== Réserves ===== */
   nav button{font-size:10px}
   .restot{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:4px;padding:12px 14px;margin-bottom:10px;font-weight:600;color:var(--muted);font-size:13.5px}
   .restot b{color:var(--ink);font-size:18px;font-weight:800}
   .env.res{align-items:center}
   .env.res .body b{font-size:15px;font-weight:700}
-  .ramt{font-weight:800;font-size:16px;color:var(--c);white-space:nowrap}
+  .ramt{font-weight:800;font-size:16px;color:var(--ink);white-space:nowrap}
   .ramt.neg{color:var(--out)}
-  .tag.resg{background:#eef0f6;color:#4a4c66}
+  .tag.resg{background:var(--soft);color:var(--ink2)}
   .restog{margin-bottom:10px}
-  .restbtn{width:100%;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fafafd;border-radius:4px;padding:9px 12px;font-size:14px;color:#4a4c66}
+  .restbtn{width:100%;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--field);border-radius:4px;padding:9px 12px;font-size:14px;color:var(--ink2)}
   .restbtn > span{display:grid;place-items:center;color:var(--violet)}
   .restbtn > span svg{width:18px;height:18px}
   .restbtn b{flex:1;text-align:left;font-weight:700}
-  .sw2{width:36px;height:20px;border-radius:79px;background:#dcdce8;position:relative;flex:none;transition:background .2s}
-  .sw2::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+  .sw2{width:36px;height:20px;border-radius:79px;background:var(--swoff);position:relative;flex:none;transition:background .2s}
+  .sw2::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--card);transition:left .2s}
   .restbtn.on{border-color:var(--violet);background:var(--violet-soft)}
   .restbtn.on .sw2{background:var(--violet)} .restbtn.on .sw2::after{left:18px}
   #resF{margin-top:8px;border:1.5px solid var(--line);border-radius:4px;padding:4px 10px}
   .resrow{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
   .resrow:first-child{border-top:none}
   .resrow .re{font-size:16px;width:22px;text-align:center}
-  .resrow .rn{flex:1;font-weight:700;font-size:14px;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .resrow .rn{flex:1;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .resrow .rbal{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
   .sheet .resrow input.resin{width:86px;flex:none;text-align:right;padding:6px 8px;font-size:15px;font-weight:700}
-  .resrow .eu{font-weight:700;color:#b8b9cc;font-size:14px}
+  .resrow .eu{font-weight:700;color:var(--faint);font-size:14px}
   .ressum{font-size:12.5px;color:var(--muted);font-weight:600;text-align:right;padding:6px 0 4px;border-top:1px solid var(--line)}
   .ressum b{color:var(--out)} .ressum b.ok{color:var(--in)}
   .plusk{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:var(--violet);color:#fff;vertical-align:middle;margin:-2px 2px 0;position:relative;top:1px}
@@ -586,11 +592,11 @@
   #col button.on{opacity:1;transform:none;outline:1.5px solid var(--ink);outline-offset:2px}
   #col{gap:10px}
   #col button{width:26px!important;height:26px!important}
-  .rescur{display:flex;justify-content:space-between;align-items:center;background:#fafafd;border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:12px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.2}
+  .rescur{display:flex;justify-content:space-between;align-items:center;background:var(--field);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:12px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.2}
   .rescur b{font-size:17px;font-weight:800;color:var(--ink);line-height:1.2}
   #adjHelp b{color:var(--ink)}
-  .sheet textarea{width:100%;font:inherit;font-size:15px;font-weight:500;padding:9px 12px;border:1.5px solid var(--line);border-radius:4px;background:#fafafd;color:var(--ink);resize:none;line-height:1.4}
-  .sheet textarea:focus{outline:none;border-color:var(--violet);background:#fff}
+  .sheet textarea{width:100%;font:inherit;font-size:15px;font-weight:500;padding:9px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink);resize:none;line-height:1.4}
+  .sheet textarea:focus{outline:none;border-color:var(--violet);background:var(--card)}
   .notei{display:grid;place-items:center;color:var(--muted);flex:none}
   #emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px}
   #emo button{padding:5px 0!important;font-size:18px!important;text-align:center}
@@ -599,12 +605,12 @@
   .hint{font-size:12px;color:var(--muted);font-weight:600}
   .sorthint{margin:0 2px 8px}
   .sortbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
-  .sortbtn{border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:5px 9px;display:flex;align-items:center;gap:5px;font-size:12.5px;color:#4a4c66;flex:none}
+  .sortbtn{border:1.5px solid var(--line);background:var(--card);border-radius:4px;padding:5px 9px;display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink2);flex:none}
   .sortbtn span{display:grid;place-items:center} .sortbtn svg{width:14px;height:14px}
   .sortbtn b{font-weight:700} .sortbtn i{font-style:normal;font-weight:800;color:var(--violet)}
   #envList [data-env],#resList [data-res]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .15s ease}
   .sorting [data-env],.sorting [data-res],.sorting [data-fix]{transition:transform .15s ease}
-  .dragging{transition:none!important;position:relative;z-index:5;box-shadow:0 8px 20px -6px rgba(21,22,43,.35)!important;background:#fff;opacity:.97}
+  .dragging{transition:none!important;position:relative;z-index:5;box-shadow:0 8px 20px -6px rgba(21,22,43,.35)!important;background:var(--card);opacity:.97}
   .restot span{line-height:1.2} .restot b{line-height:1.2}
   /* charges fixes en cartes séparées, comme les réserves */
   .fixl.list{background:none;border:none!important;box-shadow:none!important;overflow:visible;display:grid;gap:10px}
@@ -624,7 +630,7 @@
   .sheet .sbody > :last-child{margin-bottom:0}
   .sheet.nofoot .sbody{padding-bottom:14px}
   .sheet .stop + .sbody{padding-top:0}
-  .sheet .sfoot{flex:none;padding:10px 14px 14px;border-top:1px solid transparent;background:#fff}
+  .sheet .sfoot{flex:none;padding:10px 14px 14px;border-top:1px solid transparent;background:var(--card)}
   .sheet .sfoot > .row2{position:static;margin:0;padding:0;border:none}
   .sheet .sfoot > .btn-main{margin:0;width:100%}
   .sheet.scrolled .stop{border-bottom-color:var(--line)}
@@ -636,7 +642,7 @@
   .reclaim .rtxt b{font-size:18px;font-weight:800;color:var(--violet)}
   .reclaim .rtxt small{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.35}
   .reclaim .btn-main{width:100%;padding:10px;font-size:14.5px}
-  .reclaimbar{width:100%;display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:9px 12px;border:none;border-radius:4px;background:var(--card);color:#4a4c66;font-size:13.5px;font-weight:600;text-align:left;box-shadow:0 1px 3px rgba(21,22,43,.06)}
+  .reclaimbar{width:100%;display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:9px 12px;border:none;border-radius:4px;background:var(--card);color:var(--ink2);font-size:13.5px;font-weight:600;text-align:left;box-shadow:0 1px 3px rgba(21,22,43,.06)}
   .reclaimbar span{display:grid;place-items:center;color:var(--violet)}
   .reclaimbar b{color:var(--violet);font-weight:800}
   .reclaimbar i{margin-left:auto;display:grid;place-items:center;color:var(--muted)}
@@ -644,7 +650,7 @@
   .sheet .seg.resmode button{font-size:13.5px;padding:7px 4px}
   .resmodehelp{margin:0 0 8px!important}
   .linkbtn{border:none;background:none;color:var(--violet);font-weight:700;font-size:13px;padding:6px 0 0;text-decoration:underline;text-underline-offset:3px}
-  .splitbox{border:1.5px solid var(--line);border-radius:4px;padding:2px 10px 0;background:#fff}
+  .splitbox{border:1.5px solid var(--line);border-radius:4px;padding:2px 10px 0;background:var(--card)}
   .splitbox .resrow:first-child{border-top:none}
   .sheet .resrow input.envin{width:86px;flex:none;text-align:right;padding:6px 8px;font-size:15px;font-weight:700}
   .seg.three{grid-template-columns:1fr 1fr 1fr}
@@ -655,7 +661,7 @@
   .sublbl{font-size:12px;font-weight:700;color:var(--muted);margin:8px 0 5px}
   .splitbox .grp{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:8px 0 3px}
   .splitbox .grp + .resrow{border-top:none}
-  .rangbox,.gbox{border:1.5px solid var(--line);border-radius:4px;background:#fff;padding:10px 12px 12px}
+  .rangbox,.gbox{border:1.5px solid var(--line);border-radius:4px;background:var(--card);padding:10px 12px 12px}
   .gbox .ghead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .gbox .ghead label{margin:0}
   .gbox .grp{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:4px 0 6px}
@@ -668,13 +674,13 @@
   .gbox > .money-wrap + .help{margin-top:6px}
   .rangbox .rhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
   .rangbox .rhead label{margin:0}
-  .rtog{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:#fafafd;border-radius:4px;padding:4px 9px;font-size:12.5px;font-weight:700;color:var(--violet)}
+  .rtog{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:var(--field);border-radius:4px;padding:4px 9px;font-size:12.5px;font-weight:700;color:var(--violet)}
   .rtog svg{width:13px;height:13px}
   .rangbox .grp{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:12px 0 6px}
   .rangbox .grp + .resrow{border-top:none}
   .rangbox .chipsel.rang{gap:6px}
   .rangbox .ressum{margin-top:2px}
-  .rnote{display:flex;gap:8px;align-items:flex-start;background:var(--violet-soft);color:#4a4c66;border-radius:4px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4;margin-top:12px}
+  .rnote{display:flex;gap:8px;align-items:flex-start;background:var(--violet-soft);color:var(--ink2);border-radius:4px;padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.4;margin-top:12px}
   .rnote svg{flex:none;color:var(--violet);margin-top:1px}
   .rnote:empty{display:none}
   .sheet .resrow input.rin,.sheet .resrow input.lin{width:86px;flex:none;text-align:right;padding:6px 8px;font-size:15px;font-weight:700}
@@ -683,16 +689,16 @@
   .rhelp:empty{display:none}
   .ressum span{color:var(--muted)}
   /* fond de fenêtre légèrement gris : les cartes blanches ressortent */
-  .sheet{background:#f5f6fa}
-  .sheet .sfoot{background:#f5f6fa}
-  .sheet input,.sheet textarea,.sheet select{background:#fff}
-  .sheet .seg{background:#e9eaf1}
-  .sheet .gbox .seg,.sheet .rangbox .seg{background:#f2f2f8}
-  .sheet .chipsel button,.sheet #paySel button{background:#fff}
-  .sheet .rescur{background:#fafafd}
-  .sheet .restbtn{background:#fff}
-  .sheet .btn-cancel{background:#e9eaf1}
-  .sheet .gbox,.sheet .rangbox{border-color:#e6e7ef;box-shadow:0 1px 2px rgba(21,22,43,.04)}
+  .sheet{background:var(--sheet)}
+  .sheet .sfoot{background:var(--sheet)}
+  .sheet input,.sheet textarea,.sheet select{background:var(--card)}
+  .sheet .seg{background:var(--soft2)}
+  .sheet .gbox .seg,.sheet .rangbox .seg{background:var(--soft)}
+  .sheet .chipsel button,.sheet #paySel button{background:var(--card)}
+  .sheet .rescur{background:var(--field)}
+  .sheet .restbtn{background:var(--card)}
+  .sheet .btn-cancel{background:var(--soft2)}
+  .sheet .gbox,.sheet .rangbox{border-color:var(--bd);box-shadow:0 1px 2px rgba(21,22,43,.04)}
   /* le contenu des fenêtres ne défile que verticalement (iPhone : pas de glissement de côté) */
   .sheet .sbody{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y}
   .sheet,.sheet .stop,.sheet .sfoot{touch-action:pan-y;overflow-x:hidden}
@@ -705,14 +711,14 @@
   /* cumul par repère */
   .msbox{background:var(--card);border-radius:4px;margin:0 0 10px;border:1px solid rgba(21,22,43,.08)}
   .mshead{width:100%;display:flex;align-items:center;gap:10px;border:none;background:none;padding:10px 12px;text-align:left}
-  .mst{font-size:13px;font-weight:700;color:#4a4c66;flex:none}
+  .mst{font-size:13px;font-weight:700;color:var(--ink2);flex:none}
   .mstot{flex:1;text-align:right;font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .mstot em{font-style:normal;font-weight:600;font-size:12px;color:var(--muted)}
-  .msstack{display:flex;height:8px;margin:0 12px 12px;border-radius:3px;overflow:hidden;background:#f0f0f6;gap:2px}
+  .msstack{display:flex;height:8px;margin:0 12px 12px;border-radius:3px;overflow:hidden;background:var(--soft);gap:2px}
   .msstack b{display:block;height:100%;min-width:3px}
-  .msstack b.msrest{background:#e6e7ef}
+  .msstack b.msrest{background:var(--soft2)}
   .msp{flex:1;font-size:12.5px;font-weight:700;color:var(--muted);text-align:right}
-  .msnone > i{background:#e6e7ef!important;border:1.5px solid #cfd0de;box-sizing:border-box}
+  .msnone > i{background:var(--soft2)!important;border:1.5px solid var(--bd);box-sizing:border-box}
   .msnone .msn,.msnone .msa{color:var(--muted)}
   .mschev{display:grid;place-items:center;color:var(--muted);flex:none;margin-left:auto}
   .msbox.open .msstack{margin-bottom:6px}
@@ -720,8 +726,8 @@
   .msrow{display:flex;align-items:center;gap:10px;padding:7px 0}
   .msrow + .msrow{border-top:1px solid var(--line)}
   .msrow > i{width:12px;height:12px;border-radius:50%;flex:none}
-  .msn{font-size:13px;font-weight:600;color:#4a4c66;flex:none}
-  .msbar{flex:1;height:6px;border-radius:3px;background:#f0f0f6;overflow:hidden}
+  .msn{font-size:13px;font-weight:600;color:var(--ink2);flex:none}
+  .msbar{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
   .msbar b{display:block;height:100%;border-radius:3px}
   .msa{font-size:14px;font-weight:800;min-width:72px;text-align:right}
   .env.res .body small.rmon{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:1px}
@@ -732,25 +738,25 @@
   .restot small.rprev em{font-style:normal;font-weight:800;color:var(--ink);font-size:14px}
   /* ===== Recherche ===== */
   .lh-right{display:flex;align-items:center;gap:8px}
-  .srbtn{width:38px;height:38px;border-radius:4px;border:1.5px solid #cfd0de;background:#fff;color:#4a4c66;display:grid;place-items:center;padding:0}
+  .srbtn{width:38px;height:38px;border-radius:4px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink2);display:grid;place-items:center;padding:0}
   .srbtn svg{width:19px;height:19px}
   .listhead[hidden],.srbar[hidden]{display:none!important}
-  .srbar{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--violet);border-radius:4px;padding:0 6px 0 12px;margin:0 0 8px;height:44px}
+  .srbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--violet);border-radius:4px;padding:0 6px 0 12px;margin:0 0 8px;height:44px}
   .srbar .sri{display:grid;place-items:center;color:var(--violet)} .srbar .sri svg{width:18px;height:18px}
   .srbar input{flex:1;border:none;background:none;padding:0;font-size:16px;font-weight:600;height:100%;min-width:0;border-radius:0}
   .srbar input:focus{outline:none;background:none}
   .srbar input::-webkit-search-cancel-button{display:none}
-  .srx{border:none;background:#f2f2f8;border-radius:4px;width:30px;height:30px;padding:0;display:grid;place-items:center;color:#4a4c66}
+  .srx{border:none;background:var(--soft);border-radius:4px;width:30px;height:30px;padding:0;display:grid;place-items:center;color:var(--ink2)}
   .srx svg{width:15px;height:15px}
   .srinfo:empty{display:none}
   .srinfo{margin:0 2px 10px}
   .srcount{font-size:13px;color:var(--muted);font-weight:600}
   .srcount b{color:var(--ink);font-weight:800}
   .srnav{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
-  .srnav button{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:5px 10px;font-size:13px;font-weight:700;color:var(--violet)}
+  .srnav button{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);background:var(--card);border-radius:4px;padding:5px 10px;font-size:13px;font-weight:700;color:var(--violet)}
   .srnav button em{font-style:normal;color:var(--muted);font-weight:600}
   .srmonths{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--muted);font-weight:600}
-  .srmonths button{border:1.5px solid var(--line);background:#fff;border-radius:4px;padding:3px 8px;font-size:12.5px;font-weight:700;color:var(--violet)}
+  .srmonths button{border:1.5px solid var(--line);background:var(--card);border-radius:4px;padding:3px 8px;font-size:12.5px;font-weight:700;color:var(--violet)}
   .srmonths button em{font-style:normal;color:var(--muted);font-weight:600}
   /* ===== Rappel de sauvegarde ===== */
   .bkline{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;border:none;background:#fef3c7;color:#92400e;border-radius:4px;padding:9px 10px;font-size:13px;font-weight:700;text-align:left;position:relative;z-index:1}
@@ -779,7 +785,7 @@
   .hqc{display:grid;color:var(--muted);transition:transform .2s} .hqc svg{width:18px;height:18px}
   .hq[open] > summary .hqc{transform:rotate(180deg)}
   .hq[open] > summary{border-bottom:1px solid var(--line)}
-  .hqb{padding:12px 14px 14px;font-size:14px;line-height:1.55;color:#33354d}
+  .hqb{padding:12px 14px 14px;font-size:14px;line-height:1.55;color:var(--ink2)}
   .hqb p{margin:0 0 10px}
   .hqb > :last-child{margin-bottom:0}
   .hqs > summary{padding:11px 12px}
@@ -792,23 +798,23 @@
   .hbox > b.ht{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
   .hbox .hlist{margin:4px 0 0}
   .hauto{background:#e6f0ff} .hauto > b.ht{color:#2f5fc4}
-  .htip{background:#f3f3f8} .htip > b.ht{color:#6b6d86}
-  .hex{background:#e3f7f0} .hex > b.ht{color:#13946f}
+  .htip{background:var(--soft)} .htip > b.ht{color:var(--ink2)}
+  .hex{background:#e3f7f0} .hex > b.ht{color:var(--posc)}
   /* petites images d'exemple */
   .hshot{margin:4px 0 12px;padding:0}
-  .hsc{background:var(--bg);border:1px dashed #cfd0de;border-radius:4px;padding:10px;display:grid;gap:6px}
+  .hsc{background:var(--bg);border:1px dashed var(--bd);border-radius:4px;padding:10px;display:grid;gap:6px}
   .hshot figcaption{font-size:11.5px;color:var(--muted);font-weight:600;text-align:center;margin-top:4px}
-  .hxl{display:flex;align-items:center;gap:9px;background:#f6f7f9;border-radius:4px;padding:8px 10px;position:relative}
+  .hxl{display:flex;align-items:center;gap:9px;background:var(--row);border-radius:4px;padding:8px 10px;position:relative}
   .hxl.fix{background:#e6efff}
-  .hxl.off .hxr b,.hxl.off .hxr em{text-decoration:line-through;color:#a3a5bb}
-  .hxst{width:22px;height:22px;border-radius:50%;border:2px solid #d6d6e4;background:#fff;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
-  .hxst.ok{background:var(--in);border-color:var(--in)} .hxst.off{background:#ececf3;border-color:#ececf3;color:#9a9cb3}
+  .hxl.off .hxr b,.hxl.off .hxr em{text-decoration:line-through;color:var(--faint)}
+  .hxst{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);background:var(--card);flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+  .hxst.ok{background:var(--in);border-color:var(--in)} .hxst.off{background:var(--soft);border-color:var(--bd);color:var(--faint)}
   .hxb{flex:1;min-width:0;display:grid;gap:3px}
   .hxr{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .hxr b{font-size:13.5px;font-weight:600} .hxr em{font-style:normal;font-weight:700;font-size:13.5px;color:#c8475a} .hxr em.pos{color:#13946f}
+  .hxr b{font-size:13.5px;font-weight:600} .hxr em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--negc)} .hxr em.pos{color:var(--posc)}
   .hxr small{font-size:11px;color:var(--muted);font-weight:600}
-  .hxp{font-size:10.5px;font-weight:700;color:#6b6d86;background:#fff;border-radius:4px;padding:2px 6px}
-  .hxpe{display:inline-block;border:1.5px dashed #d6d6e4;border-radius:4px;padding:0 4px;opacity:.6}
+  .hxp{font-size:10.5px;font-weight:700;color:var(--ink2);background:var(--card);border-radius:4px;padding:2px 6px}
+  .hxpe{display:inline-block;border:1.5px dashed var(--bd);border-radius:4px;padding:0 4px;opacity:.6}
   .hxcm{font-size:10px}
   .hxhero{border-radius:6px;padding:12px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#c04bd9 0%,transparent 55%),radial-gradient(120% 120% at 0% 100%,#3b82f6 0%,transparent 55%),linear-gradient(135deg,#4f3df0,#6d5dfc)}
   .hxhl{font-size:11.5px;font-weight:600;opacity:.95} .hxha{font-size:24px;font-weight:800;margin:2px 0 8px}
@@ -816,25 +822,25 @@
   .hxhs small{display:block;font-size:10.5px;opacity:.8;margin-top:1px}
   .hxhr{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600} .hxhr b{font-size:14px}
   .hxsep{margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.2)}
-  .hxbud{display:flex;align-items:center;gap:8px;background:#fff;border-radius:4px;padding:8px 10px;font-size:13px}
-  .hxbud b{font-weight:600;width:64px} .hxbud i{flex:1;height:5px;background:#f0f0f6;border-radius:3px;overflow:hidden} .hxbud i u{display:block;height:100%;background:#6d5dfc}
-  .hxbud em{font-style:normal;font-weight:800;color:#6d5dfc} .hxbud small{color:var(--muted);font-size:11.5px;font-weight:600}
-  .hxsum{background:#fff;border-radius:4px;padding:7px 10px;font-size:12.5px;color:var(--muted);font-weight:600;text-align:right}
+  .hxbud{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:4px;padding:8px 10px;font-size:13px}
+  .hxbud b{font-weight:600;width:64px} .hxbud i{flex:1;height:5px;background:var(--soft);border-radius:3px;overflow:hidden} .hxbud i u{display:block;height:100%;background:#3aa0f2}
+  .hxbud em{font-style:normal;font-weight:800;color:var(--ink)} .hxbud small{color:var(--muted);font-size:11.5px;font-weight:600}
+  .hxsum{background:var(--card);border-radius:4px;padding:7px 10px;font-size:12.5px;color:var(--muted);font-weight:600;text-align:right}
   .hxsum b{color:var(--out)} .hxsum b.ok{color:var(--in)}
-  .hxrep{background:#fff;border-radius:4px;padding:9px 10px}
+  .hxrep{background:var(--card);border-radius:4px;padding:9px 10px}
   .hxrh{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px} .hxrh span{color:var(--muted);font-weight:600} .hxrh span b{color:var(--ink)}
   .hxbar{display:flex;gap:2px;height:7px;border-radius:3px;overflow:hidden} .hxbar i{display:block}
-  .hxtot{background:#fff;border-radius:4px;padding:9px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600}
+  .hxtot{background:var(--card);border-radius:4px;padding:9px 10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600}
   .hxtot b{color:var(--ink);font-size:15px} .hxtot small{flex-basis:100%;display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding-top:6px} .hxtot small em{font-style:normal;color:var(--ink);font-weight:800}
-  .hxres{display:flex;align-items:center;gap:9px;background:#fff;border-radius:4px;padding:8px 10px}
+  .hxres{display:flex;align-items:center;gap:9px;background:var(--card);border-radius:4px;padding:8px 10px}
   .hxres > span:first-child{font-size:16px} .hxres > span:nth-child(2){flex:1} .hxres b{display:block;font-size:13.5px} .hxres small{font-size:11px;color:var(--muted);font-weight:600}
   .hxres em{font-style:normal;font-weight:800;color:#f0586a}
-  .hxrec{background:#fff;border-left:3px solid var(--violet);border-radius:4px;padding:9px 10px;font-size:12px;color:var(--muted)}
+  .hxrec{background:var(--card);border-left:3px solid var(--violet);border-radius:4px;padding:9px 10px;font-size:12px;color:var(--muted)}
   .hxrec div{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px} .hxrec div b{color:var(--ink);font-size:13px} .hxrec div em{font-style:normal;font-weight:800;font-size:15px;color:var(--violet)}
   .hxbtn{display:block;margin-top:7px;text-align:center;background:linear-gradient(135deg,#5b4bf5,#8a5cf6);color:#fff;font-weight:700;font-size:12.5px;border-radius:4px;padding:7px}
-  .hxsr{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--violet);border-radius:4px;padding:7px 10px;font-size:13px} .hxsr b{flex:1} .hxsr span{color:var(--muted)}
+  .hxsr{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--violet);border-radius:4px;padding:7px 10px;font-size:13px} .hxsr b{flex:1} .hxsr span{color:var(--muted)}
   .hxsri{font-size:12px;color:var(--muted);font-weight:600} .hxsri b{color:var(--ink)}
-  .hxsrn{display:flex;justify-content:space-between} .hxsrn span:first-child{background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:3px 8px;font-size:12px;font-weight:700;color:var(--violet)}
+  .hxsrn{display:flex;justify-content:space-between} .hxsrn span:first-child{background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:3px 8px;font-size:12px;font-weight:700;color:var(--violet)}
   .hxbk{display:flex;align-items:center;gap:8px;background:#fef3c7;color:#92400e;border-radius:4px;padding:8px 10px;font-size:12.5px;font-weight:700} .hxbk span{flex:1} .hxbk b{background:#f59e0b;color:#fff;border-radius:4px;padding:4px 8px;font-size:12px}
 
   /* ===== Code d'accès ===== */
@@ -846,7 +852,7 @@
   .lklogo{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center} .lklogo svg{width:28px;height:28px}
   .lkmain h2{margin:14px 0 4px;font-size:20px;font-weight:800}
   #lkMsg{margin:0;font-size:14px;opacity:.9;min-height:20px;text-align:center} #lkMsg.bad{opacity:1;font-weight:700;color:#fde68a}
-  .lkdots{display:flex;gap:16px;margin:22px 0 28px} .lkdots i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.75)} .lkdots i.f{background:#fff;border-color:#fff}
+  .lkdots{display:flex;gap:16px;margin:22px 0 28px} .lkdots i{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.75)} .lkdots i.f{background:var(--card);border-color:#fff}
   .lkdots.shake{animation:lkshake .35s}
   @keyframes lkshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
   .lkkeys{display:grid;grid-template-columns:repeat(3,68px);gap:14px 24px}
@@ -854,12 +860,12 @@
   .lkkeys button:active{background:rgba(255,255,255,.32)}
   .lkkeys .lkdel{background:none;font-size:24px}
   .lkforgot{margin-top:30px;border:none;background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-  .lkpanel{display:none;background:#f5f6fa;color:var(--ink);border-radius:8px;padding:16px;width:100%;max-width:400px;max-height:100%;overflow:auto}
+  .lkpanel{display:none;background:var(--sheet);color:var(--ink);border-radius:8px;padding:16px;width:100%;max-width:400px;max-height:100%;overflow:auto}
   .lockscr.forgot .lkmain{display:none} .lockscr.forgot .lkpanel{display:block}
   .lkpanel h3{margin:0 0 12px;font-size:18px;font-weight:800}
-  .lkopt{background:#fff;border:1.5px solid #e6e7ef;border-radius:4px;padding:12px;margin-bottom:10px}
+  .lkopt{background:var(--card);border:1.5px solid var(--bd);border-radius:4px;padding:12px;margin-bottom:10px}
   .lkopt b{display:block;font-size:14.5px} .lkopt small{display:block;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4;margin:3px 0 8px}
-  .lkopt input{font-size:16px;padding:9px 12px;margin-bottom:8px;background:#fff}
+  .lkopt input{font-size:16px;padding:9px 12px;margin-bottom:8px;background:var(--card)}
   .lkopt .btn-main,.lkopt .btn-sec{padding:10px;font-size:14.5px}
   .lkadminlnk{display:block;width:100%;border:none;background:none;color:var(--violet);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:2px 0 12px}
   .lkadminlnk[hidden],.lkopt[hidden]{display:none}
@@ -874,17 +880,17 @@
   #lockCard p{margin-bottom:10px}
   .sheet input.pinin{font-size:22px;letter-spacing:10px;text-align:center;font-weight:800}
   .hxlock{border-radius:6px;padding:14px;color:#fff;text-align:center;display:grid;gap:4px;background:linear-gradient(135deg,#4f3df0,#6d5dfc)} .hxlock span{font-size:12px;opacity:.85} .hxlock i{font-style:normal;letter-spacing:4px;margin:4px 0} .hxlock u{font-size:12px;font-weight:700}
-  .hxforgot{background:#fff;border-radius:6px;padding:12px;display:grid;gap:6px;font-size:13px} .hxforgot span{border:1.5px solid #e6e7ef;border-radius:4px;padding:7px 9px;font-weight:700} .hxforgot u{color:var(--violet);font-weight:700;font-size:12.5px}
+  .hxforgot{background:var(--card);border-radius:6px;padding:12px;display:grid;gap:6px;font-size:13px} .hxforgot span{border:1.5px solid var(--bd);border-radius:4px;padding:7px 9px;font-weight:700} .hxforgot u{color:var(--violet);font-weight:700;font-size:12.5px}
 
   /* ===== Appui long sur une ligne ===== */
   #ops .op,.lpm,.lpm *,.seldock,.seldock *,#markPick,#markPick *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .lpm{position:fixed;inset:0;z-index:30;background:rgba(21,22,43,.45)}
-  .lpm .lift{position:fixed;margin:0;background:#fff!important;border-radius:6px!important;outline:2px solid #fff;pointer-events:none}
-  .lpmenu{position:fixed;width:212px;background:#fff;border-radius:10px;overflow:hidden;animation:pop .14s ease}
+  .lpm .lift{position:fixed;margin:0;background:var(--card)!important;border-radius:6px!important;outline:2px solid #fff;pointer-events:none}
+  .lpmenu{position:fixed;width:212px;background:var(--card);border-radius:10px;overflow:hidden;animation:pop .14s ease}
   .lpmenu button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:10px 14px;font-size:14px;font-weight:600;color:var(--ink);text-align:left;border-top:1px solid var(--line)}
   .lpmenu button:first-child{border-top:none}
   .lpmenu button svg{width:16px;height:16px;color:var(--muted);flex:none}
-  .lpmenu .sep{height:5px;background:#f3f3f8}
+  .lpmenu .sep{height:5px;background:var(--soft)}
   .lpmenu .sep + button{border-top:none}
   .lpmenu .red,.lpmenu .red svg{color:var(--out)}
   /* choix du repère */
@@ -899,13 +905,13 @@
   body.selmode .view{padding-bottom:130px}
   body.selmode #ops .op.line{padding-left:50px}
   body.selmode #ops .op .st{pointer-events:none}
-  body.selmode{background:#e4e4ec}
+  body.selmode{background:var(--selbg)}
   body.selmode #v-home > :not(#ops){opacity:.28;filter:grayscale(.7);pointer-events:none;transition:opacity .2s}
   body.selmode #ops{background:transparent}
-  body.selmode #ops .op.line{background:#f1f1f6!important}
+  body.selmode #ops .op.line{background:var(--row)!important}
   body.selmode #ops .op.line > :not(.selcb){opacity:.42;transition:opacity .15s}
   body.selmode #ops .op.line.marked::before{opacity:.35}
-  body.selmode #ops .op.picked{background:#fff!important}
+  body.selmode #ops .op.picked{background:var(--card)!important}
   body.selmode #ops .op.picked > :not(.selcb){opacity:1}
   body.selmode #ops .op.picked.marked::before{opacity:1}
   body.selmode .selcb{border-color:var(--violet);outline:4px solid rgba(109,93,252,.16)}
@@ -913,7 +919,7 @@
   #ops .op.fresh{animation:fresh 1.4s ease}
   @keyframes fresh{0%,35%{background:var(--violet-soft)}}
   #ops .op.picked{background:var(--violet-soft)!important}
-  .selcb{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid #c9c9d8;background:#fff;display:grid;place-items:center;color:#fff;z-index:2;pointer-events:none}
+  .selcb{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid var(--bd);background:var(--card);display:grid;place-items:center;color:#fff;z-index:2;pointer-events:none}
   .picked .selcb{background:var(--violet);border-color:var(--violet)}
   .seldock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:516px;margin:0 auto;z-index:15;border-radius:12px;padding:13px 12px 12px 16px;color:#fff;background:linear-gradient(135deg,#6d5dfc,#c04bd9)}
   .seldock[hidden]{display:none}
@@ -928,24 +934,127 @@
   .sda button{height:42px;border:none;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;padding:0}
   .sda button em{font-style:normal;font-size:13px;font-weight:700}
   .sda button svg{width:15px;height:15px}
-  .sda .red{background:#fff;color:var(--out)}
+  .sda .red{background:var(--card);color:var(--out)}
   .sda button:disabled{opacity:.45}
   /* ===== Calculette ===== */
   .calcu{display:block}
-  .calcu .cdisp{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-align:right;margin-bottom:12px;min-height:78px}
+  .calcu .cdisp{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-align:right;margin-bottom:12px;min-height:78px}
   .calcu .cexp{font-size:15px;color:var(--muted);font-weight:600;min-height:20px;word-break:break-all}
   .calcu .cres{font-size:32px;font-weight:800;color:var(--ink);word-break:break-all;line-height:1.2}
   .calcu .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .calcu .ckeys button{height:54px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:21px;font-weight:700;color:var(--ink);padding:0}
+  .calcu .ckeys button{height:54px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:21px;font-weight:700;color:var(--ink);padding:0}
   .calcu .ckeys .op2{background:var(--violet-soft);border-color:transparent;color:var(--violet)}
   .calcu .ckeys .cl{color:var(--out);font-size:17px}
   .calcu .ckeys .eq{background:var(--violet);border-color:transparent;color:#fff}
   .calcu .ckeys .zero{grid-column:span 2}
-  .hxlpm{display:grid;background:#fff;border-radius:8px;overflow:hidden;font-size:13px;font-weight:700;max-width:230px;margin:0 auto}
+  .hxlpm{display:grid;background:var(--card);border-radius:8px;overflow:hidden;font-size:13px;font-weight:700;max-width:230px;margin:0 auto}
   .hxlpm span{padding:8px 12px;border-top:1px solid var(--line)}.hxlpm span:first-child{border-top:none}.hxlpm .r{color:var(--out);border-top:5px solid var(--bg)}
   .hxsel{border-radius:10px;padding:10px 12px;color:#fff;background:linear-gradient(135deg,#6d5dfc,#c04bd9);font-size:13px}
   .hxsel b{font-size:13px;margin-right:8px}.hxsel u{font-weight:600;font-size:11.5px;opacity:.85}
-  .hxsel div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.hxsel div span{background:rgba(255,255,255,.18);border-radius:6px;padding:6px 0;text-align:center;font-weight:700;font-size:11.5px}.hxsel div .r{background:#fff;color:var(--out)}
+  .hxsel div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.hxsel div span{background:rgba(255,255,255,.18);border-radius:6px;padding:6px 0;text-align:center;font-weight:700;font-size:11.5px}.hxsel div .r{background:var(--card);color:var(--out)}
+
+  /* ===== Mode sombre ===== */
+  html.dark{color-scheme:dark;
+    --card:#1c1d2c; --ink:#ecedf7; --muted:#9a9cb8; --line:#2a2b3f;
+    --violet:#a093ff; --violet-soft:#2c2954; --out:#ff7d8c; --out-soft:#3a2230; --in:#34d3a2; --in-soft:#163a31;
+    --field:#232436; --soft:#2a2b40; --soft2:#31324a; --row:#222334; --sheet:#151622; --swoff:#4a4c66; --selbg:#0c0d15;
+    --ink2:#c9cbe0; --faint:#8f91b0; --posc:#3ddc9f; --negc:#ff8a98; --bd:#4a4c66; --muted:#a3a5c2; --navbg:rgba(24,25,38,.96);
+    --shadow:0 10px 30px -18px rgba(0,0,0,.7)}
+  html.dark .hero{box-shadow:none}
+  html.dark{--card:#1b1c29; --row:#212231; --navbg:rgba(22,23,34,.97)}
+  html.dark .bkline{background:#3a3016;color:#fcd68a}
+  html.dark .bkline b{background:#f59e0b;color:#1c1d2c}
+  html.dark .lkwarn{background:#3a3016;color:#fcd68a}
+  html.dark .hero .sub.warn{background:rgba(28,29,44,.92);color:#ff8a98}
+  html.dark .op.line.hasbud .paytag:not(.empty){background:rgba(0,0,0,.28)}
+  html.dark .tag.bud,html.dark .op.line.hasbud .tag.bud{background:color-mix(in srgb, var(--c) 32%, var(--card));color:var(--ink)}
+  html.dark .chipsel button.on[style*="--c:"]{background:color-mix(in srgb, var(--c) 30%, var(--card))}
+  html.dark .op.line.hasbud + .op.line.hasbud{border-top-color:rgba(0,0,0,.35)}
+  html.dark .op.line.hasbud .st:not(.ok):not(.off){border-color:color-mix(in srgb, var(--bc) 45%, var(--card))}
+  html.dark .env .em{background:color-mix(in srgb, var(--c) 18%, var(--card))}
+  html.dark .op.fixed{background:#1b2540}
+  html.dark .op.fixed .tag{background:#263457;color:#9cb8f5}
+  html.dark .op.fixed .paytag:not(.empty){background:#263457;color:#a9bde6}
+  html.dark .op.fixed .paytag.empty{border-color:#34477a;color:#5d74ad}
+  html.dark .op.fixed + .op.fixed{border-top-color:#25304e}
+  html.dark .op.fixed .st:not(.ok):not(.off){border-color:#34477a}
+  html.dark .tag.soon{background:#1f2c4a;color:#8fb0f5}
+  html.dark .st{background:transparent;border-color:#6e7092}
+  html.dark .st.off{border-color:#4a4c66}
+  html.dark .selcb{border-color:#8b7dff}
+  html.dark .paytag.empty{border-color:#4a4c66;color:#6e7092}
+  /* couleurs de budget, réserve et repère : éclaircies pour rester lisibles sur fond foncé */
+  html.dark .op.line.marked::before{background:color-mix(in srgb, var(--mk) 80%, #fff)}
+  html.dark .op.line.hasbud{background:color-mix(in srgb, var(--bc) 18%, var(--card))}
+  html.dark .st.ok{background:var(--in)}
+  html.dark input::placeholder,html.dark textarea::placeholder{color:var(--faint)}
+  html.dark .sheet::before{background:var(--soft2)}
+  html.dark .cbox{box-shadow:none}
+  html.dark .sda .red{background:#fff;color:#e14a5d}
+  html.dark body.selmode #ops .op.line{background:#1a1b29!important}
+  html.dark body.selmode #ops .op.picked{background:var(--card)!important}
+  html.dark .lpm{background:rgba(0,0,0,.6)}
+  html.dark .lpm .lift{outline-color:var(--card)}
+  /* bouton soleil / lune */
+  .modebtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:grid;place-items:center;padding:0;flex:none}
+  .modebtn svg{width:19px;height:19px}
+  /* cartes de budget et de réserve : fond pâle de leur couleur (mode clair) */
+  #envList .env,#resList .env.res{background:var(--c-soft);box-shadow:none}
+  #envList .env .em,#resList .env.res .em{background:rgba(255,255,255,.72)}
+  #envList .env .bar{background:rgba(255,255,255,.8)}
+  #envList .env .row span,#resList .env.res .rmon{color:var(--ink2)}
+  html.dark #envList .env .row span,html.dark #resList .env.res .rmon{color:var(--muted)}
+  html.dark #envList .env,html.dark #resList .env.res{background:var(--card)}
+  html.dark #envList .env .em,html.dark #resList .env.res .em{background:color-mix(in srgb, var(--c) 18%, var(--card))}
+  html.dark #envList .env .bar{background:var(--soft)}
+  /* budget dépassé */
+  .env.over{outline:2px dashed var(--out);outline-offset:-2px}
+  .env .left.over{display:flex;align-items:center;gap:5px;line-height:16px}
+  .env .left.over svg{flex:none;display:block;transform:translateY(-1.5px)}
+  .em-row.over{border:1.5px dashed var(--out);border-radius:7px;padding-left:8px;padding-right:8px;margin:0 -9.5px}
+  .em-row.over + .em-row{border-top-color:transparent}
+  .em-row .l.over b{font-weight:800}
+  .em-row .l.over em{color:var(--out);font-weight:500}
+  /* étiquette du mois (onglet Budgets) */
+  html.dark .monthtag{color:var(--violet)!important}
+  .monthtag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:#5444e6;background:var(--violet-soft);padding:4px 9px;border-radius:6px}
+  /* réglages : couleurs des repères */
+  .rpc .sub{font-size:13px;color:var(--muted);font-weight:500;margin:0 0 8px;line-height:1.4}
+  .rprow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .rprow:first-of-type{border-top:none}
+  .rpsw{width:30px;height:30px;border-radius:50%;border:none;flex:none;position:relative;padding:0;display:block}
+  .rpsw::after{content:"";position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b7d95' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16v4z'/%3E%3C/svg%3E") center/9px no-repeat;box-shadow:0 0 0 1px var(--line)}
+  .rpsw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;border:none;padding:0;cursor:pointer}
+  .rpname{flex:1;min-width:0;height:36px;border:1px solid var(--line);background:var(--field);border-radius:6px;padding:0 9px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink)}
+  .rpname::placeholder{color:var(--faint);font-weight:500}
+  .rpreset{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:0}
+  .rpreset i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff}
+  .rpgap{width:36px;flex:none}
+  .rpall{width:100%;margin-top:10px;border:none;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px}
+  /* ===== Icônes ===== */
+  .moreico{display:inline-flex;align-items:center;gap:5px;margin-top:8px;border:none;background:none;padding:2px 0;font:inherit;font-size:13.5px;font-weight:700;color:var(--violet)}
+  .moreico svg{width:14px;height:14px}
+  .icprev{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 12px}
+  .icprev i{font-style:normal;width:32px;height:32px;border-radius:7px;background:var(--soft);display:grid;place-items:center;font-size:17px}
+  .icprev i.more{font-size:12px;font-weight:800;color:var(--muted)}
+  .icopick{position:fixed;inset:0;z-index:40;background:rgba(21,22,43,.45);display:flex;align-items:flex-end;justify-content:center}
+  .icopick[hidden]{display:none}
+  .ipbox{background:var(--sheet);width:100%;max-width:540px;max-height:92vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;animation:up .22s ease}
+  .iphead{padding:16px 16px 6px}
+  .iphead h3{font-size:18px;margin:0 0 4px}
+  .iphead p{font-size:13px;color:var(--muted);font-weight:500;margin:0 0 10px;line-height:1.4}
+  .iptools{display:flex;flex-wrap:wrap;gap:6px}
+  .iptools button{border:none;background:var(--violet-soft);color:var(--violet);font:inherit;font-size:12.5px;font-weight:700;border-radius:6px;padding:6px 9px}
+  .ipbody{overflow:auto;padding:0 16px 10px;flex:1}
+  .ipcat{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
+  .ipgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  .ipgrid button{position:relative;height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:22px;padding:0}
+  .ipgrid button.on{border-color:var(--violet);background:var(--violet-soft)}
+  .ipgrid button.on::after{content:"";position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/10px no-repeat}
+  .ipfoot{display:flex;align-items:center;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .ipfoot span{flex:1;font-size:13.5px;font-weight:700}
+  .ipfoot button{width:auto;padding:11px 16px;font-size:15px;border-radius:10px;margin:0}
+  .ipfoot .btn-main:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -955,6 +1064,7 @@
   <div class="view on" id="v-home">
     <div class="top">
       <div><div class="hello" id="hello"></div><h1>Mes comptes</h1></div>
+      <button class="modebtn" id="modeBtn" aria-label="Mode clair ou sombre"></button>
     </div>
     <div class="acctabs" id="accTabs"></div>
 
@@ -1003,8 +1113,8 @@
   </div>
 
   <div class="view" id="v-budgets">
-    <div class="top"><div><div class="hello accname"></div><h1>Mes budgets</h1></div></div>
-    <p class="intro">Réservez une somme pour un type de dépense, par exemple <b>1 000 € pour les courses</b>. L'app vous montre ce qu'il reste dans chaque budget, et ce qui est <b>libre</b> pour tout le reste.</p>
+    <div class="top"><div><div class="hello accname"></div><h1>Mes budgets</h1><div class="monthtag" id="envMonth"></div></div></div>
+    <p class="intro">Réservez une somme pour un type de dépense, par exemple <b>1 000 € pour les courses</b>. L'application vous montre ce qu'il reste dans chaque budget <b>du mois en cours</b>, et ce qui est <b>libre</b> pour tout le reste.</p>
     <button class="btn-add top-add" id="addEnv"><span data-i="plus"></span>Créer un budget</button>
     <div class="hint sorthint" id="envHint">Restez appuyé sur un budget pour le déplacer</div>
     <div class="envs" id="envList"></div>
@@ -1035,9 +1145,11 @@
     <details class="hq"><summary><span class="hqi">🏁</span><span class="hqt">Le montant de départ (et le crayon pour le corriger)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Au tout premier lancement, l'application demande : <b>« Combien avez-vous sur votre compte aujourd’hui ? »</b>. C'est le <b>point de départ</b>. Ensuite, elle n'a plus besoin de la banque : elle part de ce montant, ajoute les rentrées et retire les dépenses que vous notez.</p><div class="hbox hex"><b class="ht">Exemple</b>Le 1er décembre, la banque affiche <b>1 000 €</b>. Vous tapez 1 000 au démarrage.<br>Le 3, vous payez 45 € chez Leclerc et vous le notez. Le 5, la dépense apparaît à la banque : vous la cochez en vert.<br>➜ L'application affiche <b>955 €</b>, exactement comme la banque. 🎯</div><p><b>À quoi sert le crayon ?</b> Le petit crayon à côté de « Sur mon compte ce … » (en haut de la carte violette) permet de <b>changer ce montant de départ</b>. On ne s'en sert que s'il y a eu un <b>couac</b> au début, par exemple :</p><ul class="hlist"><li>vous vous êtes <b>trompée en le tapant</b> (1 000 au lieu de 1 100) ;</li><li>une dépense faite <b>avant</b> de commencer l'application n'était pas encore passée à la banque le jour où vous avez tapé le montant ;</li><li>après toutes les vérifications, il reste un <b>petit écart</b> que vous n'arrivez pas à expliquer.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>L'application dit <b>955 €</b>, la banque dit <b>950 €</b>. 🔍 Vous vérifiez : toutes les lignes passées sont cochées, rien n'est oublié ce mois-ci. Les 5 € d'écart datent d'avant le départ.<br>➜ Crayon → vous remplacez <b>1 000</b> par <b>995</b> → Enregistrer. L'application affiche maintenant <b>950 €</b>, comme la banque. ✅</div><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Avant de toucher au crayon</b>, vérifiez toujours d'abord : les lignes passées sont-elles bien <b>cochées en vert</b> ? Une dépense a-t-elle été <b>oubliée</b> ? Si l'écart vient d'une dépense récente (frais de banque du mois, par exemple), notez-la plutôt comme une dépense normale : le crayon, c'est pour ce qui date d'avant le départ.<br><br><b>Positif / Négatif</b> : si le compte était à découvert au départ, choisissez Négatif.<br><br>Changer le montant de départ décale <b>tous</b> les chiffres de la carte violette d'autant, mais ne touche à aucune ligne.</div></div></details>
     <details class="hq"><summary><span class="hqi">📅</span><span class="hqt">Changer de mois et lire les totaux du mois</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Sous la carte violette, les flèches <b>‹ ›</b> font passer d'un mois à l'autre. Sous le nom du mois, deux montants : <b style="color:#c8475a">en rouge</b>, le total des dépenses du mois, et <b style="color:#13946f">en vert</b>, le total des rentrées. Les lignes barrées (croix grise) n'y sont pas comptées.</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Vous pouvez avancer jusqu'en <b>décembre de l'année prochaine</b>, pour noter à l'avance une dépense prévue. Les lignes des mois à venir apparaissent un peu pâles et ne comptent pas encore dans la carte violette.</div></div></details>
     <div class="hgrp">Organiser ses dépenses</div>
-    <details class="hq"><summary><span class="hqi">🛒</span><span class="hqt">Les budgets</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Un budget, c'est une somme que vous vous fixez <b>chaque mois</b> pour un type de dépense : par exemple 250 € pour le quotidien, 100 € pour les loisirs. Il <b>ne déplace pas d'argent</b> : c'est un repère, pour savoir où vous en êtes.</p><p><b>Créer un budget</b> : onglet <b>Budgets</b> → « Créer un budget » → un nom, un montant par mois, un petit dessin et une couleur.</p><p><b>Mettre une dépense dans un budget</b> : dans la fenêtre de la dépense, bloc <b>« Ranger dans »</b>, touchez le nom du budget.</p><figure class="hshot"><div class="hsc"><div class="hxbud"><span>🛒</span><b>Quotidien</b><i><u style="width:23%"></u></i><em>192,67 €</em><small>/ 250 €</small></div><div class="hxbud"><span>✨</span><b>Loisirs</b><i><u style="width:100%;background:#f0586a"></u></i><em style="color:#c8475a">−12 €</em><small>/ 100 €</small></div></div><figcaption>Sur l’accueil, « Mes budgets du mois »</figcaption></figure><p>Sur l'accueil, le montant en couleur est <b>ce qu'il vous reste</b> dans le budget, et le petit chiffre gris est le budget total. « <b>192,67 € / 250 €</b> » veut dire : il reste 192,67 € sur les 250 € prévus (57,33 € ont déjà été dépensés). Si le montant devient <b style="color:#c8475a">rouge avec un moins</b>, le budget est dépassé de cette somme.</p><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Les budgets <b>repartent à zéro le 1er de chaque mois</b>. Les dépenses du mois précédent restent dans l'historique, mais ne comptent plus.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Les lignes rangées dans un budget prennent un fond clair de la couleur du budget, avec une étiquette à son nom. Le budget ne compte que les lignes <b>notées ou cochées</b>, pas les lignes barrées.<br><br>Dans l'onglet Budgets, restez appuyée sur un budget pour le <b>déplacer</b> dans la liste.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🛒</span><span class="hqt">Les budgets</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Un budget, c'est une somme que vous vous fixez <b>chaque mois</b> pour un type de dépense : par exemple 250 € pour le quotidien, 100 € pour les loisirs. Il <b>ne déplace pas d'argent</b> : c'est un repère, pour savoir où vous en êtes.</p><p><b>Créer un budget</b> : onglet <b>Budgets</b> → « Créer un budget » → un nom, un montant par mois, une <b>icône</b> et une couleur.</p><p><b>Mettre une dépense dans un budget</b> : dans la fenêtre de la dépense, bloc <b>« Ranger dans »</b>, touchez le nom du budget.</p><figure class="hshot"><div class="hsc"><div class="hxbud"><span>🛒</span><b>Quotidien</b><i><u style="width:23%"></u></i><em>192,67 €</em><small>/ 250 €</small></div><div class="hxbud" style="outline:1.5px dashed #f0586a;outline-offset:3px;border-radius:5px"><span>✨</span><b>Loisirs</b><i><u style="width:100%;background:#e483d6"></u></i><em style="color:#c8475a">112 €</em><small style="color:#c8475a">/ 100 €</small></div></div><figcaption>Sur l’accueil, « Mes budgets du mois »</figcaption></figure><p>Sur l'accueil, le montant en gras est <b>ce qu'il vous reste</b> dans le budget, et le petit chiffre gris est le budget total. « <b>192,67 € / 250 €</b> » veut dire : il reste 192,67 € sur les 250 € prévus (57,33 € ont déjà été dépensés).</p><p><b>Budget dépassé</b> : la ligne est entourée de <b style="color:#c8475a">pointillés rouges</b>, et affiche en rouge ce que vous avez <b>dépensé</b> sur le budget prévu. « <b style="color:#c8475a">112 € / 100 €</b> » veut dire : 112 € dépensés pour 100 € prévus, soit 12 € de trop. Dans l'onglet Budgets, la carte du budget est entourée de la même façon, avec le message « ⚠ Budget dépassé de 12,00 € ». La barre garde la couleur du budget.</p><p><b>L’onglet Budgets</b> montre toujours le <b>mois en cours</b> (son nom est rappelé sous le titre, ex. « 📅 Décembre 2026 »). Chaque budget y a un fond clair de sa couleur, avec ce qu’il reste.</p><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Les budgets <b>repartent à zéro le 1er de chaque mois</b>. Les dépenses du mois précédent restent dans l'historique, mais ne comptent plus.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Les lignes rangées dans un budget prennent un fond clair de la couleur du budget, avec une étiquette à son nom. Le budget ne compte que les lignes <b>notées ou cochées</b>, pas les lignes barrées.<br><br>Dans l'onglet Budgets, restez appuyée sur un budget pour le <b>déplacer</b> dans la liste.</div></div></details>
     <details class="hq"><summary><span class="hqi">🗂</span><span class="hqt">« Ranger dans » et « Répartir »</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans la fenêtre d'une dépense, le bloc <b>« Ranger dans »</b> sert à dire <b>où va l'argent</b>. Il a deux parties :</p><ul class="hlist"><li><b>BUDGET</b> : la dépense compte dans ce budget.</li><li><b>PAYÉ AVEC UNE RÉSERVE</b> : la dépense est payée avec l'argent mis de côté sur le livret (voir « Payer un achat avec une réserve »).</li></ul><p>Un seul choix possible : toucher un bouton met <b>toute</b> la dépense dedans.</p><p><b>Répartir</b> (le petit bouton en haut à droite du bloc) sert quand une même dépense va à <b>plusieurs endroits</b>. Une ligne s'affiche pour chaque budget et chaque réserve, avec un montant à taper. En dessous, une phrase fait le compte :</p><figure class="hshot"><div class="hsc"><div class="hxsum">Rangé : <b class="ok">40,00 €</b> sur 50,00 € · <span>10,00 € non rangés</span></div></div></figure><ul class="hlist"><li><b>« Rangé : 40 € sur 50 € »</b> : vous avez réparti 40 € des 50 € de la dépense.</li><li><b>« 10 € non rangés »</b> : le reste n'est ni dans un budget ni payé avec une réserve. C'est permis : ce n'est ni une erreur ni une obligation.</li><li>Si vous rangez <b>plus</b> que la dépense, la phrase l'indique en rouge et l'application refuse d'enregistrer.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Au supermarché, vous payez 50 € : 10 € de cadeaux de Noël, 25 € de courses, 15 € de pharmacie. Répartir → Noël <b>10</b>, Courses <b>25</b>, Pharmacie <b>15</b>. Chaque budget ne compte que sa part, et les 10 € de Noël seront « à reprendre du livret ».</div><div class="hbox htip"><b class="ht">Bon à savoir</b>« Un seul choix » (au même endroit que Répartir) ramène aux boutons.</div></div></details>
-    <details class="hq"><summary><span class="hqi">🎨</span><span class="hqt">Les repères de couleur</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le <b>repère</b> est une couleur que vous pouvez donner à une dépense (fenêtre de la dépense → <b>Détails</b> → <b>Repère</b>, ou plus vite : <b>restez appuyé</b> sur la ligne → <b>Repère couleur</b>). Pour en colorer plusieurs d’un coup, voir « Choisir plusieurs lignes d’un coup ». La ligne a alors un <b>trait de couleur</b> à gauche. Le repère est indépendant des budgets : c'est à vous de décider ce que veut dire chaque couleur (ex. gris = voiture, violet = sorties).</p><figure class="hshot"><div class="hsc"><div class="hxrep"><div class="hxrh"><b>Par repère</b><span><b>131,15 €</b> sur 184,73 € dépensés</span></div><div class="hxbar"><i style="flex:60;background:#6d5dfc"></i><i style="flex:25;background:#f0586a"></i><i style="flex:16;background:#f59e0b"></i><i style="flex:6;background:#6b7280"></i><i style="flex:54;background:#e6e7ef"></i></div></div></div><figcaption>Au-dessus de la liste du mois</figcaption></figure><p>Dès qu'une dépense du mois a un repère, un bloc <b>« Par repère »</b> apparaît au-dessus de la liste :</p><ul class="hlist"><li>« <b>131,15 € sur 184,73 € dépensés</b> » : 131,15 € de dépenses ont une couleur, sur 184,73 € dépensés en tout ce mois-ci.</li><li>La <b>barre</b> est découpée selon la part de chaque couleur. Le gris clair à la fin, ce sont les dépenses sans repère.</li><li>Touchez le bloc pour le <b>déplier</b> : une ligne par couleur, de la plus grosse à la plus petite, avec le nombre de dépenses, le pourcentage du mois et le montant.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Seules les <b>dépenses</b> du mois affiché comptent : pas les rentrées, pas les lignes barrées, pas les virements avec le livret. Le bloc se cache pendant une recherche.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🎨</span><span class="hqt">Les repères de couleur</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le <b>repère</b> est une couleur que vous pouvez donner à une dépense (fenêtre de la dépense → <b>Détails</b> → <b>Repère</b>, ou plus vite : <b>restez appuyé</b> sur la ligne → <b>Repère couleur</b>). Pour en colorer plusieurs d’un coup, voir « Choisir plusieurs lignes d’un coup ». La ligne a alors un <b>trait de couleur</b> à gauche. Le repère est indépendant des budgets : c'est à vous de décider ce que veut dire chaque couleur (ex. ardoise = voiture, indigo = sorties). Vous pouvez <b>changer les couleurs</b> et leur donner un <b>nom</b> pour vous en souvenir : voir « Changer les couleurs des repères ».</p><figure class="hshot"><div class="hsc"><div class="hxrep"><div class="hxrh"><b>Par repère</b><span><b>131,15 €</b> sur 184,73 € dépensés</span></div><div class="hxbar"><i style="flex:60;background:#4a45c4"></i><i style="flex:25;background:#f0586a"></i><i style="flex:16;background:#f4c04f"></i><i style="flex:6;background:#6c7280"></i><i style="flex:54;background:#e6e7ef"></i></div></div></div><figcaption>Au-dessus de la liste du mois</figcaption></figure><p>Dès qu'une dépense du mois a un repère, un bloc <b>« Par repère »</b> apparaît au-dessus de la liste :</p><ul class="hlist"><li>« <b>131,15 € sur 184,73 € dépensés</b> » : 131,15 € de dépenses ont une couleur, sur 184,73 € dépensés en tout ce mois-ci.</li><li>La <b>barre</b> est découpée selon la part de chaque couleur. Le gris clair à la fin, ce sont les dépenses sans repère.</li><li>Touchez le bloc pour le <b>déplier</b> : une ligne par couleur, de la plus grosse à la plus petite, avec le nombre de dépenses, le pourcentage du mois et le montant.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Seules les <b>dépenses</b> du mois affiché comptent : pas les rentrées, pas les lignes barrées, pas les virements avec le livret. Le bloc se cache pendant une recherche.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🖌</span><span class="hqt">Changer les couleurs des repères</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans <b>Réglages</b> → carte <b>« Couleurs des repères »</b>, vous voyez les 7 repères, chacun avec sa pastille.</p><ul class="hlist"><li><b>Changer une couleur</b> : touchez la pastille (avec son petit crayon). Le choix de couleur du téléphone s’ouvre : choisissez avec le doigt. Toutes les lignes qui ont ce repère prennent aussitôt la nouvelle couleur.</li><li><b>Donner un nom</b> (facultatif) : tapez-le à côté de la pastille, ex. « Santé », « Cadeaux ». C’est juste un aide-mémoire pour vous : il n’apparaît pas ailleurs.</li><li><b>Revenir à la couleur d’origine</b> : sur une couleur changée, un petit bouton carré apparaît à droite, avec la <b>couleur d’origine</b> et une flèche ↺. Touchez-le.</li><li><b>Tout remettre d’origine</b> : le lien « Remettre toutes les couleurs d’origine » en bas de la carte (une confirmation est demandée ; les noms sont gardés).</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Les couleurs et les noms valent pour <b>tous vos comptes</b>, et sont gardés dans les sauvegardes. Seuls les repères se personnalisent : les budgets, les réserves et les fonds des comptes gardent les 7 couleurs de l’application (corail, ambre, menthe, bleu ciel, indigo, orchidée, ardoise).</div></div></details>
+    <details class="hq"><summary><span class="hqi">🧩</span><span class="hqt">Choisir mes icônes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Chaque budget et chaque réserve a une petite <b>icône</b> (🛒, 🏠, 🎁…). Vous choisissez vous-même <b>lesquelles sont proposées</b> : <b>Réglages</b> → carte <b>« Mes icônes »</b> → <b>Choisir mes icônes</b>.</p><ul class="hlist"><li>Environ 70 icônes, rangées par thème (maison, factures, courses, transport, santé, loisirs, famille, fêtes, argent…).</li><li><b>Touchez</b> une icône pour la cocher (petite coche violette), touchez encore pour la retirer. Prenez-en 3 ou 30, comme vous voulez.</li><li>En haut : <b>Tout cocher</b>, <b>Tout décocher</b>, ou <b>Icônes d’origine</b> pour revenir au choix de départ.</li><li>Touchez <b>Enregistrer</b> (il faut garder au moins 1 icône).</li></ul><p>Ensuite, la fenêtre d’un budget ou d’une réserve ne propose <b>que vos icônes</b>. Il en manque une ? Touchez <b>« ＋ Plus d’icônes… »</b> sous la liste : le choix s’ouvre directement, et vous revenez à votre budget ensuite.</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Retirer une icône du choix ne change rien aux budgets et réserves qui l’utilisent déjà : ils la gardent, et elle reste proposée dans leur fenêtre. Le choix vaut pour <b>tous vos comptes</b> et est gardé dans les sauvegardes.</div></div></details>
     <details class="hq"><summary><span class="hqi">🔁</span><span class="hqt">Les charges fixes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Ce qui revient tout seul : loyer, électricité, téléphone, retraite… Onglet <b>Fixes</b> → « Ajouter une charge fixe » → à payer ou à recevoir, le nom, <b>Chaque mois</b> ou <b>Chaque année</b>, le jour (et le mois pour une annuelle), le montant.</p><figure class="hshot"><div class="hsc"><div class="hxl fix"><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Loyer</b><em class="">−650,00 €</em></span><span class="hxr"><small>ven. 1 déc.</small><span class="hxp">⬇ Prélevé</span></span></span></div></div><figcaption>Une charge fixe dans la liste : fond bleu clair</figcaption></figure><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b><ul class="hlist"><li><b>Charges mensuelles</b> : au début de chaque mois, elles s'ajoutent toutes seules dans la liste, au jour choisi, en <b>notée</b> (rond vide). Quand vous les voyez passer à la banque, cochez-les comme les autres.</li><li><b>Charges annuelles</b> (ex. la taxe foncière) : elles sont <b>déjà placées à l'avance</b> dans les mois à venir. Vous pouvez les voir en avançant les mois. Elles ne comptent dans la carte violette qu'une fois leur mois arrivé.</li><li>Si vous <b>modifiez</b> une charge fixe, la ligne du mois en cours (si elle n'est pas encore cochée) et celles des mois à venir sont mises à jour. Les mois passés ne bougent pas.</li></ul></div><div class="hbox htip"><b class="ht">Bon à savoir</b>Dans l'onglet Fixes, elles sont rangées par jour (<b>Du 1 au 31</b>) et les annuelles par date (<b>De janvier à décembre</b>). Le bouton à droite du titre inverse l'ordre.<br><br>Pour arrêter une charge : ouvrez-la → poubelle → « Oui, arrêter ». Elle ne s'ajoutera plus, l'historique reste.</div></div></details>
     <div class="hgrp">Le livret et les réserves</div>
     <details class="hq"><summary><span class="hqi">🎄</span><span class="hqt">À quoi servent les réserves</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le livret contient de l'argent mis de côté pour plusieurs choses à la fois. Les <b>réserves</b> servent à savoir <b>combien est prévu pour quoi</b> : par exemple 100 € pour Noël, 300 € pour les impôts. Vous les trouvez dans l'onglet <b>Réserves</b>.</p><figure class="hshot"><div class="hsc"><div class="hxtot"><span>Total sur le livret</span><b>150,00 €</b><small>Prévu chaque mois<em>80,00 €</em></small></div><div class="hxres"><span>🎄</span><span><b>Noël</b><small>50 € / mois</small></span><em>100,00 €</em></div><div class="hxres"><span>✨</span><span><b>Sport</b><small>30 € / mois</small></span><em style="color:#6d5dfc">50,00 €</em></div></div></figure><ul class="hlist"><li><b>Total sur le livret</b> : l'addition de toutes les réserves. Il devrait correspondre à ce que la banque affiche pour le livret.</li><li><b>« 50 € / mois »</b> sous le nom : le montant que vous avez prévu de mettre <b>chaque mois</b> dans cette réserve (fenêtre de la réserve → « Chaque mois, je prévois »). C'est <b>un simple rappel</b> : rien n'est versé automatiquement.</li><li><b>Prévu chaque mois</b> : l'addition de ces rappels, c'est-à-dire le virement à faire chaque mois vers le livret.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Corriger une réserve</b> : touchez-la → « Corriger la réserve » → Ajouter ou Retirer un montant. Cela change la réserve <b>sans</b> ajouter de ligne sur le compte (pour rattraper un oubli, par exemple).<br><br>Chaque compte a ses propres réserves. Restez appuyée sur une réserve pour la déplacer dans la liste.</div></div></details>
@@ -1045,11 +1157,12 @@
     <details class="hq"><summary><span class="hqi">💳</span><span class="hqt">Payer un achat avec une réserve, et l’argent « à reprendre »</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Parfois, vous payez à la carte depuis votre compte quelque chose qui était prévu dans une réserve (ex. les cadeaux de Noël). L'argent est encore sur le livret : il faudra le faire revenir.</p><ol class="hsteps"><li>Notez la dépense normalement, et dans <b>« Ranger dans »</b>, partie <b>PAYÉ AVEC UNE RÉSERVE</b>, touchez la réserve (ex. Noël).</li><li>Un petit encadré violet le rappelle : « Cet argent sera à reprendre du livret ».</li></ol><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>La réserve <b>baisse tout de suite</b>. Le montant s'ajoute à <b>« À reprendre du livret »</b> : un encadré dans l'onglet Réserves et un rappel sur l'accueil, sous la carte violette.</div><figure class="hshot"><div class="hsc"><div class="hxrec"><div><b>À reprendre du livret</b><em>110,00 €</em></div><small>Achats payés avec vos réserves. Faites un virement du livret vers votre compte, puis appuyez sur le bouton.</small><span class="hxbtn">J’ai fait le virement</span></div></div></figure><p>Quand vous avez fait le virement du livret vers le compte (sur l'appli de la banque), touchez <b>« J’ai fait le virement »</b>. Le montant est déjà rempli. Une seule ligne <b>« Retour du livret »</b> s'ajoute sur le compte, et le compteur revient à zéro.</p><div class="hbox hex"><b class="ht">Exemple</b>Vous achetez 50 € de cadeaux puis 60 € de sapin et décorations, payés avec la réserve Noël. Noël baisse de 110 €, et « À reprendre du livret » affiche 110 €. Vous faites <b>un seul virement</b> de 110 € du livret vers le compte, puis « J’ai fait le virement ».</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Si vous n'avez viré qu'une partie, corrigez le montant dans la fenêtre : le reste restera « à reprendre ».<br><br>Le « Total sur le livret » compte aussi cet argent pas encore repris : il est toujours sur le livret.</div></div></details>
     <div class="hgrp">Les outils pratiques</div>
     <details class="hq"><summary><span class="hqi">🔍</span><span class="hqt">Chercher une dépense</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Sur l'accueil, touchez la <b>loupe</b> (à droite, au-dessus de la liste).</li><li>Tapez un mot. La liste du mois ne garde que les lignes qui le contiennent, au fur et à mesure.</li><li>Pour fermer la recherche et retrouver toute la liste, touchez la <b>croix</b>.</li></ol><figure class="hshot"><div class="hsc"><div class="hxsr">🔍 <b>coiff</b><span>✕</span></div><div class="hxsri"><b>1 résultat</b> en décembre · 6 au total sur 6 mois</div><div class="hxsrn"><span>‹ nov. (1)</span><span></span></div></div></figure><ul class="hlist"><li>La recherche regarde le <b>nom</b> de la ligne et son <b>commentaire</b>.</li><li>Elle trouve un <b>morceau de mot</b> : « coiff » trouve « Coiffeur », et « ur » trouve « Courses », « Fleuriste »… Plus vous tapez de lettres, plus c'est précis.</li><li>Les <b>majuscules et les accents</b> ne comptent pas : « ecole » trouve « École ».</li><li>Sous la recherche : le nombre de résultats <b>dans le mois affiché</b>, et le total sur tous les mois.</li><li>Le bouton <b>‹ nov. (1)</b> emmène directement au mois <b>précédent</b> qui a un résultat, et <b>oct. (2) ›</b> au suivant. Les mois sans résultat sont sautés. Les flèches du mois marchent aussi : la recherche reste active.</li><li>Pendant une recherche, les totaux rouge et vert sous le mois ne comptent <b>que les résultats</b> : pratique pour savoir combien vous avez dépensé chez le coiffeur ce mois-ci.</li></ul></div></details>
+    <details class="hq"><summary><span class="hqi">🌙</span><span class="hqt">Mode sombre (soleil / lune)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>En haut à droite de l’accueil, à côté de « Mes comptes », le petit bouton <b>lune</b> passe l’application en <b>mode sombre</b> (fond foncé, plus doux le soir). En mode sombre, il devient un <b>soleil</b> : touchez-le pour revenir en clair.</p><ul class="hlist"><li>Au départ, l’application suit le réglage de votre téléphone : s’il est en mode sombre, elle l’est aussi.</li><li>Dès que vous touchez le bouton, votre choix est gardé, même après avoir fermé l’application.</li><li>Le fond est le même pour tous les comptes ; chaque compte se reconnaît à un léger <b>halo de sa couleur</b> en haut de l’écran (et au petit point à côté de son nom).</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Le mode n’est pas enregistré dans les sauvegardes : sur un nouveau téléphone, l’application repart sur le réglage du téléphone.</div></div></details>
     <details class="hq"><summary><span class="hqi">👆</span><span class="hqt">Le petit menu d’une ligne (rester appuyé)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p><b>Restez appuyé</b> une demi-seconde sur une ligne de la liste : le reste de l’écran s’assombrit et un petit menu s’ouvre.</p><figure class="hshot"><div class="hsc"><div class="hxlpm"><span>✏️ Modifier</span><span>📄 Dupliquer</span><span>📄 Dupliquer à aujourd’hui</span><span>⚪ Repère couleur</span><span>☑️ Sélectionner plusieurs</span><span class="r">🗑 Supprimer</span></div></div></figure><ul class="hlist"><li><b>Modifier</b> : ouvre la fenêtre de la ligne, comme quand on la touche.</li><li><b>Dupliquer</b> : ajoute tout de suite une copie identique de la ligne (même montant, même date, même rond, même repère…). Elle apparaît dans la liste, un court instant surlignée.</li><li><b>Dupliquer à aujourd’hui</b> : même chose, mais la copie est datée d’aujourd’hui, avec un rond vide (pas encore passée à la banque). Pratique pour un achat qui revient souvent (boulangerie, pharmacie…).</li><li>Pour changer quelque chose sur la copie, touchez-la ensuite comme d’habitude.</li><li><b>Repère couleur</b> : choisissez une couleur, ou « Retirer le repère ».</li><li><b>Sélectionner plusieurs</b> : voir « Choisir plusieurs lignes d’un coup ».</li><li><b>Supprimer</b> : l’application demande confirmation avant d’effacer.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Touchez à côté du menu pour le fermer sans rien faire. Si vous bougez le doigt pendant l’appui (pour faire défiler), le menu ne s’ouvre pas. Toucher simplement une ligne ouvre toujours sa fenêtre, comme avant.</div></div></details>
     <details class="hq"><summary><span class="hqi">☑️</span><span class="hqt">Choisir plusieurs lignes d’un coup</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Restez appuyé sur une ligne, puis touchez <b>Sélectionner plusieurs</b>. Cette ligne est déjà cochée.</li><li>Touchez les autres lignes pour les <b>cocher</b> ou les décocher. Une case violette apparaît à gauche de chaque ligne, et le reste de l’écran s’efface pour qu’on la repère. Les lignes cochées s’éclairent ; leurs petits ronds restent visibles, pour voir tout de suite l’effet de « Passées ».</li><li>En bas, un bloc violet montre le <b>nombre de lignes et leur total</b>, et trois boutons.</li></ol><figure class="hshot"><div class="hsc"><div class="hxsel"><b>3 lignes · −87,60 €</b><u>Tout cocher</u><div><span>✓ Passées</span><span>○ Repère</span><span class="r">🗑 Supprimer</span></div></div></div></figure><ul class="hlist"><li><b>Passées</b> : met la coche verte (vue sur la banque) sur toutes les lignes choisies. Si elles l’ont déjà toutes, le bouton devient <b>Pas passées</b> et enlève la coche.</li><li><b>Repère</b> : donne la même couleur à toutes les lignes choisies, ou retire leur repère.</li><li><b>Supprimer</b> : efface les lignes choisies, après confirmation.</li><li><b>Tout cocher</b> : coche toutes les lignes du mois affiché (ou seulement les résultats, pendant une recherche). Il devient ensuite « Tout décocher ».</li><li>La <b>croix</b> en haut à droite du bloc ferme la sélection.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Vous voulez savoir combien ont coûté vos trois passages à la pharmacie : cochez-les, le total s’affiche dans le bloc violet, puis touchez la croix. Rien n’a été modifié.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Pendant la sélection, les onglets du bas sont cachés et toucher une ligne la coche au lieu de l’ouvrir. Après « Passées » ou « Repère », les lignes restent cochées : vous pouvez enchaîner. Les virements avec le livret ne prennent pas de repère.</div></div></details>
     <details class="hq"><summary><span class="hqi">🧮</span><span class="hqt">La calculette</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Pour un petit calcul sans quitter l’application : sur l’accueil, touchez la <b>calculette</b>, à gauche de la loupe, au-dessus de la liste.</p><ul class="hlist"><li>Tapez votre calcul avec <b>+ − × ÷</b>. Le résultat s’affiche en grand au fur et à mesure ; <b>=</b> le garde pour continuer à calculer avec.</li><li><b>C</b> efface tout, la touche <b>⌫</b> efface le dernier chiffre.</li><li>Le <b>%</b> marche comme sur une calculette de poche : <b>50 + 10 %</b> donne 55, <b>50 − 20 %</b> donne 40, <b>50 × 10 %</b> donne 5.</li><li>Les multiplications et divisions passent avant les additions : <b>2 + 3 × 4</b> donne 14.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>3 baguettes à 1,20 € et un croissant à 1,10 € : tapez <b>3 × 1,2 + 1,1</b> → <b>4,7</b>.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>La calculette ne note rien dans vos comptes. Touchez « Fermer » pour revenir à la liste.</div></div></details>
     <details class="hq"><summary><span class="hqi">🧾</span><span class="hqt">Le moyen de paiement, le commentaire</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans la fenêtre d'une dépense, la carte <b>Détails</b> permet de choisir <b>comment vous avez payé</b> (Carte, Chèque, Virement, Espèces, Prélevé). Il s'affiche à droite de la ligne.</p><figure class="hshot"><div class="hsc"><div class="hxl "><span class="hxst ok">✓</span><span class="hxb"><span class="hxr"><b>Boulangerie</b><em class="">−4,50 €</em></span><span class="hxr"><small>lun. 7 déc. <span class="hxcm">💬</span></small><span class="hxp">💳 Carte</span></span></span></div><div class="hxl "><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Fleuriste</b><em class="">−18,90 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp"><span class="hxpe">💳</span></span></span></span></div></div></figure><ul class="hlist"><li><b>Raccourci</b> : touchez directement l'étiquette du moyen de paiement sur la ligne (ou le petit cadre pointillé s'il n'y en a pas) pour le choisir sans ouvrir la dépense.</li><li>Le <b>commentaire</b> (en bas de la fenêtre) sert à noter un détail, ex. « cadeau pour Julie, à rembourser ». Une petite bulle 💬 apparaît sur la ligne. On peut le retrouver avec la recherche.</li></ul></div></details>
-    <details class="hq"><summary><span class="hqi">👛</span><span class="hqt">Plusieurs comptes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le nom du compte, en haut de l'accueil (avec une petite flèche), ouvre la liste de vos comptes : touchez-en un pour <b>changer de compte</b>, le crayon pour le <b>renommer ou changer sa couleur</b>, ou « Ajouter un compte ».</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Chaque compte a <b>ses propres</b> lignes, budgets, charges fixes et réserves, et une couleur de fond différente pour ne pas les confondre. Le montant affiché à côté de chaque compte est celui « Sur mon compte » de la carte violette.</div></div></details>
+    <details class="hq"><summary><span class="hqi">👛</span><span class="hqt">Plusieurs comptes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le nom du compte, en haut de l'accueil (avec une petite flèche), ouvre la liste de vos comptes : touchez-en un pour <b>changer de compte</b>, le crayon pour le <b>renommer ou changer sa couleur</b>, ou « Ajouter un compte ».</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Chaque compte a <b>ses propres</b> lignes, budgets, charges fixes et réserves, et peut avoir sa <b>couleur de fond</b> pour ne pas les confondre (crayon du compte → « Couleur du compte »). Un nouveau compte n’a <b>pas de couleur</b> au départ : fond gris clair, et un petit cercle en pointillés à côté de son nom ; choisissez-en une quand vous voulez. Le montant affiché à côté de chaque compte est celui « Sur mon compte » de la carte violette.</div></div></details>
     <div class="hgrp">Ne rien perdre</div>
     <details class="hq"><summary><span class="hqi">💾</span><span class="hqt">Pourquoi et comment faire une sauvegarde</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Toutes vos données sont enregistrées <b>seulement dans ce téléphone</b>, pas sur internet. Si le téléphone est perdu, cassé ou remplacé, elles disparaissent… sauf si vous avez une sauvegarde. La sauvegarde est un petit fichier qui contient <b>tous vos comptes</b>.</p><p>Dans <b>Réglages</b> → carte Sauvegarder :</p><ul class="hlist"><li><b>Sauvegarder mes comptes</b> : le fichier est rangé dans les <b>Téléchargements</b> du téléphone.</li><li><b>Envoyer la sauvegarde</b> (sur téléphone) : ouvre le menu de partage pour l'envoyer par <b>mail</b> ou <b>WhatsApp</b> (à vous-même ou à Thomas), ou la ranger dans vos fichiers. C'est le plus sûr : la copie est hors du téléphone.</li></ul><figure class="hshot"><div class="hsc"><div class="hxbk">⬇ <span>Pas de sauvegarde depuis 9 jours</span><b>Y aller ›</b></div></div><figcaption>En bas de la carte violette</figcaption></figure><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Si la dernière sauvegarde date de <b>7 jours ou plus</b> un bandeau jaune apparaît en bas de la carte violette, et une pastille orange sur l'onglet Réglages. « Y aller » vous emmène à la carte Sauvegarder. Le bandeau disparaît dès que vous avez sauvegardé, et revient 7 jours plus tard.</div><p><b>Sur un nouveau téléphone</b> : installez l'application, puis Réglages → <b>Récupérer une sauvegarde</b> → « Choisir le fichier » → choisissez le fichier reçu (dans vos mails, WhatsApp ou Téléchargements). Tous vos comptes reviennent.</p><div class="hbox hauto"><b class="ht">Sauvegardes protégées</b>Si le <b>code d’accès</b> est activé, vos sauvegardes sont <b>chiffrées</b> : le fichier est illisible si on l’ouvre à la main. Pour la récupérer, l’application demande <b>le code administrateur</b> (12 lettres et chiffres, ex. ABCD-EFGH-JKLM), toujours le même, quelle que soit la date de la sauvegarde. Votre code d’accès et votre phrase secrète ne servent pas ici.<br><br>Sur un <b>nouveau téléphone</b>, l’application vous demande ensuite de choisir un code d’accès et une phrase secrète. Sur le même téléphone, votre code actuel reste en place.<br><br>Sans code d’accès, les sauvegardes ne sont pas chiffrées : n’importe qui qui trouve le fichier peut le lire.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Récupérer une sauvegarde <b>remplace</b> ce qui est sur le téléphone. Prenez toujours le fichier <b>le plus récent</b> (sa date est dans son nom, ex. mes-comptes-2026-12-07).</div></div></details>
     <details class="hq"><summary><span class="hqi">📶</span><span class="hqt">Sans connexion, et les mises à jour</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Une fois ouverte au moins une fois avec internet, l'application <b>s'ouvre même sans réseau</b> (au supermarché, en mode avion…). Vos données sont dans le téléphone, rien ne se perd.</p><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Quand Thomas améliore l'application, la nouvelle version arrive <b>toute seule</b> à une prochaine ouverture avec internet. Vos données restent. Il peut falloir quelques minutes : si rien ne change, fermez complètement l'application et rouvrez-la.</div></div></details>
@@ -1088,6 +1201,8 @@
       <input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain" style="display:none">
     </div>
     <div class="card" id="lockCard"></div>
+    <div class="card rpc" id="markCard"></div>
+    <div class="card" id="iconCard"></div>
     <button class="card helpcard" data-goto="v-help"><span class="ic" data-i="note"></span><span><b>Comment ça marche</b><small>Toutes les explications de l’application</small></span><span class="chev" data-i="right"></span></button>
   </div>
 </div>
@@ -1120,6 +1235,12 @@
 </div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="cfm" id="cfm" role="alertdialog" aria-modal="true"><div class="cbox"><div class="cic" data-i="trash"></div><p></p><div class="cbtns"><button class="no">Annuler</button><button class="yes"></button></div></div></div>
+<div class="icopick" id="iconPick" hidden><div class="ipbox">
+  <div class="iphead"><h3>Mes icônes</h3><p>Touchez les icônes que vous voulez voir dans la fenêtre d’un budget ou d’une réserve. Touchez encore pour retirer.</p>
+    <div class="iptools"><button data-t="all">Tout cocher</button><button data-t="none">Tout décocher</button><button data-t="orig">Icônes d’origine</button></div></div>
+  <div class="ipbody" id="ipBody"></div>
+  <div class="ipfoot"><span id="ipCount"></span><button class="btn-cancel" id="ipNo">Annuler</button><button class="btn-main" id="ipOk">Enregistrer</button></div>
+</div></div>
 <div class="lpm" id="lpm" hidden><div class="lpmenu" id="lpMenu"></div></div>
 <div class="cfm" id="markPick" role="dialog" aria-modal="true"><div class="cbox pbox"><p>Repère</p><div class="mkdots" id="mkDots"></div><button class="mknone" id="mkNone">Retirer le repère</button></div></div>
 <div class="seldock" id="selDock" hidden>
@@ -1149,6 +1270,12 @@
     save:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
     folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+    warn:'<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4M12 17.5v.01"/>',
+    palette:'<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 10c0-4.4-4.5-8-10-8z"/>',
+    undo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
     dot:'<circle cx="12" cy="12" r="6"/>',
     boxes:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
@@ -1180,7 +1307,7 @@
   /* ========== Données ========== */
   const KEY = 'mescomptes';
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-  const newAccount = name => ({ id:uid(), name, start:null, ops:[], fixed:[], envs:[], reserves:[], generated:{} });
+  const newAccount = name => ({ id:uid(), name, theme:-1, start:null, ops:[], fixed:[], envs:[], reserves:[], generated:{} });
   const blank = () => { const a = newAccount('Compte courant'); return { version:4, accounts:[a], current:a.id, lastSave:null }; };
   function migrate(d){
     d = d || {};
@@ -1196,7 +1323,25 @@
       delete a.bank;
       a.ops.forEach(o=>{ if (!o.status){ o.status = o.pointed ? 'ok' : 'note'; } delete o.pointed; });
     });
-    d.accounts.forEach((a,i)=>{ if (!(a.theme>=0)) a.theme = i % 6; });
+    // nouvelle palette (déc. 2026) : on convertit une seule fois les anciennes couleurs
+    if (!(d.palette >= 2)){
+      const OLD = {'#6d5dfc':4,'#14b88a':2,'#f0586a':0,'#f59e0b':1,'#3b82f6':3,'#c04bd9':5,'#6b7280':6};
+      const OLDTH = [6,3,2,0,5,1];   // gris-bleu→ardoise, bleu-vert→bleu ciel, vert→menthe, orange→corail, rose→orchidée, jaune→ambre
+      const NEWC = ['#f2625a','#f4c04f','#2fbf8f','#3aa0f2','#4a45c4','#e483d6','#6c7280'];
+      const near = hex => { if (!/^#[0-9a-f]{6}$/i.test(hex||'')) return 0; const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)); let b=0,bd=1e9; NEWC.concat(Object.keys(OLD)).forEach((h,k)=>{ const q=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const dd=q.reduce((s,v,i)=>s+(v-c[i])**2,0); if(dd<bd){bd=dd;b= k<7 ? k : OLD[h];} }); return b; };
+      const idx = hex => hex && OLD[hex.toLowerCase()]!==undefined ? OLD[hex.toLowerCase()] : near(hex);
+      d.accounts.forEach(a=>{
+        if (a.theme>=0 && a.theme<6) a.theme = OLDTH[a.theme];
+        [...(a.envs||[]), ...(a.reserves||[])].forEach(x=>{ if (x.color){ const k = idx(x.color); x.color = NEWC[k]; x.soft = null; } });
+        (a.ops||[]).forEach(o=>{ if (o.mark && !/^m\d$/.test(o.mark)) o.mark = 'm'+idx(o.mark); });
+      });
+      d.palette = 2;
+    }
+    d.accounts.forEach(a=>[...(a.envs||[]), ...(a.reserves||[])].forEach(x=>{ if (x.color && !x.soft) x.soft = '#'+[1,3,5].map(i=>Math.round(255*.86 + parseInt(x.color.slice(i,i+2),16)*.14).toString(16).padStart(2,'0')).join(''); }));
+    if (!Array.isArray(d.icons) || !d.icons.length) d.icons = ['💳','🛒','🏠','🏛️','📱','🌐','🚗','✈️','🏖️','🎁','🎄','👪','🐾','🧵','💰','✨','💊'];
+    if (!Array.isArray(d.markColors)) d.markColors = [null,null,null,null,null,null,null];
+    if (!Array.isArray(d.markNames)) d.markNames = ['','','','','','',''];
+    d.accounts.forEach((a,i)=>{ if (!(a.theme>=-1)) a.theme = i % 7; });   // -1 = pas de couleur
     // les réserves appartiennent désormais à chaque compte (avant : communes à tous les comptes)
     if (Array.isArray(d.reserves) && d.reserves.length){
       const cur = d.accounts.find(a=>a.id===d.current) || d.accounts[0];
@@ -1231,9 +1376,18 @@
   const payChips = sel => `<div class="chipsel" id="paySel">${PAYS.map(([k,n])=>`<button data-v="${k}" class="${sel===k?'on':''}"><span data-i="p_${k}"></span>${k==='prelev'?'Prélevé':n}</button>`).join('')}</div>`;
   const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   // couleur de fond par compte : [fond clair, teinte repère]
-  const THEMES = [['#f4f4fa','#8f90b5'],['#dcf2f3','#2aa3b0'],['#e4f5ed','#2fae84'],['#fdeee0','#ee9a4d'],['#fbe8f1','#e06aa5'],['#f8f2d6','#cfae1f']];
-  const themeOf = a => THEMES[(a && a.theme>=0 ? a.theme : 0) % THEMES.length];
-  const COLORS = [['#6d5dfc','#efedff'],['#14b88a','#e3f7f0'],['#f0586a','#feecee'],['#f59e0b','#fef3dc'],['#3b82f6','#e6f0ff'],['#c04bd9','#f8e9fc'],['#6b7280','#eeeff2']];
+  // les 7 couleurs de l'application : repères, budgets, réserves, fond des comptes
+  const PAL = ['#f2625a','#f4c04f','#2fbf8f','#3aa0f2','#4a45c4','#e483d6','#6c7280'];
+  const PAL_NAMES = ['Corail','Ambre','Menthe','Bleu ciel','Indigo','Orchidée','Ardoise'];
+  const mixW = (hex, t) => '#'+[1,3,5].map(i=>Math.round(255*(1-t) + parseInt(hex.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+  // fond du compte : la couleur très pâle ; point du compte : la couleur
+  const THEMES = PAL.map(c=>[mixW(c, .16), c]);
+  const NOTHEME = ['#f4f4fa', null];   // compte sans couleur : fond gris clair neutre
+  const themeOf = a => a && a.theme>=0 ? THEMES[a.theme % THEMES.length] : NOTHEME;
+  const COLORS = PAL.map(c=>[c, mixW(c, .14)]);   // budgets et réserves : [couleur, fond pâle]
+  // repères : 'm0'…'m6', couleur personnalisable dans les réglages
+  const MARKS = PAL.map((c,i)=>'m'+i);
+  const markColor = k => { const i = MARKS.indexOf(k); if (i<0) return null; return (D.markColors && D.markColors[i]) || PAL[i]; };
   const RES_EMOJIS = ['💳','🛒','🏠','🏛️','📱','🌐','🚗','✈️','🏖️','🎁','🎄','🧑','🐕','🧵','💰','✨'];
   // total de chaque réserve du compte affiché : versements vers le livret (+) et retours vers le compte (−)
   function resTotals(skip){
@@ -1256,9 +1410,27 @@
     return Math.max(0, n);
   }
   const resOf = id => A.reserves.find(r=>r.id===id);
-  const EMOJIS = RES_EMOJIS;
-  // un dessin déjà utilisé mais retiré de la liste reste proposé pour ne pas le perdre
-  const emoList = cur => cur && !EMOJIS.includes(cur) ? [cur, ...EMOJIS] : EMOJIS;
+  // catalogue des icônes, par thème ; l'utilisateur choisit dans les réglages celles qui sont proposées
+  const ICON_CATS = [
+    ['Maison & logement',['🏠','🔑','🪴','🎨']],
+    ['Factures & énergie',['💡','🔥','💧','📶','📱','💻','🌐','📺']],
+    ['Courses & alimentation',['🛒','🛍️']],
+    ['Restaurants & sorties',['🍽️','🍔','🍷','🍺','🥂']],
+    ['Transport & voyages',['🚗','⛽','🅿️','✈️','🧳','☀️']],
+    ['Santé & bien-être',['💊','🏥','💅','❤️']],
+    ['Vêtements & beauté',['💄','🧵','🪡','🧶']],
+    ['Loisirs & culture',['🎭','📚','🎮','🎵','🎟️']],
+    ['Sport & nature',['🏖️','🌊','🌳','🌻']],
+    ['Famille & animaux',['👪','🐶','🐱','🐾']],
+    ['Fêtes & cadeaux',['🎁','🎂','🎉','🎄','🎅','🥳','🎃']],
+    ['Argent & banque',['💰','💶','💵','💳','🏦','🏛️','📊','🤝']],
+    ['Divers',['✨','⭐','💎','🎯','📌','🍀','📅','🔒','🛠️']]
+  ];
+  const ALL_ICONS = ICON_CATS.flatMap(c=>c[1]);
+  const ICONS_DEFAULT = ['💳','🛒','🏠','🏛️','📱','🌐','🚗','✈️','🏖️','🎁','🎄','👪','🐾','🧵','💰','✨','💊'];
+  const myIcons = () => { const set = new Set(D.icons && D.icons.length ? D.icons : ICONS_DEFAULT); return ALL_ICONS.filter(x=>set.has(x)); };
+  // une icône déjà utilisée mais retirée du choix reste proposée (en premier) pour ne pas la perdre
+  const emoList = cur => { const l = myIcons(); return cur && !l.includes(cur) ? [cur, ...l] : l; };
 
   /* ========== Outils ========== */
   const eur = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'});
@@ -1345,23 +1517,23 @@
   function envCard(st, compact){
     const pct = Math.min(100, st.e.budget ? Math.round(st.spent/st.e.budget*100) : 0);
     const over = st.left < 0;
-    return `<div class="env" style="${cvars(st.e)}" data-env="${st.e.id}">
+    return `<div class="env ${over?'over':''}" style="${cvars(st.e)}" data-env="${st.e.id}">
       <div class="em">${st.e.emoji}</div>
       <div class="body">
         <div class="row"><b>${esc(st.e.name)}</b><span>${fmt(st.spent)} / ${fmt(st.e.budget)}</span></div>
-        <div class="bar"><i style="width:${pct}%;${over?'background:var(--out)':''}"></i></div>
-        <div class="left ${over?'over':''}">${over ? 'Dépassé de '+fmt(-st.left) : 'Il reste '+fmt(st.left)}</div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="left ${over?'over':''}">${over ? icon('warn',14,2.4)+'Budget dépassé de '+fmt(-st.left) : 'Il reste '+fmt(st.left)}</div>
       </div></div>`;
   }
 
   function renderTabs(){
     const el = document.getElementById('accTabs');
-    el.innerHTML = `<button class="accsel" id="accSel"><span class="adot" style="background:${themeOf(A)[1]}"></span><span class="an">${esc(A.name)}</span><span class="chev" data-i="down"></span></button>`;
+    el.innerHTML = `<button class="accsel" id="accSel"><span class="adot ${themeOf(A)[1]?'':'none'}" style="${themeOf(A)[1]?'background:'+themeOf(A)[1]:''}"></span><span class="an">${esc(A.name)}</span><span class="chev" data-i="down"></span></button>`;
     paintIcons(el);
   }
   function openAccounts(){
     const rows = D.accounts.map(a=>`<div class="ac ${a.id===A.id?'cur':''}">
-          <button class="acgo" data-go="${a.id}"><span class="dot" style="background:${themeOf(a)[1]};border-color:${themeOf(a)[1]}"></span><span class="nm">${esc(a.name)}</span><span class="am">${fmt(bankOf(a))}</span></button>
+          <button class="acgo" data-go="${a.id}"><span class="dot ${themeOf(a)[1]?'':'none'}" style="${themeOf(a)[1]?'background:'+themeOf(a)[1]+';border-color:'+themeOf(a)[1]:''}"></span><span class="nm">${esc(a.name)}</span><span class="am">${fmt(bankOf(a))}</span></button>
           <button class="acedit" data-ed="${a.id}" aria-label="Modifier ${esc(a.name)}" data-i="pencil"></button>
         </div>`).join('');
     show(`<div class="shead"><h3>Mes comptes</h3></div>
@@ -1371,12 +1543,23 @@
     sheet.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>openAccount(D.accounts.find(a=>a.id===b.dataset.ed)));
     $('#addAcc').onclick = ()=>openAccount(null);
   }
+  // mode sombre : choix enregistré à part (pas dans les comptes ni dans les sauvegardes) ; sinon on suit le téléphone
+  const MODE_KEY = 'mescomptes-mode';
+  const sysDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDark(){ let m = null; try { m = localStorage.getItem(MODE_KEY); } catch(e){} return m ? m==='dark' : !!(sysDark && sysDark.matches); }
   function applyTheme(){
-    const t = themeOf(A);
-    document.documentElement.style.setProperty('--bg', t[0]);
-    document.body.style.background = t[0];
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t[0]);
+    const t = themeOf(A), dark = isDark();
+    document.documentElement.classList.toggle('dark', dark);
+    // en sombre : fond neutre pour tous les comptes, avec un halo de la couleur du compte en haut de l'écran
+    const bg = dark ? '#111219' : t[0];
+    document.documentElement.style.setProperty('--bg', bg);
+    document.body.style.background = dark && t[1] ? `radial-gradient(140% 460px at 50% -80px, ${t[1]}66 0%, transparent 72%) no-repeat, ${bg}` : bg;
+    document.documentElement.style.setProperty('--acc', t[1] || '#8f90b5');
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', bg);
+    const mb = document.getElementById('modeBtn'); if (mb){ mb.innerHTML = icon(dark ? 'sun' : 'moon', 19); mb.setAttribute('aria-label', dark ? 'Passer en mode clair' : 'Passer en mode sombre'); }
   }
+  document.getElementById('modeBtn').onclick = ()=>{ try { localStorage.setItem(MODE_KEY, isDark() ? 'light' : 'dark'); } catch(e){} applyTheme(); };
+  if (sysDark && sysDark.addEventListener) sysDark.addEventListener('change', applyTheme);
   // « mardi 8 décembre », « lundi 1er décembre »
   function dayLong(short){ const d = new Date(); const s = d.toLocaleDateString('fr-FR', short ? {weekday:'short', day:'numeric', month:'short'} : {weekday:'long', day:'numeric', month:'long'}); return d.getDate()===1 ? s.replace(/ 1 /, ' 1er ') : s; }
   // si « mercredi 30 septembre » ne tient pas sur la ligne avec le crayon, on écrit « mer. 30 sept. »
@@ -1428,7 +1611,7 @@
     document.getElementById('homeEnvs').innerHTML = stats.length
       ? `<div class="sec-title"><h2>Mes budgets du mois</h2><button class="link" data-goto="v-budgets">Gérer</button></div><div class="envmini">${stats.map(st=>{
           const pct = Math.min(100, st.e.budget ? Math.round(st.spent/st.e.budget*100) : 0), over = st.left<0;
-          return `<div class="em-row" style="${cvars(st.e)}" data-env="${st.e.id}"><span class="e">${st.e.emoji}</span><span class="n">${esc(st.e.name)}</span><span class="b"><i style="width:${pct}%;${over?'background:var(--out)':''}"></i></span><span class="l ${over?'over':''}">${over?'−'+fmtS(-st.left):fmtS(st.left)}<em> / ${fmtS(st.e.budget)}</em></span></div>`;
+          return `<div class="em-row ${over?'over':''}" style="${cvars(st.e)}" data-env="${st.e.id}"><span class="e">${st.e.emoji}</span><span class="n">${esc(st.e.name)}</span><span class="b"><i style="width:${pct}%"></i></span><span class="l ${over?'over':''}">${over?'<b>'+fmtS(st.spent)+'</b>':fmtS(st.left)}<em> / ${fmtS(st.e.budget)}</em></span></div>`;
         }).join('')}</div>` : '';
 
     const [y,m] = viewMonth.split('-').map(Number);
@@ -1462,7 +1645,7 @@
     // cumul des dépenses du mois par couleur de repère
     { const by = {};
       cops.filter(o=>o.amount<0 && o.mark && !o.res).forEach(o=>{ (by[o.mark] = by[o.mark] || {n:0, s:0}); by[o.mark].n++; by[o.mark].s += -o.amount; });
-      const keys = COLORS.map(c=>c[0]).filter(c=>by[c]).sort((a,b)=>by[b].s-by[a].s);   // du plus gros au plus petit
+      const keys = MARKS.filter(k=>by[k]).sort((a,b)=>by[b].s-by[a].s);   // du plus gros au plus petit
       const el = document.getElementById('markSum');
       if (!keys.length || srQ) el.innerHTML = '';
       else {
@@ -1474,8 +1657,8 @@
         el.innerHTML = `<div class="msbox ${open?'open':''}">
           <button class="mshead" id="msTog"><span class="mst">Par repère</span><span class="mstot">${fmt(marked)} <em>sur ${fmt(allOut)} dépensés</em></span>
             <span class="mschev">${icon(open?'up':'down',16,2.4)}</span></button>
-          <div class="msstack">${keys.map(k=>`<b style="width:${pc(by[k].s)}%;background:${k}"></b>`).join('')}${rest?`<b class="msrest" style="width:${pc(rest)}%"></b>`:''}</div>
-          ${open?`<div class="msrows">${keys.map(k=>`<div class="msrow"><i style="background:${k}"></i><span class="msn">${by[k].n} dépense${by[k].n>1?'s':''}</span><span class="msp">${pct(by[k].s)}</span><span class="msa">${fmt(by[k].s)}</span></div>`).join('')}
+          <div class="msstack">${keys.map(k=>`<b style="width:${pc(by[k].s)}%;background:${markColor(k)}"></b>`).join('')}${rest?`<b class="msrest" style="width:${pc(rest)}%"></b>`:''}</div>
+          ${open?`<div class="msrows">${keys.map(k=>`<div class="msrow"><i style="background:${markColor(k)}"></i><span class="msn">${by[k].n} dépense${by[k].n>1?'s':''}</span><span class="msp">${pct(by[k].s)}</span><span class="msa">${fmt(by[k].s)}</span></div>`).join('')}
             ${rest?`<div class="msrow msnone"><i></i><span class="msn">Sans repère</span><span class="msp">${pct(rest)}</span><span class="msa">${fmt(rest)}</span></div>`:''}</div>`:''}
         </div>`;
       }
@@ -1485,7 +1668,7 @@
       const sk = o.envSplit ? Object.keys(o.envSplit).filter(k=>envOf(k)).sort((a,b)=>o.envSplit[b]-o.envSplit[a]) : [];
       const e = sk.length ? envOf(sk[0]) : (o.env && envOf(o.env));
       const stIcon = o.status==='ok' ? icon('check',16,3) : o.status==='off' ? icon('x',15,3) : '';
-      return `<div data-id="${o.id}" class="op line ${o.id===freshId?'fresh':''} ${selMode && sel.has(o.id)?'picked':''} ${o.mark?'marked':''} ${e?'hasbud':''} ${o.fixedId?'fixed':''} ${o.status==='off'?'cancel':''} ${o.date>t&&o.status==='note'?'future':''}" style="${e?'--bc:'+e.color+';--bs:'+e.soft+';':''}${o.mark?'--mk:'+o.mark:''}">
+      return `<div data-id="${o.id}" class="op line ${o.id===freshId?'fresh':''} ${selMode && sel.has(o.id)?'picked':''} ${o.mark?'marked':''} ${e?'hasbud':''} ${o.fixedId?'fixed':''} ${o.status==='off'?'cancel':''} ${o.date>t&&o.status==='note'?'future':''}" style="${e?'--bc:'+e.color+';--bs:'+e.soft+';':''}${o.mark&&markColor(o.mark)?'--mk:'+markColor(o.mark):''}">
         ${selMode?`<span class="selcb">${sel.has(o.id)?icon('check',15,3):''}</span>`:''}<button class="st ${o.status}" data-st="${o.id}" aria-label="Changer le statut">${stIcon}</button>
         <div class="opbody">
           <div class="r1" data-edit="${o.id}"><b>${esc(o.label)}</b><span class="opamt ${o.amount<0?'neg':'pos'}">${o.amount<0?'−':'<span class="plus">+</span>'}${fmt(Math.abs(o.amount))}</span></div>
@@ -1503,6 +1686,7 @@
       document.getElementById('resList').innerHTML = A.reserves.length ? A.reserves.map(r=>`<div class="env res" style="${cvars(r)}" data-res="${r.id}">
           <div class="em">${r.emoji}</div><div class="body"><b>${esc(r.name)}</b>${r.monthly?`<small class="rmon">${fmtS(r.monthly)} / mois</small>`:''}</div><div class="ramt ${tot[r.id]<0?'neg':''}">${fmt(tot[r.id])}</div></div>`).join('')
         : `<div class="list"><div class="empty"><div class="e">${icon('coins',26)}</div>Aucune réserve pour l'instant.</div></div>`; }
+    { const mt = new Date().toLocaleDateString('fr-FR',{month:'long', year:'numeric'}); document.getElementById('envMonth').textContent = '📅 ' + mt.charAt(0).toUpperCase() + mt.slice(1); }
     document.getElementById('envHint').style.display = A.envs.length>1 ? '' : 'none';
     document.getElementById('resHint').style.display = A.reserves.length>1 ? '' : 'none';
     document.getElementById('envList').innerHTML = stats.length ? stats.map(s=>envCard(s)).join('')
@@ -1537,6 +1721,7 @@
   let modalLocked = false;   // fenêtre obligatoire (nouveau code après « code oublié ») : on ne peut pas la fermer
   modal.addEventListener('click', e=>{ if (e.target===modal && !modalLocked) close(); });
   const $ = s => sheet.querySelector(s);
+  const emoChips = cur => emoList(cur).map(x=>`<button data-v="${x}" class="${x===cur?'on':''}" style="font-size:17px;padding:5px 9px">${x}</button>`).join('');
   function seg(sel, cb){ sheet.querySelectorAll(sel+' button').forEach(b=>b.onclick=()=>{ sheet.querySelectorAll(sel+' button').forEach(x=>x.classList.toggle('on',x===b)); cb(b.dataset.v); }); }
   function paintSign(sign){
     const w = sheet.querySelector('.money-wrap.signed'); if (!w) return;
@@ -1652,9 +1837,9 @@
       <div class="f"><label for="iDate">Quel jour ?</label><input id="iDate" type="date" max="${maxMonth()}-31" value="${op?op.date:today()}"></div>
       <div class="f" id="detF"><div class="gbox"><div class="ghead"><label>Détails <span class="opt">(facultatif)</span></label></div>
         <div class="f payrow"><label>Payé comment ?</label>${payChips(pay)}</div>
-        <div class="f markrow"><label>Repère</label><div class="dotsel" id="markSel">${COLORS.map(c=>`<button data-v="${c[0]}" class="${mark===c[0]?'on':''}" style="--d:${c[0]}" aria-label="Couleur"></button>`).join('')}</div></div>
+        <div class="f markrow"><label>Repère</label><div class="dotsel" id="markSel">${MARKS.map(k=>`<button data-v="${k}" class="${mark===k?'on':''}" style="--d:${markColor(k)}" aria-label="Repère"></button>`).join('')}</div></div>
       </div></div>
-      <div class="f"><label for="iNote">Commentaire <span class="opt">(facultatif)</span></label><textarea id="iNote" rows="2" maxlength="300" placeholder="ex. cadeau pour Julie, à rembourser…">${op&&op.note?esc(op.note):''}</textarea></div>
+      <div class="f"><label for="iNote">Commentaire <span class="opt">(facultatif)</span></label><textarea id="iNote" rows="2" maxlength="300" placeholder="Votre commentaire">${op&&op.note?esc(op.note):''}</textarea></div>
       <div class="err" id="err"></div>
       <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Enregistrer</button></div>
       ${isNew?'':`<button class="btn-del" id="del">Supprimer définitivement</button>
@@ -1829,7 +2014,7 @@
   // Budget
   function openEnv(e){
     const isNew = !e;
-    let emoji = e ? e.emoji : EMOJIS[0];
+    let emoji = e ? e.emoji : myIcons()[0];
     const ci = e ? COLORS.findIndex(c=>c[0]===e.color) : A.envs.length % COLORS.length;
     let color = COLORS[ci<0?0:ci];
     show(`
@@ -1837,7 +2022,7 @@
       <div class="f"><label for="iLab">Pour quoi ?</label><input id="iLab" placeholder="ex. Courses" value="${e?esc(e.name):''}" maxlength="30"></div>
       <div class="f"><label for="iAmt">Combien par mois ?</label><div class="money-wrap"><input id="iAmt" class="money" inputmode="decimal" placeholder="0" value="${e?toInput(e.budget):''}"></div></div>
       <div class="f"><div class="gbox"><div class="ghead"><label>Apparence</label></div>
-        <div class="f"><label>Dessin</label><div class="chipsel" id="emo">${emoList(emoji).map(x=>`<button data-v="${x}" class="${x===emoji?'on':''}" style="font-size:17px;padding:5px 9px">${x}</button>`).join('')}</div></div>
+        <div class="f"><label>Icône</label><div class="chipsel" id="emo">${emoChips(emoji)}</div><button class="moreico" id="moreIco">${icon('plus',14,2.6)}Plus d’icônes…</button></div>
         <div class="f"><label>Couleur</label><div class="chipsel" id="col">${COLORS.map((c,i)=>`<button data-v="${i}" class="${c===color?'on':''}" style="--c:${c[0]};--c-soft:${c[1]};width:32px;height:32px;padding:0;border-radius:50%;background:${c[0]};border-color:${c===color?'var(--ink)':'transparent'}"></button>`).join('')}</div></div>
       </div></div>
       <div class="help" style="margin:-4px 2px 12px">Le budget repart à zéro au début de chaque mois.</div>
@@ -1846,6 +2031,7 @@
       ${isNew?'':`<button class="btn-del" id="del">Supprimer ce budget</button>
       <div class="confirm" id="conf">Les dépenses restent, elles ne seront simplement plus rangées dans ce budget.<div class="row2"><button class="btn-cancel" id="no">Non</button><button class="yes" id="yes">Oui, supprimer</button></div></div>`}`);
     seg('#emo', v=>{ emoji=v; });
+    $('#moreIco').onclick = ()=>openIconPick(()=>{ $('#emo').innerHTML = emoChips(emoji); seg('#emo', v=>{ emoji=v; }); });
     seg('#col', v=>{ color=COLORS[Number(v)]; sheet.querySelectorAll('#col button').forEach((b,i)=>b.style.borderColor = COLORS[i]===color?'var(--ink)':'transparent'); });
     $('#cancel').onclick = close;
     $('#ok').onclick = ()=>{
@@ -1868,7 +2054,7 @@
     const isNew = !r;
     const cur = r ? resTotals()[r.id] : 0;
     const moves = r ? cur - (r.start||0) : 0;
-    let emoji = r ? r.emoji : RES_EMOJIS[0];
+    let emoji = r ? r.emoji : myIcons()[0];
     const ci = r ? COLORS.findIndex(c=>c[0]===r.color) : A.reserves.length % COLORS.length;
     let color = COLORS[ci<0?0:ci];
     show(`
@@ -1887,7 +2073,7 @@
             <div class="help" id="adjHelp"></div>
             <div class="f monf"><label for="iMon">Chaque mois, je prévois <span class="opt">(facultatif)</span></label><div class="money-wrap"><input id="iMon" class="money mon" inputmode="decimal" placeholder="0" value="${r.monthly?toInput(r.monthly):''}"></div><div class="help">Un simple rappel, rien n'est versé automatiquement.</div></div></div></div>`}
       <div class="f"><div class="gbox"><div class="ghead"><label>Apparence</label></div>
-        <div class="f"><label>Dessin</label><div class="chipsel" id="emo">${emoList(emoji).map(x=>`<button data-v="${x}" class="${x===emoji?'on':''}" style="font-size:17px;padding:5px 9px">${x}</button>`).join('')}</div></div>
+        <div class="f"><label>Icône</label><div class="chipsel" id="emo">${emoChips(emoji)}</div><button class="moreico" id="moreIco">${icon('plus',14,2.6)}Plus d’icônes…</button></div>
         <div class="f"><label>Couleur</label><div class="chipsel" id="col">${COLORS.map((c,i)=>`<button data-v="${i}" class="${c===color?'on':''}" style="width:32px;height:32px;padding:0;border-radius:50%;background:${c[0]}"></button>`).join('')}</div></div>
       </div></div>
       <div class="err" id="err"></div>
@@ -1895,6 +2081,7 @@
       ${isNew?'':`<button class="btn-del" id="del"></button>
       <div class="confirm" id="conf">Supprimer la réserve « ${esc(r.name)} » ? Les lignes déjà notées restent, mais ne seront plus rattachées à cette réserve.<div class="row2"><button class="btn-cancel" id="no">Non</button><button class="yes" id="yes">Oui, supprimer</button></div></div>`}`);
     seg('#emo', v=>{ emoji=v; });
+    $('#moreIco').onclick = ()=>openIconPick(()=>{ $('#emo').innerHTML = emoChips(emoji); seg('#emo', v=>{ emoji=v; }); });
     seg('#col', v=>{ color=COLORS[Number(v)]; sheet.querySelectorAll('#col button').forEach((b,i)=>b.style.borderColor = COLORS[i]===color?'var(--ink)':'transparent'); });
     let adj = 1;
     const adjPreview = () => { const h=$('#adjHelp'); if (!h) return; const d = parseMoney($('#iAmt').value)||0;
@@ -1955,13 +2142,12 @@
   // Compte bancaire : créer ou modifier
   function openAccount(acc){
     const isNew = !acc;
-    const used = D.accounts.map(a=>a.theme);
-    let th = acc ? (acc.theme>=0?acc.theme:0) : (THEMES.findIndex((t,i)=>!used.includes(i))+6)%6;
+    let th = acc ? (acc.theme>=0?acc.theme:-1) : -1;   // nouveau compte : pas de couleur
     const TR = isNew || D.accounts.length<2 ? '' : '<button class="trash" id="delTop" aria-label="Supprimer"><span data-i="trash"></span></button>';
     show(`
       <div class="shead"><h3>${isNew?'Nouveau compte':'Modifier le compte'}</h3>${TR}</div>
       <div class="f"><label for="iLab">Nom du compte</label><input id="iLab" placeholder="ex. Crédit Agricole, compte joint…" value="${acc?esc(acc.name):''}" maxlength="32"></div>
-      <div class="f"><div class="gbox"><div class="ghead"><label>Apparence</label></div><div class="f"><label>Couleur du compte</label><div class="themesel" id="thSel">${THEMES.map((t,i)=>`<button data-v="${i}" class="${i===th?'on':''}" style="background:${t[0]};--d:${t[1]}" aria-label="Couleur ${i+1}"><i></i></button>`).join('')}</div></div></div></div>
+      <div class="f"><div class="gbox"><div class="ghead"><label>Apparence</label></div><div class="f"><label>Couleur du compte <span class="opt">(facultatif)</span></label><div class="themesel" id="thSel"><button data-v="-1" class="${th<0?'on':''} none" style="background:${NOTHEME[0]}" aria-label="Aucune couleur"><i></i></button>${THEMES.map((t,i)=>`<button data-v="${i}" class="${i===th?'on':''}" style="background:${t[0]};--d:${t[1]}" aria-label="Couleur ${i+1}"><i></i></button>`).join('')}</div><div class="thnote">Aucune : fond gris clair neutre.</div></div></div></div>
       <div class="err" id="err"></div>
       <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">${isNew?'Créer':'Enregistrer'}</button></div>
       ${TR?`<button class="btn-del" id="del"></button>
@@ -2107,7 +2293,7 @@
   // choix d'une couleur de repère (une ligne ou plusieurs)
   function openMarkPick(cur, onPick){
     const L = document.getElementById('markPick');
-    document.getElementById('mkDots').innerHTML = COLORS.map(c=>`<button data-v="${c[0]}" class="${cur===c[0]?'on':''}" style="--d:${c[0]}" aria-label="Couleur"></button>`).join('');
+    document.getElementById('mkDots').innerHTML = MARKS.map(k=>`<button data-v="${k}" class="${cur===k?'on':''}" style="--d:${markColor(k)}" aria-label="Repère"></button>`).join('');
     L.classList.add('open');
     L.onclick = e=>{
       if (e.target===L) return L.classList.remove('open');
@@ -2181,6 +2367,68 @@
     };
     $('#ok').onclick = close;
   };
+
+  /* ===== Icônes : choix dans les réglages ===== */
+  function renderIconCard(){
+    const el = document.getElementById('iconCard'), l = myIcons(), show = l.slice(0,14);
+    el.innerHTML = `<div class="h"><div class="ic">${icon('grid',18,2.2)}</div><h3>Mes icônes</h3></div>
+      <p>Les icônes proposées pour vos budgets et vos réserves.</p>
+      <div class="icprev">${show.map(x=>`<i>${x}</i>`).join('')}${l.length>show.length?`<i class="more">+${l.length-show.length}</i>`:''}</div>
+      <button class="btn-sec" id="icoOpen" style="margin-top:0">Choisir mes icônes</button>`;
+    document.getElementById('icoOpen').onclick = ()=>openIconPick();
+  }
+  const ipEl = document.getElementById('iconPick');
+  let ipSel = null, ipDone = null;
+  function paintIconPick(){
+    document.getElementById('ipBody').innerHTML = ICON_CATS.map(([n,l])=>`<div class="ipcat">${n}</div><div class="ipgrid">${l.map(x=>`<button data-ic="${x}" class="${ipSel.has(x)?'on':''}" aria-label="${x}">${x}</button>`).join('')}</div>`).join('');
+    const n = ipSel.size;
+    document.getElementById('ipCount').textContent = n ? n+' icône'+(n>1?'s':'')+' choisie'+(n>1?'s':'') : 'Choisissez au moins 1 icône';
+    document.getElementById('ipOk').disabled = !n;
+  }
+  function openIconPick(done){
+    ipSel = new Set(myIcons()); ipDone = done || null;
+    paintIconPick(); ipEl.hidden = false; document.getElementById('ipBody').scrollTop = 0;
+  }
+  ipEl.addEventListener('click', e=>{
+    if (e.target===ipEl) { ipEl.hidden = true; return; }
+    const b = e.target.closest('[data-ic]');
+    if (b){ const v = b.dataset.ic; ipSel.has(v) ? ipSel.delete(v) : ipSel.add(v); const y = document.getElementById('ipBody').scrollTop; paintIconPick(); document.getElementById('ipBody').scrollTop = y; return; }
+    const t = e.target.closest('[data-t]');
+    if (t){ const k = t.dataset.t; ipSel = new Set(k==='all' ? ALL_ICONS : k==='none' ? [] : ICONS_DEFAULT); paintIconPick(); }
+  });
+  document.getElementById('ipNo').onclick = ()=>{ ipEl.hidden = true; };
+  document.getElementById('ipOk').onclick = ()=>{
+    if (!ipSel.size) return;
+    D.icons = ALL_ICONS.filter(x=>ipSel.has(x)); save(); ipEl.hidden = true; renderIconCard();
+    if (ipDone) ipDone();
+  };
+  renderIconCard();
+
+  /* ===== Réglages : couleurs des repères ===== */
+  function renderMarkCard(){
+    const el = document.getElementById('markCard'); if (!el) return;
+    const changed = D.markColors.some(Boolean);
+    el.innerHTML = `<div class="h"><div class="ic">${icon("palette",18,2.2)}</div><h3>Couleurs des repères</h3></div>
+      <p class="sub">Touchez une pastille pour changer sa couleur. Le nom est juste un aide-mémoire pour vous.</p>
+      ${MARKS.map((k,i)=>`<div class="rprow"><label class="rpsw" style="background:${markColor(k)}" aria-label="Changer la couleur du repère ${i+1}"><input type="color" data-mc="${i}" value="${markColor(k)}"></label>
+        <input class="rpname" data-mn="${i}" maxlength="24" value="${esc(D.markNames[i]||'')}" placeholder="Repère ${i+1} (nom facultatif)">
+        ${D.markColors[i] ? `<button class="rpreset" data-mr="${i}" aria-label="Remettre la couleur d’origine"><i style="background:${PAL[i]}">${icon('undo',12,2.6)}</i></button>` : '<span class="rpgap"></span>'}</div>`).join('')}
+      ${changed ? '<button class="rpall" id="mkAll">Remettre toutes les couleurs d’origine</button>' : ''}`;
+  }
+  const markCard = document.getElementById('markCard');
+  markCard.addEventListener('input', e=>{
+    const c = e.target.closest('[data-mc]');
+    if (c){ const i = +c.dataset.mc; D.markColors[i] = c.value.toLowerCase()===PAL[i] ? null : c.value; c.parentNode.style.background = c.value; save(); render(); }
+    const n = e.target.closest('[data-mn]');
+    if (n){ D.markNames[+n.dataset.mn] = n.value.trim(); save(); }
+  });
+  markCard.addEventListener('change', e=>{ if (e.target.closest('[data-mc]')) renderMarkCard(); });
+  markCard.addEventListener('click', e=>{
+    const b = e.target.closest('[data-mr]');
+    if (b){ D.markColors[+b.dataset.mr] = null; save(); render(); renderMarkCard(); return; }
+    if (e.target.closest('#mkAll')) askYes('Remettre les 7 couleurs des repères d’origine ? Les noms sont gardés.', 'Oui, remettre', ()=>{ D.markColors = [null,null,null,null,null,null,null]; save(); render(); renderMarkCard(); });
+  });
+  renderMarkCard();
 
   ['fixes','fixesY'].forEach(id=>document.getElementById(id).addEventListener('click', e=>{ const r = e.target.closest('[data-fix]'); if (r) openFix(A.fixed.find(x=>x.id===r.dataset.fix)); }));
   document.getElementById('markSum').addEventListener('click', e=>{ if (e.target.closest('#msTog')){ D.markOpen = !D.markOpen; save(); render(); } });
