@@ -162,6 +162,10 @@
   .chipsel button.on[style*="--c:"]{background:color-mix(in srgb, var(--c) 22%, #fff);color:var(--ink)}
   .help{font-size:13px;color:var(--muted);font-weight:600;margin:6px 2px 0;line-height:1.4}
   .err{color:var(--out);font-weight:700;font-size:14px;min-height:18px;margin:-4px 2px 8px}
+  .ferr{color:var(--out);font-weight:700;font-size:13px;margin:6px 2px 0;display:flex;gap:5px;align-items:flex-start;line-height:1.35}
+  .ferr::before{content:'⚠';font-size:12px;line-height:1.5}
+  input.bad,textarea.bad,.money-wrap.signed.bad,input.bad:focus{border-color:var(--out)!important}
+  .money-wrap.signed.bad:focus-within{border-color:var(--out)!important}
   .row2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:4px}
   .btn-cancel{border:none;background:var(--soft);color:var(--ink);border-radius:13px;padding:15px;font-size:16px;font-weight:800}
   .btn-del{width:100%;border:none;background:none;color:var(--out);font-size:15px;font-weight:800;padding:14px;margin-top:4px}
@@ -1149,7 +1153,7 @@
     <div class="top"><div><div class="hello">Mon application</div><h1>Comment ça marche</h1></div></div>
     <p class="intro">Tout ce qu'il faut savoir pour utiliser l'application. Touchez un titre pour l'ouvrir. Les petites images sont des exemples : vos montants à vous seront différents.</p>
     <div class="hgrp">Les premiers pas</div>
-    <details class="hq"><summary><span class="hqi">➕</span><span class="hqt">Ajouter une dépense ou une rentrée</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Sur l'accueil, touchez le bouton violet <b>+</b> (au-dessus de la liste).</li><li>En haut de la fenêtre, choisissez <b>Dépense</b> (de l'argent qui part), <b>Rentrée</b> (de l'argent qui arrive, ex. la retraite) ou <b>Livret</b> (un virement avec votre livret, voir plus bas).</li><li>Tapez le <b>montant</b> sans signe moins : c'est le choix Dépense / Rentrée qui décide si l'argent part ou arrive.</li><li>Écrivez <b>ce que c'est</b> (ex. « Leclerc »), vérifiez <b>le jour</b>, puis touchez <b>Enregistrer</b>.</li></ol><div class="hbox hex"><b class="ht">Exemple</b>Vous payez 45 € chez Leclerc : <b>+</b> → Dépense → tapez <b>45</b> → écrivez <b>Leclerc</b> → Enregistrer. La ligne apparaît dans la liste du mois, en rouge : <b>−45,00 €</b>.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Tout le reste (budget, réserve, moyen de paiement, couleur, commentaire) est <b>facultatif</b>. Vous pouvez le remplir plus tard.<br><br><b>Pour corriger une ligne</b>, touchez son nom : la même fenêtre s'ouvre avec « Modifier ». <b>Pour la supprimer</b>, touchez la petite poubelle rouge en haut à droite de cette fenêtre.<br><br><b>Raccourci</b> : restez appuyé sur une ligne pour ouvrir un petit menu (Modifier, Dupliquer, Repère, Supprimer…). Voir « Le petit menu d’une ligne ».</div></div></details>
+    <details class="hq"><summary><span class="hqi">➕</span><span class="hqt">Ajouter une dépense ou une rentrée</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Sur l'accueil, touchez le bouton violet <b>+</b> (au-dessus de la liste).</li><li>En haut de la fenêtre, choisissez <b>Dépense</b> (de l'argent qui part), <b>Rentrée</b> (de l'argent qui arrive, ex. la retraite) ou <b>Livret</b> (un virement avec votre livret, voir plus bas).</li><li>Tapez le <b>montant</b> sans signe moins : c'est le choix Dépense / Rentrée qui décide si l'argent part ou arrive.</li><li>Écrivez <b>ce que c'est</b> (ex. « Leclerc »), vérifiez <b>le jour</b>, puis touchez <b>Enregistrer</b>.</li></ol><div class="hbox hex"><b class="ht">Exemple</b>Vous payez 45 € chez Leclerc : <b>+</b> → Dépense → tapez <b>45</b> → écrivez <b>Leclerc</b> → Enregistrer. La ligne apparaît dans la liste du mois, en rouge : <b>−45,00 €</b>.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Tout le reste (budget, réserve, moyen de paiement, couleur, commentaire) est <b>facultatif</b>. Vous pouvez le remplir plus tard.<br><br><b>Pour corriger une ligne</b>, touchez son nom : la même fenêtre s'ouvre avec « Modifier ». <b>Pour la supprimer</b>, touchez la petite poubelle rouge en haut à droite de cette fenêtre.<br><br><b>Raccourci</b> : restez appuyé sur une ligne pour ouvrir un petit menu (Modifier, Dupliquer, Repère, Supprimer…). Voir « Le petit menu d’une ligne ».<br><br><b>Un oubli ?</b> Si vous touchez Enregistrer sans montant, un message rouge apparaît <b>juste sous « Combien ? »</b>, le champ est entouré de rouge et le clavier s’ouvre dedans : tapez le montant, le message disparaît. C’est pareil dans les autres fenêtres (budgets, réserves, charges fixes, code…).</div></div></details>
     <details class="hq"><summary><span class="hqi">⭕</span><span class="hqt">Les trois ronds : notée, vue sur la banque, mise de côté</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Chaque ligne a un rond à gauche. Il dit où en est la ligne. <b>Touchez le rond</b> pour passer d'un état au suivant : vide → coche verte → croix grise → vide…</p><figure class="hshot"><div class="hsc"><div class="hxl "><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Pharmacie</b><em class="">−12,50 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp">💳 Carte</span></span></span></div><div class="hxl "><span class="hxst ok">✓</span><span class="hxb"><span class="hxr"><b>Leclerc</b><em class="">−45,00 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp">💳 Carte</span></span></span></div><div class="hxl off"><span class="hxst off">✕</span><span class="hxb"><span class="hxr"><b>Restaurant</b><em class="">−38,00 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp">💳 Carte</span></span></span></div></div></figure><ul class="hlist"><li><b>Rond vide — « notée »</b> : vous l'avez notée, mais elle n'est pas encore passée sur votre compte en banque (ex. un chèque pas encore encaissé).</li><li><b>Coche verte — « vue sur la banque »</b> : vous l'avez vue sur votre relevé ou sur l'appli de la banque. Cochez-la à ce moment-là.</li><li><b>Croix grise — « mise de côté »</b> : la ligne reste visible mais barrée, et <b>ne compte plus nulle part</b> (ni dans le solde, ni dans les budgets). Pratique pour un achat annulé ou remboursé, si vous préférez le garder en souvenir plutôt que le supprimer.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Le bouton <b>?</b> à droite, au-dessus de la liste, rappelle ce que veulent dire les ronds.</div></div></details>
     <details class="hq"><summary><span class="hqi">🟣</span><span class="hqt">Lire la carte violette</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><figure class="hshot"><div class="hsc"><div class="hxhero"><div class="hxhl">🏛 Sur mon compte ce <b>lundi 7 décembre</b> <i class="hn">1</i></div><div class="hxha">520,97 €</div><div class="hxhs"><div class="hxhr"><span>Quand tout sera passé <i class="hn">2</i></span><b>468,22 €</b></div><small>2 opérations en attente</small><div class="hxhr hxsep"><span>Après mes budgets <i class="hn">3</i></span><b>290,00 €</b></div><small>178,22 € encore prévus pour mes budgets</small></div></div></div></figure><ul class="hlist hnum"><li><i class="hn">1</i><b>Sur mon compte ce …</b> (suivi de la date du jour, ex. « ce lundi 7 décembre », ou en abrégé « lun. 7 déc. » si l’écran est étroit) : ce que la banque devrait afficher aujourd’hui. On part de votre solde de départ, et on ne compte que les lignes <b>cochées en vert</b>. C'est ce chiffre qu'on compare au relevé.</li><li><i class="hn">2</i><b>Quand tout sera passé</b> : le même calcul, mais en comptant aussi les lignes <b>notées</b> (rond vide), qui ne sont pas encore passées à la banque. C'est ce qui vous restera vraiment. Juste en dessous, « 2 opérations en attente » : le nombre de lignes encore notées.</li><li><i class="hn">3</i><b>Après mes budgets</b> (seulement si vous avez des budgets) : ce qui reste une fois mis de côté ce que vous avez encore prévu de dépenser dans vos budgets ce mois-ci. C'est l'argent vraiment <b>libre</b>.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Votre compte affiche 520,97 € à la banque. Vous avez noté 52,75 € de dépenses pas encore passées : quand elles passeront, il restera 468,22 €. Il vous reste aussi 178,22 € prévus pour les courses et les loisirs : l'argent libre pour le reste est donc de 290 €.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Le petit <b>crayon</b> à côté du titre sert à corriger le <b>montant de départ</b> : voir la rubrique juste en dessous.<br><br>La carte regarde toujours le <b>mois en cours</b> et les mois passés : les lignes notées dans les mois à venir ne changent pas ces chiffres.</div></div></details>
     <details class="hq"><summary><span class="hqi">🏁</span><span class="hqt">Le montant de départ (et le crayon pour le corriger)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Au tout premier lancement, l'application demande : <b>« Combien avez-vous sur votre compte aujourd’hui ? »</b>. C'est le <b>point de départ</b>. Ensuite, elle n'a plus besoin de la banque : elle part de ce montant, ajoute les rentrées et retire les dépenses que vous notez.</p><div class="hbox hex"><b class="ht">Exemple</b>Le 1er décembre, la banque affiche <b>1 000 €</b>. Vous tapez 1 000 au démarrage.<br>Le 3, vous payez 45 € chez Leclerc et vous le notez. Le 5, la dépense apparaît à la banque : vous la cochez en vert.<br>➜ L'application affiche <b>955 €</b>, exactement comme la banque. 🎯</div><p><b>À quoi sert le crayon ?</b> Le petit crayon à côté de « Sur mon compte ce … » (en haut de la carte violette) permet de <b>changer ce montant de départ</b>. On ne s'en sert que s'il y a eu un <b>couac</b> au début, par exemple :</p><ul class="hlist"><li>vous vous êtes <b>trompée en le tapant</b> (1 000 au lieu de 1 100) ;</li><li>une dépense faite <b>avant</b> de commencer l'application n'était pas encore passée à la banque le jour où vous avez tapé le montant ;</li><li>après toutes les vérifications, il reste un <b>petit écart</b> que vous n'arrivez pas à expliquer.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>L'application dit <b>955 €</b>, la banque dit <b>950 €</b>. 🔍 Vous vérifiez : toutes les lignes passées sont cochées, rien n'est oublié ce mois-ci. Les 5 € d'écart datent d'avant le départ.<br>➜ Crayon → vous remplacez <b>1 000</b> par <b>995</b> → Enregistrer. L'application affiche maintenant <b>950 €</b>, comme la banque. ✅</div><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Avant de toucher au crayon</b>, vérifiez toujours d'abord : les lignes passées sont-elles bien <b>cochées en vert</b> ? Une dépense a-t-elle été <b>oubliée</b> ? Si l'écart vient d'une dépense récente (frais de banque du mois, par exemple), notez-la plutôt comme une dépense normale : le crayon, c'est pour ce qui date d'avant le départ.<br><br><b>Positif / Négatif</b> : si le compte était à découvert au départ, choisissez Négatif.<br><br>Changer le montant de départ décale <b>tous</b> les chiffres de la carte violette d'autant, mais ne touche à aucune ligne.</div></div></details>
@@ -1467,6 +1471,23 @@
   const envOf = id => A.envs.find(e=>e.id===id);
   const cvars = e => e ? `--c:${e.color};--c-soft:${e.soft}` : '';
   function toast(){ /* plus aucune notification dans l'application */ }
+  // message d'erreur affiché juste sous le champ concerné, curseur remis dedans
+  function fieldErr(sel, msg){
+    const el = document.querySelector(sel); if (!el) return;
+    document.querySelectorAll('.ferr').forEach(x=>x.remove());
+    document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+    const e0 = document.getElementById('err'); if (e0) e0.textContent = '';
+    const wrap = el.closest('.money-wrap.signed') || el;
+    const anchor = el.closest('.money-wrap') || el;
+    wrap.classList.add('bad');
+    const m = document.createElement('div'); m.className = 'ferr'; m.setAttribute('role','alert'); m.textContent = msg;
+    anchor.insertAdjacentElement('afterend', m);
+    const clear = ()=>{ m.remove(); wrap.classList.remove('bad'); el.removeEventListener('input', clear); };
+    el.addEventListener('input', clear);
+    try { el.focus({preventScroll:true}); } catch(_) { el.focus(); }
+    setTimeout(()=>{ (wrap.closest('.f')||wrap).scrollIntoView({block:'center', behavior:'smooth'}); }, 60);
+    return false;
+  }
   const note = (id, msg, bad) => { const e=document.getElementById(id); if (e){ e.textContent = msg; e.style.color = bad ? 'var(--out)' : ''; } };
 
   /* ========== Charges fixes automatiques ========== */
@@ -1907,7 +1928,7 @@
     const err = t => $('#err').textContent = t;
     $('#ok').onclick = ()=>{
       const v = parseMoney($('#iAmt').value);
-      if (!v) return err('Indiquez un montant, par exemple 12,50');
+      if (!v) return fieldErr('#iAmt','Indiquez un montant, par exemple 12,50');
       const date = $('#iDate').value || today();
       const note = $('#iNote').value.trim() || null;
       let data;
@@ -1957,8 +1978,8 @@
     $('#cancel').onclick = close;
     $('#ok').onclick = ()=>{
       const v = parseMoney($('#iAmt').value);
-      if (!v) return $('#err').textContent = 'Indiquez un montant, par exemple 50';
-      if (v > max) return $('#err').textContent = 'Il ne reste que '+fmt(max)+' à reprendre';
+      if (!v) return fieldErr('#iAmt','Indiquez un montant, par exemple 50');
+      if (v > max) return fieldErr('#iAmt','Il ne reste que '+fmt(max)+' à reprendre');
       const date = $('#iDate').value || today();
       A.ops.push({ id:uid(), label:'Retour du livret', amount:v, date, status:'note', env:null, pay:'virement', mark:null, res:null, reclaim:v, note:null });
       save(); close();
@@ -2004,9 +2025,9 @@
     $('#ok').onclick = ()=>{
       const month = freq==='year' ? Number($('#iMon').value) : null;
       const lab = $('#iLab').value.trim(), v = parseMoney($('#iAmt').value), day = parseInt($('#iDay').value,10);
-      if (!lab) return $('#err').textContent = 'Indiquez ce que c’est, par exemple « Loyer »';
-      if (!v) return $('#err').textContent = 'Indiquez un montant, par exemple 650';
-      if (!(day>=1 && day<=31)) return $('#err').textContent = 'Indiquez un jour entre 1 et 31';
+      if (!lab) return fieldErr('#iLab','Indiquez ce que c’est, par exemple « Loyer »');
+      if (!v) return fieldErr('#iAmt','Indiquez un montant, par exemple 650');
+      if (!(day>=1 && day<=31)) return fieldErr('#iDay','Indiquez un jour entre 1 et 31');
       const cur = mkey(new Date()), e = sign<0 && env ? env : null;
       if (isNew) A.fixed.push({ id:uid(), label:lab, amount:sign*v, day, from:cur, env:e, pay:pay||null, freq, month });
       else {
@@ -2046,8 +2067,8 @@
     $('#cancel').onclick = close;
     $('#ok').onclick = ()=>{
       const name = $('#iLab').value.trim(), v = parseMoney($('#iAmt').value);
-      if (!name) return $('#err').textContent = 'Indiquez pour quoi, par exemple « Courses »';
-      if (!v) return $('#err').textContent = 'Indiquez un montant, par exemple 1000';
+      if (!name) return fieldErr('#iLab','Indiquez pour quoi, par exemple « Courses »');
+      if (!v) return fieldErr('#iAmt','Indiquez un montant, par exemple 1000');
       const data = { name, budget:v, emoji, color:color[0], soft:color[1] };
       if (isNew) A.envs.push(Object.assign({ id:uid() }, data)); else Object.assign(e, data);
       save(); close(); render(); toast(isNew ? 'Budget créé ✓' : 'Modifié ✓');
@@ -2101,14 +2122,14 @@
     setTimeout(()=>{ const el=$('#iLab'); if (el && isNew) el.focus(); }, 150);
     $('#ok').onclick = ()=>{
       const name = $('#iLab').value.trim();
-      if (!name) return $('#err').textContent = 'Indiquez pour quoi, par exemple « Noël »';
+      if (!name) return fieldErr('#iLab','Indiquez pour quoi, par exemple « Noël »');
       const typed = parseMoney($('#iAmt').value || '0', true);
-      if (typed===null) return $('#err').textContent = 'Indiquez un montant, par exemple 150';
+      if (typed===null) return fieldErr('#iAmt','Indiquez un montant, par exemple 150');
       const want = isNew ? typed : cur + adj*typed;
-      if (want < 0) return $('#err').textContent = 'Vous ne pouvez pas retirer plus que '+fmt(cur);
+      if (want < 0) return fieldErr('#iAmt','Vous ne pouvez pas retirer plus que '+fmt(cur));
       const start = want - moves;   // le total devient exactement celui voulu, sans toucher aux lignes notées
       const monRaw = $('#iMon').value.trim(), monthly = monRaw ? parseMoney(monRaw, true) : 0;
-      if (monthly===null) return $('#err').textContent = 'Le montant prévu chaque mois n’est pas valide, par exemple 50';
+      if (monthly===null) return fieldErr('#iMon','Le montant prévu chaque mois n’est pas valide, par exemple 50');
       const data = { name, emoji, color:color[0], soft:color[1], start, monthly: monthly || null };
       if (isNew) A.reserves.push(Object.assign({ id:uid() }, data)); else Object.assign(r, data);
       save(); close(); render();
@@ -2143,7 +2164,7 @@
       if (/^\s*[-\u2212]/.test(raw)) neg = true;
       if (/^\s*\+/.test(raw)) neg = false;
       const v = parseMoney(raw, true);
-      if (v===null) return $('#err').textContent = 'Indiquez un montant, par exemple 1 250,40';
+      if (v===null) return fieldErr('#iAmt','Indiquez un montant, par exemple 1 250,40');
       A.start = { amount: neg ? -v : v, date: A.start ? A.start.date : new Date().toISOString() };
       save(); close(); render(); if (!first) toast('Solde ajusté ✓');
     };
@@ -2167,7 +2188,7 @@
     setTimeout(()=>{ const el=$('#iLab'); if (el) el.focus(); }, 150);
     $('#ok').onclick = ()=>{
       const name = $('#iLab').value.trim();
-      if (!name) return $('#err').textContent = 'Donnez un nom au compte, par exemple « Crédit Agricole »';
+      if (!name) return fieldErr('#iLab','Donnez un nom au compte, par exemple « Crédit Agricole »');
       if (isNew){
         const a = newAccount(name); a.theme = th; D.accounts.push(a); D.current = a.id; pickAccount(); save();
         viewMonth = mkey(new Date()); render(); openStart(true);
@@ -2209,9 +2230,9 @@
     $('#cancel').onclick = close;
     setTimeout(()=>{ const el=$('#iAmt'); if (el) el.focus(); }, 150);
     $('#ok').onclick = ()=>{
-      if (!$('#iAmt').value.trim()) return $('#err').textContent = 'Indiquez le montant affiché par votre banque';
+      if (!$('#iAmt').value.trim()) return fieldErr('#iAmt','Indiquez le montant affiché par votre banque');
       const d = calc();
-      if (d===null) return $('#err').textContent = 'Indiquez un montant, par exemple 1 250,40';
+      if (d===null) return fieldErr('#iAmt','Indiquez un montant, par exemple 1 250,40');
       if (d===0){ close(); return toast('Tout est juste ✓'); }
       A.ops.push({ id:uid(), label:'Ajustement banque', amount:d, date:today(), status:'ok', adjust:true });
       save(); close(); viewMonth = mkey(new Date()); render(); goto('v-home'); toast('Mis à jour avec votre banque ✓');
@@ -2562,7 +2583,7 @@
     $('#cancel').onclick = close; setTimeout(()=>{ const i=$('#iKeyA'); if (i) i.focus(); },150);
     $('#ok').onclick = async ()=>{
       const v = $('#iKeyA').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
-      if (!v) return $('#err').textContent = 'Tapez le code administrateur.';
+      if (!v) return fieldErr('#iKeyA','Tapez le code administrateur.');
       if (!f.w || !f.w.admin) return $('#err').textContent = 'Cette sauvegarde ne peut pas s’ouvrir.';
       $('#ok').disabled = true; $('#err').textContent = 'Vérification…';
       try { const out = await decryptBackup(f, 'admin', v); confirmRestore(out.D, true); }
@@ -2771,13 +2792,13 @@
       const L = lockGet() || { salt:newSalt() };
       if (wantCode){
         const a = $('#iC1').value, b = $('#iC2').value;
-        if (!/^\d{4}$/.test(a)) return $('#err').textContent = 'Le code doit faire exactement 4 chiffres.';
-        if (a!==b) return $('#err').textContent = 'Les deux codes ne sont pas identiques.';
+        if (!/^\d{4}$/.test(a)) return fieldErr('#iC1','Le code doit faire exactement 4 chiffres.');
+        if (a!==b) return fieldErr('#iC2','Les deux codes ne sont pas identiques.');
         L.code = await hashOf(L.salt, a); L._c = a;
       }
       if (wantPhrase){
         const p = normPhrase($('#iPh').value);
-        if (p.length < 4) return $('#err').textContent = 'Écrivez une phrase un peu plus longue (au moins 4 lettres).';
+        if (p.length < 4) return fieldErr('#iPh','Écrivez une phrase un peu plus longue (au moins 4 lettres).');
         L.phrase = await hashOf(L.salt, p); L._p = p;
       }
       try { await ensureKey(L, L._c, L._p); } catch(e){}
