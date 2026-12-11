@@ -556,10 +556,10 @@
   #ops.list{border:1px solid rgba(21,22,43,.08)}
   /* les lignes colorées sont posées sur le blanc de la liste, jamais directement sur le fond du compte */
   #ops.list{padding:5px;background:var(--card);overflow:visible}
-  #ops .op.line{border-top:none;border-radius:4px;overflow:hidden}
-  #ops .op.line + .op.line{margin-top:4px}
-  #ops .op.line:not(.hasbud):not(.fixed){background:var(--row)}
-  #ops .op.line:not(.hasbud):not(.fixed) .paytag:not(.empty){background:var(--card)}
+  :is(#ops,#swOps) .op.line{border-top:none;border-radius:4px;overflow:hidden}
+  :is(#ops,#swOps) .op.line + .op.line{margin-top:4px}
+  :is(#ops,#swOps) .op.line:not(.hasbud):not(.fixed){background:var(--row)}
+  :is(#ops,#swOps) .op.line:not(.hasbud):not(.fixed) .paytag:not(.empty){background:var(--card)}
   /* ===== Réserves ===== */
   nav button{font-size:10px}
   .restot{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:4px;padding:12px 14px;margin-bottom:10px;font-weight:600;color:var(--muted);font-size:13.5px}
@@ -726,8 +726,23 @@
   .em2 .rest.over{color:var(--out)}
   .em2 .rest svg{flex:none;transform:translateY(-.5px)}
   /* Swile : lignes hors banque */
-  .op.swl{border:1.5px dashed #2fbf8f;background:#f3fbf9}
-  html.dark .op.swl{background:color-mix(in srgb,#2fbf8f 10%,var(--card));border-color:#2a9d78}
+  /* ligne Swile : cadre pointillé vert dessiné à l'intérieur, la barre du repère reste à gauche */
+  .op.swl:not(.hasbud){background:#f3fbf9}
+  html.dark .op.swl:not(.hasbud){background:color-mix(in srgb,#2fbf8f 10%,var(--card))}
+  /* carte « Payé avec Swile » sous la liste */
+  .swcard{margin-top:12px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1.5px solid #bfe6df;overflow:hidden}
+  .swcard[hidden]{display:none}
+  html.dark .swcard{border-color:#2a6b5c}
+  .swh{display:flex;align-items:center;gap:9px;padding:12px 14px 4px;background:#f1faf7;line-height:1}
+  .swh .ic{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#dff3ee;color:#0f8a78}
+  .swh b{font-size:15px;font-weight:800;color:#0f6b5c}
+  .swh small{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .swh .t{margin-left:auto;font-weight:800;font-size:15px;color:var(--ink);white-space:nowrap}
+  .swsub{font-size:12px;font-weight:600;color:var(--muted);padding:6px 14px 10px 51px;background:#f1faf7}
+  html.dark .swh,html.dark .swsub{background:color-mix(in srgb,#2fbf8f 10%,var(--card))}
+  html.dark .swh .ic{background:color-mix(in srgb,#2fbf8f 22%,var(--card));color:#7fe0c5}
+  html.dark .swh b{color:#7fe0c5}
+  .swl-list{padding:5px}
   .swi{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#0f8a78;background:#dff3ee}
   html.dark .swi{color:#7fe0c5;background:color-mix(in srgb,#2fbf8f 22%,var(--card))}
   .opamt.swa{color:var(--ink2)!important;font-style:italic;font-weight:700}
@@ -742,20 +757,19 @@
   .swn{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:12.5px;font-weight:700;color:#0f8a78}
   html.dark .swn{color:#7fe0c5}
   /* budget avec une part Swile */
-  .splt{display:flex;flex-direction:column;gap:5px;margin-top:2px}
-  .pl{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted)}
-  .pl .k{display:inline-flex;align-items:center;gap:4px;width:64px;flex:none}
-  .pl.psw .k{color:#0f8a78} html.dark .pl.psw .k{color:#7fe0c5}
-  .pl .pb{flex:1;min-width:24px;height:4px;border-radius:2px;background:var(--soft);overflow:hidden}
-  .pl .pb i{display:block;height:100%;background:var(--c)}
-  .pl.psw .pb i{background:#2fbf8f}
-  .pl .r{white-space:nowrap;text-align:right}
-  .pl .r b{color:var(--ink);font-weight:800}
-  .pl.over .r,.pl.over .r b{color:var(--out)}
+  .splt{display:flex;flex-direction:column;gap:12px;margin-top:6px;padding-left:12px;border-left:2px solid var(--line)}
+  .pp .ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+  .pp .ph span{display:inline-flex;align-items:center;gap:6px}
+  .pp .ph span svg{align-self:center}
+  .pp .ph em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .pp.psw .ph span{color:#0f8a78} html.dark .pp.psw .ph span{color:#7fe0c5}
+  .pp .pb{height:5px;border-radius:3px;background:var(--soft);overflow:hidden;margin:6px 0 5px}
+  .pp .pb i{display:block;height:100%;background:var(--c)}
+  .pp.psw .pb i{background:#2fbf8f}
+  .pp .pr{font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:4px}
+  .pp .pr b{color:var(--ink);font-weight:800}
+  .pp.over .pr,.pp.over .pr b{color:var(--out)}
   .env .splt{margin-top:6px}
-  .msw{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;color:#0f8a78;margin-top:2px}
-  .msw[hidden]{display:none}
-  html.dark .msw{color:#7fe0c5}
   .swpart{border:1.5px solid #bfe6df;background:#f1faf8;border-radius:8px;padding:11px 12px}
   html.dark .swpart{background:color-mix(in srgb,#2fbf8f 10%,var(--card));border-color:#2a6b5c}
   .sph{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;color:var(--ink)}
@@ -977,7 +991,7 @@
   .hxforgot{background:var(--card);border-radius:6px;padding:12px;display:grid;gap:6px;font-size:13px} .hxforgot span{border:1.5px solid var(--bd);border-radius:4px;padding:7px 9px;font-weight:700} .hxforgot u{color:var(--violet);font-weight:700;font-size:12.5px}
 
   /* ===== Appui long sur une ligne ===== */
-  #ops .op,.lpm,.lpm *,.seldock,.seldock *,#markPick,#markPick *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  :is(#ops,#swOps) .op,.lpm,.lpm *,.seldock,.seldock *,#markPick,#markPick *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .lpm{position:fixed;inset:0;z-index:30;background:rgba(21,22,43,.45)}
   .lpm .lift{position:fixed;margin:0;background:var(--card)!important;border-radius:6px!important;outline:2px solid #fff;pointer-events:none}
   .lpmenu{position:fixed;width:212px;background:var(--card);border-radius:10px;overflow:hidden;animation:pop .14s ease}
@@ -997,22 +1011,23 @@
   /* ===== Sélection de plusieurs lignes ===== */
   body.selmode nav{display:none}
   body.selmode .view{padding-bottom:130px}
-  body.selmode #ops .op.line{padding-left:50px}
-  body.selmode #ops .op .st{pointer-events:none}
+  body.selmode :is(#ops,#swOps) .op.line{padding-left:50px}
+  body.selmode :is(#ops,#swOps) .op .st{pointer-events:none}
   body.selmode{background:var(--selbg)}
-  body.selmode #v-home > :not(#ops){opacity:.28;filter:grayscale(.7);pointer-events:none;transition:opacity .2s}
-  body.selmode #ops{background:transparent}
-  body.selmode #ops .op.line{background:var(--row)!important}
-  body.selmode #ops .op.line > :not(.selcb){opacity:.42;transition:opacity .15s}
-  body.selmode #ops .op.line.marked::before{opacity:.35}
-  body.selmode #ops .op.picked{background:var(--card)!important}
-  body.selmode #ops .op.picked > :not(.selcb){opacity:1}
-  body.selmode #ops .op.picked.marked::before{opacity:1}
+  body.selmode #v-home > :not(#opsZone){opacity:.28;filter:grayscale(.7);pointer-events:none;transition:opacity .2s}
+  body.selmode #ops,body.selmode #swOps{background:transparent;border-color:transparent}
+  body.selmode .swh,body.selmode .swsub{opacity:.28}
+  body.selmode :is(#ops,#swOps) .op.line{background:var(--row)!important}
+  body.selmode :is(#ops,#swOps) .op.line > :not(.selcb){opacity:.42;transition:opacity .15s}
+  body.selmode :is(#ops,#swOps) .op.line.marked::before{opacity:.35}
+  body.selmode :is(#ops,#swOps) .op.picked{background:var(--card)!important}
+  body.selmode :is(#ops,#swOps) .op.picked > :not(.selcb){opacity:1}
+  body.selmode :is(#ops,#swOps) .op.picked.marked::before{opacity:1}
   body.selmode .selcb{border-color:var(--violet);outline:4px solid rgba(109,93,252,.16)}
-  body.selmode #ops .op{cursor:pointer}
-  #ops .op.fresh{animation:fresh 1.4s ease}
+  body.selmode :is(#ops,#swOps) .op{cursor:pointer}
+  :is(#ops,#swOps) .op.fresh{animation:fresh 1.4s ease}
   @keyframes fresh{0%,35%{background:var(--violet-soft)}}
-  #ops .op.picked{background:var(--violet-soft)!important}
+  :is(#ops,#swOps) .op.picked{background:var(--violet-soft)!important}
   .selcb{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:7px;border:2px solid var(--bd);background:var(--card);display:grid;place-items:center;color:#fff;z-index:2;pointer-events:none}
   .picked .selcb{background:var(--violet);border-color:var(--violet)}
   .seldock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:516px;margin:0 auto;z-index:15;border-radius:12px;padding:13px 12px 12px 16px;color:#fff;background:linear-gradient(135deg,#6d5dfc,#c04bd9)}
@@ -1085,8 +1100,8 @@
   html.dark .sheet::before{background:var(--soft2)}
   html.dark .cbox{box-shadow:none}
   html.dark .sda .red{background:#fff;color:#e14a5d}
-  html.dark body.selmode #ops .op.line{background:#1a1b29!important}
-  html.dark body.selmode #ops .op.picked{background:var(--card)!important}
+  html.dark body.selmode :is(#ops,#swOps) .op.line{background:#1a1b29!important}
+  html.dark body.selmode :is(#ops,#swOps) .op.picked{background:var(--card)!important}
   html.dark .lpm{background:rgba(0,0,0,.6)}
   html.dark .lpm .lift{outline-color:var(--card)}
   /* bouton soleil / lune */
@@ -1184,7 +1199,7 @@
 
     <div class="month">
       <button class="arrow" id="prevM" aria-label="Mois précédent" data-i="left"></button>
-      <div class="mtitle"><h2 id="mName"></h2><div class="msub"><span class="o" id="mOut">0 €</span><span class="i" id="mIn">0 €</span></div><div class="msw" id="mSw" hidden></div></div>
+      <div class="mtitle"><h2 id="mName"></h2><div class="msub"><span class="o" id="mOut">0 €</span><span class="i" id="mIn">0 €</span></div></div>
       <button class="arrow" id="nextM" aria-label="Mois suivant" data-i="right"></button>
     </div>
     <div class="listhead">
@@ -1203,7 +1218,7 @@
       <span><i class="st mini off" style="display:grid" data-i="x12"></i>Mise de côté</span>
     </div>
     <div id="markSum"></div>
-    <div class="list" id="ops"></div>
+    <div id="opsZone"><div class="list" id="ops"></div><div class="swcard" id="swOps" hidden></div></div>
   </div>
 
   <!-- ===== BUDGETS ===== -->
@@ -1249,7 +1264,7 @@
     <details class="hq"><summary><span class="hqi">🏁</span><span class="hqt">Le montant de départ (et le crayon pour le corriger)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Au tout premier lancement, l'application demande : <b>« Combien avez-vous sur votre compte aujourd’hui ? »</b>. C'est le <b>point de départ</b>. Ensuite, elle n'a plus besoin de la banque : elle part de ce montant, ajoute les rentrées et retire les dépenses que vous notez.</p><div class="hbox hex"><b class="ht">Exemple</b>Le 1er décembre, la banque affiche <b>1 000 €</b>. Vous tapez 1 000 au démarrage.<br>Le 3, vous payez 45 € chez Leclerc et vous le notez. Le 5, la dépense apparaît à la banque : vous la cochez en vert.<br>➜ L'application affiche <b>955 €</b>, exactement comme la banque. 🎯</div><p><b>À quoi sert le crayon ?</b> Le petit crayon à côté de « Sur mon compte ce … » (en haut de la carte violette) permet de <b>changer ce montant de départ</b>. On ne s'en sert que s'il y a eu un <b>couac</b> au début, par exemple :</p><ul class="hlist"><li>vous vous êtes <b>trompée en le tapant</b> (1 000 au lieu de 1 100) ;</li><li>une dépense faite <b>avant</b> de commencer l'application n'était pas encore passée à la banque le jour où vous avez tapé le montant ;</li><li>après toutes les vérifications, il reste un <b>petit écart</b> que vous n'arrivez pas à expliquer.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>L'application dit <b>955 €</b>, la banque dit <b>950 €</b>. 🔍 Vous vérifiez : toutes les lignes passées sont cochées, rien n'est oublié ce mois-ci. Les 5 € d'écart datent d'avant le départ.<br>➜ Crayon → vous remplacez <b>1 000</b> par <b>995</b> → Enregistrer. L'application affiche maintenant <b>950 €</b>, comme la banque. ✅</div><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Avant de toucher au crayon</b>, vérifiez toujours d'abord : les lignes passées sont-elles bien <b>cochées en vert</b> ? Une dépense a-t-elle été <b>oubliée</b> ? Si l'écart vient d'une dépense récente (frais de banque du mois, par exemple), notez-la plutôt comme une dépense normale : le crayon, c'est pour ce qui date d'avant le départ.<br><br><b>Positif / Négatif</b> : si le compte était à découvert au départ, choisissez Négatif.<br><br>Changer le montant de départ décale <b>tous</b> les chiffres de la carte violette d'autant, mais ne touche à aucune ligne.</div></div></details>
     <details class="hq"><summary><span class="hqi">📅</span><span class="hqt">Changer de mois et lire les totaux du mois</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Sous la carte violette, les flèches <b>‹ ›</b> font passer d'un mois à l'autre. Sous le nom du mois, deux montants : <b style="color:#c8475a">en rouge</b>, le total des dépenses du mois, et <b style="color:#13946f">en vert</b>, le total des rentrées. Les lignes barrées (croix grise) n'y sont pas comptées.</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Vous pouvez avancer jusqu'en <b>décembre de l'année prochaine</b>, pour noter à l'avance une dépense prévue. Les lignes des mois à venir apparaissent un peu pâles et ne comptent pas encore dans la carte violette.</div></div></details>
     <div class="hgrp">Organiser ses dépenses</div>
-    <details class="hq"><summary><span class="hqi">🛒</span><span class="hqt">Les budgets</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Un budget, c'est une somme que vous vous fixez <b>chaque mois</b> pour un type de dépense : par exemple 250 € pour le quotidien, 100 € pour les loisirs. Il <b>ne déplace pas d'argent</b> : c'est un repère, pour savoir où vous en êtes.</p><p><b>Créer un budget</b> : onglet <b>Budgets</b> → « Créer un budget » → un nom, un montant par mois, une <b>icône</b> et une couleur.</p><p><b>Mettre une dépense dans un budget</b> : dans la fenêtre de la dépense, bloc <b>« Ranger dans »</b>, touchez le nom du budget.</p><figure class="hshot"><div class="hsc"><div class="hxbud"><span>🛒</span><b>Quotidien</b><i><u style="width:23%"></u></i><em>57,33 €</em><small>/ 250 €</small></div><div class="hxrest">Il reste 192,67 €</div><div class="hxbud" style="outline:1.5px dashed #f0586a;outline-offset:3px;border-radius:5px"><span>✨</span><b>Loisirs</b><i><u style="width:100%;background:#e483d6"></u></i><em style="color:#c8475a">112 €</em><small style="color:#c8475a">/ 100 €</small></div><div class="hxrest" style="color:#c8475a">⚠ Budget dépassé de 12 €</div></div><figcaption>Sur l’accueil, « Mes budgets du mois »</figcaption></figure><p>Sur l'accueil comme dans l'onglet Budgets, les chiffres se lisent <b>de la même façon</b> : à droite, <b>ce que vous avez dépensé</b> sur le budget prévu, et juste en dessous, <b>ce qu'il vous reste</b>. « <b>57,33 € / 250 €</b> » puis « Il reste 192,67 € » veut dire : 57,33 € déjà dépensés sur les 250 € prévus.</p><p><b>Budget dépassé</b> : la ligne est entourée de <b style="color:#c8475a">pointillés rouges</b>, le montant dépensé est en rouge, et la petite ligne devient « <b style="color:#c8475a">⚠ Budget dépassé de 12 €</b> ». La barre garde la couleur du budget.</p><p>Les montants ronds s'écrivent <b>sans « ,00 »</b> (ex. « 250 € ») ; les centimes s'affichent seulement quand il y en a (ex. « 57,33 € »).</p><p><b>L’onglet Budgets</b> montre toujours le <b>mois en cours</b> (son nom est rappelé sous le titre, ex. « 📅 Décembre 2026 »). Chaque budget y a un fond clair de sa couleur, avec ce qu’il reste.</p><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Les budgets <b>repartent à zéro le 1er de chaque mois</b>. Les dépenses du mois précédent restent dans l'historique, mais ne comptent plus.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Les lignes rangées dans un budget prennent un fond clair de la couleur du budget, avec une étiquette à son nom. Le budget ne compte que les lignes <b>notées ou cochées</b>, pas les lignes barrées.<br><br>Dans l'onglet Budgets, restez appuyée sur un budget pour le <b>déplacer</b> dans la liste.</div></div></details><details class="hq" data-flag="swile"><summary><span class="hqi">🎫</span><span class="hqt">Payer avec Swile (en test)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Si vous payez certaines courses avec une <b>carte Swile</b> (titres-restaurant), notez-les quand même : elles comptent dans vos <b>budgets</b> et vos <b>repères</b>, mais <b>pas dans votre solde bancaire</b>, puisque cet argent ne sort pas de votre compte.</p><ol class="hsteps"><li>Ajoutez la dépense comme d’habitude (montant, libellé, budget).</li><li>Dans <b>« Payé comment ? »</b>, touchez <b>Swile</b>. Un petit encadré vert rappelle ce que ça change.</li><li>Si vous avez complété avec votre carte bancaire, ajoutez <b>une deuxième ligne</b> pour ce complément, payée par « Carte ».</li></ol><p><b>Une partie du budget en Swile</b> : dans la fenêtre d’un budget (onglet Budgets → touchez le budget), allumez « <b>Une partie en Swile</b> » et indiquez combien vous payez chaque mois en Swile. Ex. budget Quotidien <b>600 €</b>, dont <b>250 €</b> en Swile : la fenêtre rappelle que 350 € seront payés par la banque.</p><p>Le budget affiche alors <b>deux petites lignes</b>, chacune avec sa barre : <b>Banque</b> (ex. « reste 285,80 € / 350 ») et <b>Swile</b> (ex. « reste 201,70 € / 250 »). Si une des deux parts est dépassée, sa ligne passe en rouge (« dépassé de 10 € ») ; le budget n’est marqué « dépassé » que si le total (600 €) est dépassé.</p><p>Dans la liste, une ligne Swile est <b>entourée de pointillés verts</b>, avec un petit ticket vert à la place du rond, et le montant <b>entre parenthèses</b>, ex. « (48,30 €) ». Il n’y a <b>rien à cocher</b> : elle ne passera jamais sur votre relevé.</p><div class="hbox htip"><b class="ht">Ce qui compte la banque seulement</b>La carte violette (« Sur mon compte », « Quand tout sera passé ») ne compte pas les lignes Swile. « <b>Après mes budgets</b> » ne retire que la part <b>Banque</b> encore à dépenser (le petit texte précise « hors Swile ») : c’est ce qui restera vraiment sur votre compte.<br><br>Sous le nom du mois, les totaux rouge et vert ne comptent que la banque ; le Swile est indiqué juste en dessous, en vert (« + 48,30 € payés avec Swile »).<br><br>Un budget sans part Swile qui contient des dépenses Swile indique dans l’onglet Budgets « dont … payés avec Swile ». Dans l’export Excel, les lignes Swile sont marquées « Hors banque » et ne comptent pas dans le solde.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🛒</span><span class="hqt">Les budgets</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Un budget, c'est une somme que vous vous fixez <b>chaque mois</b> pour un type de dépense : par exemple 250 € pour le quotidien, 100 € pour les loisirs. Il <b>ne déplace pas d'argent</b> : c'est un repère, pour savoir où vous en êtes.</p><p><b>Créer un budget</b> : onglet <b>Budgets</b> → « Créer un budget » → un nom, un montant par mois, une <b>icône</b> et une couleur.</p><p><b>Mettre une dépense dans un budget</b> : dans la fenêtre de la dépense, bloc <b>« Ranger dans »</b>, touchez le nom du budget.</p><figure class="hshot"><div class="hsc"><div class="hxbud"><span>🛒</span><b>Quotidien</b><i><u style="width:23%"></u></i><em>57,33 €</em><small>/ 250 €</small></div><div class="hxrest">Il reste 192,67 €</div><div class="hxbud" style="outline:1.5px dashed #f0586a;outline-offset:3px;border-radius:5px"><span>✨</span><b>Loisirs</b><i><u style="width:100%;background:#e483d6"></u></i><em style="color:#c8475a">112 €</em><small style="color:#c8475a">/ 100 €</small></div><div class="hxrest" style="color:#c8475a">⚠ Budget dépassé de 12 €</div></div><figcaption>Sur l’accueil, « Mes budgets du mois »</figcaption></figure><p>Sur l'accueil comme dans l'onglet Budgets, les chiffres se lisent <b>de la même façon</b> : à droite, <b>ce que vous avez dépensé</b> sur le budget prévu, et juste en dessous, <b>ce qu'il vous reste</b>. « <b>57,33 € / 250 €</b> » puis « Il reste 192,67 € » veut dire : 57,33 € déjà dépensés sur les 250 € prévus.</p><p><b>Budget dépassé</b> : la ligne est entourée de <b style="color:#c8475a">pointillés rouges</b>, le montant dépensé est en rouge, et la petite ligne devient « <b style="color:#c8475a">⚠ Budget dépassé de 12 €</b> ». La barre garde la couleur du budget.</p><p>Les montants ronds s'écrivent <b>sans « ,00 »</b> (ex. « 250 € ») ; les centimes s'affichent seulement quand il y en a (ex. « 57,33 € »).</p><p><b>L’onglet Budgets</b> montre toujours le <b>mois en cours</b> (son nom est rappelé sous le titre, ex. « 📅 Décembre 2026 »). Chaque budget y a un fond clair de sa couleur, avec ce qu’il reste.</p><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>Les budgets <b>repartent à zéro le 1er de chaque mois</b>. Les dépenses du mois précédent restent dans l'historique, mais ne comptent plus.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Les lignes rangées dans un budget prennent un fond clair de la couleur du budget, avec une étiquette à son nom. Le budget ne compte que les lignes <b>notées ou cochées</b>, pas les lignes barrées.<br><br>Dans l'onglet Budgets, restez appuyée sur un budget pour le <b>déplacer</b> dans la liste.</div></div></details><details class="hq" data-flag="swile"><summary><span class="hqi">🎫</span><span class="hqt">Payer avec Swile (en test)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Si vous payez certaines courses avec une <b>carte Swile</b> (titres-restaurant), notez-les quand même : elles comptent dans vos <b>budgets</b> et vos <b>repères</b>, mais <b>pas dans votre solde bancaire</b>, puisque cet argent ne sort pas de votre compte.</p><ol class="hsteps"><li>Ajoutez la dépense comme d’habitude (montant, libellé, budget).</li><li>Dans <b>« Payé comment ? »</b>, touchez <b>Swile</b>. Un petit encadré vert rappelle ce que ça change.</li><li>Si vous avez complété avec votre carte bancaire, ajoutez <b>une deuxième ligne</b> pour ce complément, payée par « Carte ».</li></ol><p><b>Une partie du budget en Swile</b> : dans la fenêtre d’un budget (onglet Budgets → touchez le budget), allumez « <b>Une partie en Swile</b> » et indiquez combien vous payez chaque mois en Swile. Ex. budget Quotidien <b>600 €</b>, dont <b>250 €</b> en Swile : la fenêtre rappelle que 350 € seront payés par la banque.</p><p>Le budget affiche alors, sous son nom, <b>deux petits blocs</b> : <b>Banque</b> et <b>Swile</b>. Chacun montre ce qui est dépensé sur sa part (ex. « 64,20 € / 350 € »), une barre, et juste en dessous « <b>Il reste</b> 285,80 € ». Si une des deux parts est dépassée, son « Il reste » devient « Dépassé de 10 € » en rouge ; le budget n’est marqué « dépassé » que si le total (600 €) est dépassé.</p><p>Sur l’accueil, les lignes Swile ne sont <b>pas mêlées aux autres</b> : elles sont rangées dans une carte verte <b>« Payé avec Swile »</b>, juste sous la liste du mois, avec le nombre de dépenses et leur total. Chaque ligne y a un petit ticket vert à la place du rond, et le montant <b>entre parenthèses</b>, ex. « (48,30 €) ». Il n’y a <b>rien à cocher</b> : elle ne passera jamais sur votre relevé. On peut les toucher pour les modifier, rester appuyé dessus pour le petit menu, ou les cocher en mode « Sélectionner plusieurs », comme les autres lignes. La carte n’apparaît que les mois où il y a du Swile.</p><div class="hbox htip"><b class="ht">Ce qui compte la banque seulement</b>La carte violette (« Sur mon compte », « Quand tout sera passé ») ne compte pas les lignes Swile. « <b>Après mes budgets</b> » ne retire que la part <b>Banque</b> encore à dépenser (le petit texte précise « hors Swile ») : c’est ce qui restera vraiment sur votre compte.<br><br>Sous le nom du mois, les totaux rouge et vert ne comptent que la banque.<br><br>Un budget sans part Swile qui contient des dépenses Swile indique dans l’onglet Budgets « dont … payés avec Swile ». Dans l’export Excel, les lignes Swile sont marquées « Hors banque » et ne comptent pas dans le solde.</div></div></details>
     <details class="hq"><summary><span class="hqi">🗂</span><span class="hqt">« Ranger dans » et « Répartir »</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans la fenêtre d'une dépense, le bloc <b>« Ranger dans »</b> sert à dire <b>où va l'argent</b>. Il a deux parties :</p><ul class="hlist"><li><b>BUDGET</b> : la dépense compte dans ce budget.</li><li><b>PAYÉ AVEC UNE RÉSERVE</b> : la dépense est payée avec l'argent mis de côté sur le livret (voir « Payer un achat avec une réserve »).</li></ul><p>Un seul choix possible : toucher un bouton met <b>toute</b> la dépense dedans.</p><p><b>Répartir</b> (le petit bouton en haut à droite du bloc) sert quand une même dépense va à <b>plusieurs endroits</b>. Une ligne s'affiche pour chaque budget et chaque réserve, avec un montant à taper. En dessous, une phrase fait le compte :</p><figure class="hshot"><div class="hsc"><div class="hxsum">Rangé : <b class="ok">40,00 €</b> sur 50,00 € · <span>10,00 € non rangés</span></div></div></figure><ul class="hlist"><li><b>« Rangé : 40 € sur 50 € »</b> : vous avez réparti 40 € des 50 € de la dépense.</li><li><b>« 10 € non rangés »</b> : le reste n'est ni dans un budget ni payé avec une réserve. C'est permis : ce n'est ni une erreur ni une obligation.</li><li>Si vous rangez <b>plus</b> que la dépense, la phrase l'indique en rouge et l'application refuse d'enregistrer.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Au supermarché, vous payez 50 € : 10 € de cadeaux de Noël, 25 € de courses, 15 € de pharmacie. Répartir → Noël <b>10</b>, Courses <b>25</b>, Pharmacie <b>15</b>. Chaque budget ne compte que sa part, et les 10 € de Noël seront « à reprendre du livret ».</div><div class="hbox htip"><b class="ht">Bon à savoir</b>« Un seul choix » (au même endroit que Répartir) ramène aux boutons.</div></div></details>
     <details class="hq"><summary><span class="hqi">🎨</span><span class="hqt">Les repères de couleur</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le <b>repère</b> est une couleur que vous pouvez donner à une dépense (fenêtre de la dépense → <b>Détails</b> → <b>Repère</b>, ou plus vite : <b>restez appuyé</b> sur la ligne → <b>Repère couleur</b>). Pour en colorer plusieurs d’un coup, voir « Choisir plusieurs lignes d’un coup ». La ligne a alors un <b>trait de couleur</b> à gauche. Le repère est indépendant des budgets : c'est à vous de décider ce que veut dire chaque couleur (ex. ardoise = voiture, indigo = sorties). Vous pouvez <b>changer les couleurs</b> et leur donner un <b>nom</b> pour vous en souvenir : voir « Changer les couleurs des repères ».</p><figure class="hshot"><div class="hsc"><div class="hxrep"><div class="hxrh"><b>Par repère</b><span><b>131,15 €</b> sur 184,73 € dépensés</span></div><div class="hxbar"><i style="flex:60;background:#4a45c4"></i><i style="flex:25;background:#f0586a"></i><i style="flex:16;background:#f4c04f"></i><i style="flex:6;background:#6c7280"></i><i style="flex:54;background:#e6e7ef"></i></div></div></div><figcaption>Au-dessus de la liste du mois</figcaption></figure><p>Dès qu'une dépense du mois a un repère, un bloc <b>« Par repère »</b> apparaît au-dessus de la liste :</p><ul class="hlist"><li>« <b>131,15 € sur 184,73 € dépensés</b> » : 131,15 € de dépenses ont une couleur, sur 184,73 € dépensés en tout ce mois-ci.</li><li>La <b>barre</b> est découpée selon la part de chaque couleur. Le gris clair à la fin, ce sont les dépenses sans repère.</li><li>Touchez le bloc pour le <b>déplier</b> : une ligne par couleur, de la plus grosse à la plus petite, avec le nombre de dépenses, le pourcentage du mois et le montant. Si vous avez donné un <b>nom</b> au repère (voir « Changer les couleurs des repères »), il s’affiche en gras au-dessus du nombre de dépenses ; un nom trop long est raccourci avec « … ».</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Seules les <b>dépenses</b> du mois affiché comptent : pas les rentrées, pas les lignes barrées, pas les virements avec le livret. Le bloc se cache pendant une recherche.</div></div></details>
     <details class="hq"><summary><span class="hqi">🖌</span><span class="hqt">Changer les couleurs des repères</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans <b>Réglages</b> → carte <b>« Couleurs des repères »</b>, vous voyez les 7 repères, chacun avec sa pastille.</p><ul class="hlist"><li><b>Changer une couleur</b> : touchez la pastille (avec son petit crayon). Le choix de couleur du téléphone s’ouvre : choisissez avec le doigt. Toutes les lignes qui ont ce repère prennent aussitôt la nouvelle couleur.</li><li><b>Donner un nom</b> (facultatif) : tapez-le à côté de la pastille, ex. « Santé », « Cadeaux ». Il s’affiche dans le bloc <b>« Par repère »</b> de l’accueil (au-dessus du nombre de dépenses) et dans les fichiers <b>Excel</b> exportés.</li><li><b>Revenir à la couleur d’origine</b> : sur une couleur changée, un petit bouton carré apparaît à droite, avec la <b>couleur d’origine</b> et une flèche ↺. Touchez-le.</li><li><b>Tout remettre d’origine</b> : le lien « Remettre toutes les couleurs d’origine » en bas de la carte (une confirmation est demandée ; les noms sont gardés).</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Les couleurs et les noms valent pour <b>tous vos comptes</b>, et sont gardés dans les sauvegardes. Seuls les repères se personnalisent : les budgets, les réserves et les fonds des comptes gardent les 7 couleurs de l’application (corail, ambre, menthe, bleu ciel, indigo, orchidée, ardoise).</div></div></details>
@@ -1495,7 +1510,7 @@
   const thSet = v => { try { localStorage.setItem(THKEY, JSON.stringify(v)); } catch(e){} };
   const flag = k => !!thGet()[k];
   const TH_FLAGS = [
-    ['swile', 'Dépenses Swile', 'Ajoute « Swile » aux moyens de paiement. Ces dépenses comptent dans les budgets et les repères, pas dans le solde bancaire ni dans le total du mois (indiqué à part). Un budget peut avoir une part Swile.'],
+    ['swile', 'Dépenses Swile', 'Ajoute « Swile » aux moyens de paiement. Ces dépenses comptent dans les budgets et les repères, pas dans le solde bancaire ni dans le total du mois. Un budget peut avoir une part Swile.'],
   ];
   const isSw = o => o.pay === 'swile';                 // payé avec la carte Swile : hors banque
   const PAYS_ALL = [['swile','Swile'],['cb','Carte'],['cheque','Chèque'],['virement','Virement'],['especes','Espèces'],['prelev','Prélèvement']];
@@ -1668,12 +1683,12 @@
   const sel = new Set();
 
   // deux petites lignes « Banque » / « Swile » pour un budget avec une part Swile
-  function splitLines(st, detail){
-    const line = (cls, ic, name, spent, bud, left) => {
+  function splitLines(st){
+    const part = (cls, ic, name, spent, bud, left) => {
       const pct = Math.min(100, bud ? Math.round(Math.max(0,spent)/bud*100) : 0), over = left < 0;
-      return `<div class="pl ${cls} ${over?'over':''}"><span class="k">${icon(ic,13,2.2)}${name}</span><span class="pb"><i style="width:${pct}%"></i></span><span class="r">${detail ? fmtS(spent)+' / '+fmtS(bud)+' · ' : ''}${over ? 'dépassé de <b>'+fmtS(-left)+'</b>' : 'reste <b>'+fmtS(left)+'</b>'}${detail ? '' : ' / '+fmtS(bud)}</span></div>`;
+      return `<div class="pp ${cls} ${over?'over':''}"><div class="ph"><span>${icon(ic,14,2.2)}${name}</span><em>${fmtS(spent)} / ${fmtS(bud)}</em></div><div class="pb"><i style="width:${pct}%"></i></div><div class="pr">${over ? icon('warn',12,2.6)+'Dépassé de <b>'+fmtS(-left)+'</b>' : 'Il reste <b>'+fmtS(left)+'</b>'}</div></div>`;
     };
-    return `<div class="splt">${line('pbk','bank','Banque',st.bankSpent,st.bankBud,st.bankLeft)}${line('psw','p_swile','Swile',st.sw,st.swBud,st.swLeft)}</div>`;
+    return `<div class="splt">${part('pbk','bank','Banque',st.bankSpent,st.bankBud,st.bankLeft)}${part('psw','p_swile','Swile',st.sw,st.swBud,st.swLeft)}</div>`;
   }
   function envCard(st, compact){
     const pct = Math.min(100, st.e.budget ? Math.round(st.spent/st.e.budget*100) : 0);
@@ -1682,7 +1697,7 @@
       <div class="em">${st.e.emoji}</div>
       <div class="body">
         <div class="row"><b>${esc(st.e.name)}</b><span>${fmtS(st.spent)} / ${fmtS(st.e.budget)}</span></div>
-        ${st.split ? (over ? `<div class="left over">${icon('warn',14,2.4)}Budget dépassé de ${fmtS(-st.left)}</div>` : '') + splitLines(st, false) : `
+        ${st.split ? (over ? `<div class="left over">${icon('warn',14,2.4)}Budget dépassé de ${fmtS(-st.left)}</div>` : '') + splitLines(st) : `
         <div class="bar"><i style="width:${pct}%"></i></div>
         <div class="left ${over?'over':''}">${over ? icon('warn',14,2.4)+'Budget dépassé de '+fmtS(-st.left) : 'Il reste '+fmtS(st.left)}</div>
         ${st.sw ? `<div class="swn">${icon('p_swile',13,2.2)}dont ${fmtS(st.sw)} payés avec Swile</div>` : ''}`}
@@ -1774,7 +1789,7 @@
     document.getElementById('homeEnvs').innerHTML = stats.length
       ? `<div class="sec-title"><h2>Mes budgets du mois</h2><button class="link" data-goto="v-budgets">Gérer</button></div><div class="envmini">${stats.map(st=>{
           const pct = Math.min(100, st.e.budget ? Math.round(st.spent/st.e.budget*100) : 0), over = st.left<0;
-          return `<div class="em-row ${over?'over':''}" style="${cvars(st.e)}" data-env="${st.e.id}"><span class="e">${st.e.emoji}</span><div class="em2"><div class="t"><span class="n">${esc(st.e.name)}</span><span class="v ${over?'over':''}">${fmtS(st.spent)}<em> / ${fmtS(st.e.budget)}</em></span></div>${st.split ? (over ? `<div class="rest over">${icon('warn',12,2.6)}Budget dépassé de ${fmtS(-st.left)}</div>` : '') + splitLines(st, false) : `<span class="b"><i style="width:${pct}%"></i></span><div class="rest ${over?'over':''}">${over ? icon('warn',12,2.6)+'Budget dépassé de '+fmtS(-st.left) : 'Il reste '+fmtS(st.left)}</div>`}</div></div>`;
+          return `<div class="em-row ${over?'over':''}" style="${cvars(st.e)}" data-env="${st.e.id}"><span class="e">${st.e.emoji}</span><div class="em2"><div class="t"><span class="n">${esc(st.e.name)}</span><span class="v ${over?'over':''}">${fmtS(st.spent)}<em> / ${fmtS(st.e.budget)}</em></span></div>${st.split ? (over ? `<div class="rest over">${icon('warn',12,2.6)}Budget dépassé de ${fmtS(-st.left)}</div>` : '') + splitLines(st) : `<span class="b"><i style="width:${pct}%"></i></span><div class="rest ${over?'over':''}">${over ? icon('warn',12,2.6)+'Budget dépassé de '+fmtS(-st.left) : 'Il reste '+fmtS(st.left)}</div>`}</div></div>`;
         }).join('')}</div>` : '';
 
     const [y,m] = viewMonth.split('-').map(Number);
@@ -1785,11 +1800,10 @@
     shownOps = ops.map(o=>o.id);
     if (freshId) setTimeout(()=>{ freshId = null; }, 0);
     if (selMode){ [...sel].forEach(id=>{ if (!shownOps.includes(id)) sel.delete(id); }); renderSel(); }
-    // total du mois : seulement ce qui passe par la banque ; le Swile est indiqué à part
-    const bops = cops.filter(o=>!isSw(o)), swOut = -cops.filter(o=>isSw(o) && o.amount<0).reduce((s,o)=>s+o.amount,0);
+    // total du mois : seulement ce qui passe par la banque
+    const bops = cops.filter(o=>!isSw(o));
     document.getElementById('mOut').textContent = '−'+fmt(-bops.filter(o=>o.amount<0).reduce((s,o)=>s+o.amount,0));
     document.getElementById('mIn').innerHTML = '<span class="plus">+</span>'+fmt(bops.filter(o=>o.amount>0).reduce((s,o)=>s+o.amount,0));
-    { const ms = document.getElementById('mSw'); ms.hidden = !swOut; ms.innerHTML = swOut ? icon('p_swile',13,2.2)+'+ '+fmt(swOut)+' payés avec Swile' : ''; }
     // recherche : nombre de résultats et autres mois où l'on trouve quelque chose
     { const el = document.getElementById('srInfo');
       if (!srQ) el.innerHTML = '';
@@ -1830,7 +1844,7 @@
       }
     }
     const t = today();
-    document.getElementById('ops').innerHTML = ops.length ? ops.map(o=>{
+    const rowHtml = o=>{
       const sk = o.envSplit ? Object.keys(o.envSplit).filter(k=>envOf(k)).sort((a,b)=>o.envSplit[b]-o.envSplit[a]) : [];
       const e = sk.length ? envOf(sk[0]) : (o.env && envOf(o.env));
       const stIcon = o.status==='ok' ? icon('check',16,3) : o.status==='off' ? icon('x',15,3) : '';
@@ -1839,12 +1853,24 @@
         <div class="opbody">
           <div class="r1" data-edit="${o.id}"><b>${esc(o.label)}</b>${isSw(o) ? `<span class="opamt swa">(${fmt(Math.abs(o.amount))})</span>` : `<span class="opamt ${o.amount<0?'neg':'pos'}">${o.amount<0?'−':'<span class="plus">+</span>'}${fmt(Math.abs(o.amount))}</span>`}</div>
           <div class="r2"><span class="meta" data-edit="${o.id}"><span class="dt">${dateFr(o.date)}</span>${o.note?`<span class="notei" title="${esc(o.note)}">${icon('chat',13,2.2)}</span>`:''}${e?`<span class="tag bud" style="${cvars(e)}"><i>${sk.length>1?sk.map(k=>envOf(k).emoji).join(''):e.emoji}</i><u>${sk.length>1?'Budgets':esc(e.name)}</u></span>`:''}${(o.res||o.fromRes)?(()=>{ const ks=Object.keys(o.res||o.fromRes).filter(k=>resOf(k)); if(!ks.length) return ''; const r1=resOf(ks[0]); return `<span class="tag resg"><i>${ks.length>1?ks.map(k=>resOf(k).emoji).join(''):r1.emoji}</i><u>${ks.length>1?'Réserves':esc(r1.name)}</u></span>`; })():''}</span>
-            ${isSw(o)?`<button class="paytag swtag" data-pay="${o.id}" aria-label="Moyen de paiement : Swile"><span>Swile</span></button>`:o.pay?`<button class="paytag" data-pay="${o.id}" aria-label="Moyen de paiement : ${payName(o.pay)}">${icon('p_'+o.pay,13,2)}<span>${payName(o.pay)}</span></button>`
+            ${isSw(o)?'':o.pay?`<button class="paytag" data-pay="${o.id}" aria-label="Moyen de paiement : ${payName(o.pay)}">${icon('p_'+o.pay,13,2)}<span>${payName(o.pay)}</span></button>`
                    :`<button class="paytag empty" data-pay="${o.id}" aria-label="Choisir le moyen de paiement">${icon('p_cb',13,2)}</button>`}</div>
         </div>
-      </div>`;}).join('')
+      </div>`;};
+    // les lignes Swile (hors banque) vont dans leur propre carte, sous la liste principale
+    const bankList = ops.filter(o=>!isSw(o)), swList = ops.filter(isSw);
+    document.getElementById('ops').innerHTML = bankList.length ? bankList.map(rowHtml).join('')
+      : swList.length ? `<div class="empty">Aucune ligne bancaire ce mois-ci.</div>`
       : srQ ? `<div class="empty"><div class="e">${icon('search',26)}</div>Rien trouvé ${new Date(y,m-1,1).toLocaleDateString('fr-FR',{month:'long'}).replace(/^/,'en ')}.</div>`
       : `<div class="empty"><div class="e">${icon('note',26)}</div>Rien ce mois-ci.<br>Appuyez sur <span class="plusk">${icon('plus',12,3.2)}</span> pour ajouter une ligne.</div>`;
+    { const sc = document.getElementById('swOps');
+      if (!swList.length){ sc.hidden = true; sc.innerHTML = ''; }
+      else {
+        const tot = -swList.reduce((s,o)=>s+o.amount,0);
+        sc.hidden = false;
+        sc.innerHTML = `<div class="swh"><span class="ic">${icon('p_swile',17,2.2)}</span><b>Payé avec Swile</b><small>${swList.length} dépense${swList.length>1?'s':''}</small><span class="t">${fmt(tot)}</span></div>
+          <div class="swsub">Hors banque : ne compte pas dans votre solde.</div><div class="swl-list">${swList.map(rowHtml).join('')}</div>`;
+      } }
 
     { const tot = resTotals(); const rc = toReclaim(); const all = A.reserves.reduce((s,r)=>s+tot[r.id],0) + rc;
       document.getElementById('resTotal').innerHTML = (A.reserves.length || rc) ? `<div class="restot"><span>Total sur le livret</span><b>${fmt(all)}</b>${(()=>{ const pm = A.reserves.reduce((t,r)=>t+(r.monthly||0),0); return pm ? `<small class="rprev">Prévu chaque mois<em>${fmt(pm)}</em></small>` : ''; })()}</div>`
@@ -2415,7 +2441,7 @@
   document.getElementById('addFix').onclick = ()=>openFix(null);
   document.getElementById('addEnv').onclick = ()=>openEnv(null);
   document.getElementById('addRes').onclick = ()=>openRes(null);
-  document.getElementById('ops').addEventListener('click', e=>{
+  document.getElementById('opsZone').addEventListener('click', e=>{
     if (lpFired){ lpFired = false; return; }   // le doigt vient de se relever après un appui long
     if (selMode){ const r = e.target.closest('.op[data-id]'); if (r){ const id = r.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id); render(); } return; }
     const s = e.target.closest('[data-st]');
@@ -2424,7 +2450,7 @@
     const ed = e.target.closest('[data-edit]'); if (ed) openOp(A.ops.find(x=>x.id===ed.dataset.edit));
   });
   /* ===== Appui long sur une ligne : petit menu ===== */
-  const opsEl = document.getElementById('ops'), lpm = document.getElementById('lpm'), lpMenu = document.getElementById('lpMenu');
+  const opsEl = document.getElementById('opsZone'), lpm = document.getElementById('lpm'), lpMenu = document.getElementById('lpMenu');
   let lpT = null, lpX = 0, lpY = 0, lpFired = false;
   const lpCancel = ()=>{ clearTimeout(lpT); lpT = null; };
   opsEl.addEventListener('contextmenu', e=>e.preventDefault());   // pas de menu du navigateur sur Android
