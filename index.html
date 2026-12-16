@@ -840,8 +840,8 @@
   .avb span{display:block;color:#8a6a2f;font-size:13px;font-weight:600;line-height:1.35}.avb em{font-style:normal;font-weight:800;color:var(--out)}
   .avb .avm{margin-top:6px}
   html.dark .avb{background:#3a2c12;border-color:#7a5a1c} html.dark .avb b{color:#ffd58a} html.dark .avb span{color:#e8c98e} html.dark .avb .i{color:#ffc04d}
-  .rfl{display:inline-flex;align-items:center;align-self:flex-start;margin-top:4px;background:#fdeaea;color:#c43c3c;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:800}
-  html.dark .rfl{background:#3a1b22;color:#ff9a9a}
+  .ressum.sumbad{animation:sumbad 1.5s ease}
+  @keyframes sumbad{0%,60%{background:rgba(229,72,77,.14);border-radius:8px}100%{background:transparent}}
   .sr .srn{flex:1;min-width:0;font-size:14.5px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sr .srn.muted{color:var(--muted);font-weight:600}
   .sx{flex:none;border:none;background:none;color:var(--muted);padding:4px;display:flex}
   .sadd{border:none;background:none;margin-left:25px;padding:2px 0;color:var(--violet);font-weight:800;font-size:13px}
@@ -1414,7 +1414,7 @@
     <div class="hgrp">Le livret et les réserves</div>
     <details class="hq"><summary><span class="hqi">🎄</span><span class="hqt">À quoi servent les réserves</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le livret contient de l'argent mis de côté pour plusieurs choses à la fois. Les <b>réserves</b> servent à savoir <b>combien est prévu pour quoi</b> : par exemple 100 € pour Noël, 300 € pour les impôts. Vous les trouvez dans l'onglet <b>Réserves</b>.</p><figure class="hshot"><div class="hsc"><div class="hxtot"><span>Total sur le livret</span><b>150,00 €</b><small>Prévu chaque mois<em>80,00 €</em></small></div><div class="hxres"><span>🎄</span><span><b>Noël</b><small>50 € / mois</small></span><em>100,00 €</em></div><div class="hxres"><span>✨</span><span><b>Sport</b><small>30 € / mois</small></span><em style="color:#6d5dfc">50,00 €</em></div></div></figure><ul class="hlist"><li><b>Total sur le livret</b> : l'addition de toutes les réserves. Il devrait correspondre à ce que la banque affiche pour le livret.</li><li><b>« 50 € / mois »</b> sous le nom : le montant que vous avez prévu de mettre <b>chaque mois</b> dans cette réserve (fenêtre de la réserve → « Chaque mois, je prévois »). C'est <b>un simple rappel</b> : rien n'est versé automatiquement.</li><li><b>Prévu chaque mois</b> : l'addition de ces rappels, c'est-à-dire le virement à faire chaque mois vers le livret.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Corriger une réserve</b> : touchez-la → « Corriger la réserve » → Ajouter ou Retirer un montant. Cela change la réserve <b>sans</b> ajouter de ligne sur le compte (pour rattraper un oubli, par exemple).<br><br>Chaque compte a ses propres réserves. Restez appuyée sur une réserve pour la déplacer dans la liste.</div></div></details>
     <details class="hq"><summary><span class="hqi">🏦</span><span class="hqt">Verser sur le livret ou en reprendre (lignes « Livret »)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Quand vous faites un <b>virement entre votre compte et votre livret</b>, notez-le avec le choix <b>Livret</b> en haut de la fenêtre d'ajout :</p><ul class="hlist"><li><b>Vers le livret</b> : l'argent quitte le compte (ligne en rouge) et va dans les réserves que vous choisissez.</li><li><b>Depuis le livret</b> : l'argent revient sur le compte (ligne en vert) et sort des réserves choisies.</li></ul><p>Ensuite, indiquez <b>dans quelles réserves</b> va l'argent (ou d'où il vient). La phrase en dessous vérifie le compte :</p><figure class="hshot"><div class="hsc"><div class="hxsum">Réparti : <b>0,00 €</b> sur 10,00 €</div><div class="hxsum">Réparti : <b class="ok">10,00 €</b> sur 10,00 €</div></div></figure><p>« <b>Réparti : 0 € sur 10 €</b> » veut dire que, sur un virement de 10 €, vous n'avez encore rien réparti. Il faut répartir <b>exactement</b> le montant du virement : la phrase passe au <b style="color:#13946f">vert</b> quand c'est juste. Sinon, l'application refuse d'enregistrer.</p><div class="hbox hex"><b class="ht">Exemple</b>Vous virez 80 € sur le livret : 50 € pour Noël et 30 € pour le sport. + → Livret → Vers le livret → Noël <b>50</b>, Sport <b>30</b>. Le montant du virement se remplit tout seul (80 €).</div><div class="hbox htip"><b class="ht">Bon à savoir</b>On ne peut pas reprendre plus que ce que contient une réserve : l'application le signale.</div></div></details>
-    <details class="hq"><summary><span class="hqi">💳</span><span class="hqt">Payer un achat avec une réserve, et l’argent « à reprendre »</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Parfois, vous payez à la carte depuis votre compte quelque chose qui était prévu dans une réserve (ex. les cadeaux de Noël). L'argent est encore sur le livret : il faudra le faire revenir.</p><ol class="hsteps"><li>Notez la dépense normalement, et dans <b>« Ranger dans »</b>, partie <b>PAYÉ AVEC UNE RÉSERVE</b>, touchez la réserve (ex. Noël).</li><li>Un petit encadré violet le rappelle : « Cet argent sera à reprendre du livret ».</li></ol><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>La réserve <b>baisse tout de suite</b>. Le montant s'ajoute à <b>« À reprendre du livret »</b> : un encadré dans l'onglet Réserves et un rappel sur l'accueil, sous la carte violette.</div><figure class="hshot"><div class="hsc"><div class="hxrec"><div><b>À reprendre du livret</b><em>110,00 €</em></div><small>Achats payés avec vos réserves. Faites un virement du livret vers votre compte, puis appuyez sur le bouton.</small><span class="hxbtn">J’ai fait le virement</span></div></div></figure><p>Quand vous avez fait le virement du livret vers le compte (sur l'appli de la banque), touchez <b>« J’ai fait le virement »</b>. Le montant est déjà rempli. Une seule ligne <b>« Retour du livret »</b> s'ajoute sur le compte, et le compteur revient à zéro.</p><div class="hbox hex"><b class="ht">Exemple</b>Vous achetez 50 € de cadeaux puis 60 € de sapin et décorations, payés avec la réserve Noël. Noël baisse de 110 €, et « À reprendre du livret » affiche 110 €. Vous faites <b>un seul virement</b> de 110 € du livret vers le compte, puis « J’ai fait le virement ».</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Si vous n'avez viré qu'une partie, corrigez le montant dans la fenêtre : le reste restera « à reprendre ».<br><br>Le « Total sur le livret » compte aussi cet argent pas encore repris : il est toujours sur le livret.</div><p><b>Payer plus que ce que contient la réserve.</b> Si l’achat dépasse la réserve (par exemple 400 € avec une réserve Vacances de 250 €), l’application ne bloque pas : un <b>encadré orange</b> prévient que la réserve passera en négatif (ici −150 €), et le bouton devient <b>« Oui, enregistrer »</b>. Touchez-le une deuxième fois pour confirmer.</p><ul class="hlist"><li>Dans l’onglet Réserves, la réserve s’affiche <b>en rouge</b>, avec une pastille <b>« À renflouer »</b>.</li><li>Les prochains versements sur cette réserve la remettent à flot tout seuls : la pastille disparaît quand elle revient à zéro ou plus.</li></ul><div class="hbox htip"><b class="ht">À savoir</b>L’argent qui manque est en fait <b>avancé par vos autres réserves</b> sur le livret (dans l’exemple, 150 € pris sur l’argent de Noël). Les autres réserves gardent leur montant affiché : tout redevient juste une fois la réserve renflouée. Si le livret ne contient pas assez en tout, la différence vient de votre compte.</div></div></details>
+    <details class="hq"><summary><span class="hqi">💳</span><span class="hqt">Payer un achat avec une réserve, et l’argent « à reprendre »</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Parfois, vous payez à la carte depuis votre compte quelque chose qui était prévu dans une réserve (ex. les cadeaux de Noël). L'argent est encore sur le livret : il faudra le faire revenir.</p><ol class="hsteps"><li>Notez la dépense normalement, et dans <b>« Ranger dans »</b>, partie <b>PAYÉ AVEC UNE RÉSERVE</b>, touchez la réserve (ex. Noël).</li><li>Un petit encadré violet le rappelle : « Cet argent sera à reprendre du livret ».</li></ol><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>La réserve <b>baisse tout de suite</b>. Le montant s'ajoute à <b>« À reprendre du livret »</b> : un encadré dans l'onglet Réserves et un rappel sur l'accueil, sous la carte violette.</div><figure class="hshot"><div class="hsc"><div class="hxrec"><div><b>À reprendre du livret</b><em>110,00 €</em></div><small>Achats payés avec vos réserves. Faites un virement du livret vers votre compte, puis appuyez sur le bouton.</small><span class="hxbtn">J’ai fait le virement</span></div></div></figure><p>Quand vous avez fait le virement du livret vers le compte (sur l'appli de la banque), touchez <b>« J’ai fait le virement »</b>. Le montant est déjà rempli. Une seule ligne <b>« Retour du livret »</b> s'ajoute sur le compte, et le compteur revient à zéro.</p><div class="hbox hex"><b class="ht">Exemple</b>Vous achetez 50 € de cadeaux puis 60 € de sapin et décorations, payés avec la réserve Noël. Noël baisse de 110 €, et « À reprendre du livret » affiche 110 €. Vous faites <b>un seul virement</b> de 110 € du livret vers le compte, puis « J’ai fait le virement ».</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Si vous n'avez viré qu'une partie, corrigez le montant dans la fenêtre : le reste restera « à reprendre ».<br><br>Le « Total sur le livret » compte aussi cet argent pas encore repris : il est toujours sur le livret.</div><p><b>Payer plus que ce que contient la réserve.</b> Si l’achat dépasse la réserve (par exemple 400 € avec une réserve Vacances de 250 €), l’application ne bloque pas : un <b>encadré orange</b> prévient que la réserve passera en négatif (ici −150 €), et le bouton devient <b>« Oui, enregistrer »</b>. Touchez-le une deuxième fois pour confirmer.</p><ul class="hlist"><li>Dans l’onglet Réserves, son montant s’affiche <b>en rouge</b>, avec un moins devant (ici −150 €).</li><li>Les prochains versements sur cette réserve la remettent à flot tout seuls : elle redevient normale quand elle revient à zéro ou plus.</li></ul><div class="hbox htip"><b class="ht">À savoir</b>L’argent qui manque est en fait <b>avancé par vos autres réserves</b> sur le livret (dans l’exemple, 150 € pris sur l’argent de Noël). Les autres réserves gardent leur montant affiché : tout redevient juste une fois la réserve renflouée. Si le livret ne contient pas assez en tout, la différence vient de votre compte.</div></div></details>
     <div class="hgrp">Les outils pratiques</div>
     <details class="hq"><summary><span class="hqi">🔍</span><span class="hqt">Chercher une dépense</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Sur l'accueil, touchez la <b>loupe</b> (à droite, au-dessus de la liste).</li><li>Tapez un mot. La liste du mois ne garde que les lignes qui le contiennent, au fur et à mesure.</li><li>Pour fermer la recherche et retrouver toute la liste, touchez la <b>croix</b>.</li></ol><figure class="hshot"><div class="hsc"><div class="hxsr">🔍 <b>coiff</b><span>✕</span></div><div class="hxsri"><b>1 résultat</b> en décembre · 6 au total sur 6 mois</div><div class="hxsrn"><span>‹ nov. (1)</span><span></span></div></div></figure><ul class="hlist"><li>La recherche regarde le <b>nom</b> de la ligne et son <b>commentaire</b>.</li><li>Elle trouve un <b>morceau de mot</b> : « coiff » trouve « Coiffeur », et « ur » trouve « Courses », « Fleuriste »… Plus vous tapez de lettres, plus c'est précis.</li><li>Les <b>majuscules et les accents</b> ne comptent pas : « ecole » trouve « École ».</li><li>Sous la recherche : le nombre de résultats <b>dans le mois affiché</b>, et le total sur tous les mois.</li><li>Le bouton <b>‹ nov. (1)</b> emmène directement au mois <b>précédent</b> qui a un résultat, et <b>oct. (2) ›</b> au suivant. Les mois sans résultat sont sautés. Les flèches du mois marchent aussi : la recherche reste active.</li><li>Pendant une recherche, les totaux rouge et vert sous le mois ne comptent <b>que les résultats</b> : pratique pour savoir combien vous avez dépensé chez le coiffeur ce mois-ci.</li></ul></div></details>
     <details class="hq"><summary><span class="hqi">🌙</span><span class="hqt">Mode sombre (soleil / lune)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>En haut à droite de l’accueil, à côté de « Mes comptes », le petit bouton <b>lune</b> passe l’application en <b>mode sombre</b> (fond foncé, plus doux le soir). En mode sombre, il devient un <b>soleil</b> : touchez-le pour revenir en clair.</p><ul class="hlist"><li>Au départ, l’application suit le réglage de votre téléphone : s’il est en mode sombre, elle l’est aussi.</li><li>Dès que vous touchez le bouton, votre choix est gardé, même après avoir fermé l’application.</li><li>Le fond est le même pour tous les comptes ; chaque compte se reconnaît à un léger <b>halo de sa couleur</b> en haut de l’écran (et au petit point à côté de son nom).</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Le mode n’est pas enregistré dans les sauvegardes : sur un nouveau téléphone, l’application repart sur le réglage du téléphone.</div></div></details>
@@ -1790,13 +1790,13 @@
   const cvars = e => e ? `--c:${e.color};--c-soft:${e.soft}` : '';
   function toast(){ /* plus aucune notification dans l'application */ }
   // message d'erreur affiché juste sous le champ concerné, curseur remis dedans
-  function fieldErr(sel, msg){
-    const el = document.querySelector(sel); if (!el) return;
+  function fieldErr(sel, msg, after){
+    const el = typeof sel==='string' ? document.querySelector(sel) : sel; if (!el) return;
     document.querySelectorAll('.ferr').forEach(x=>x.remove());
     document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
     const e0 = document.getElementById('err'); if (e0) e0.textContent = '';
     const wrap = el.closest('.money-wrap.signed') || el;
-    const anchor = el.closest('.money-wrap') || el;
+    const anchor = after || el.closest('.money-wrap') || el;
     wrap.classList.add('bad');
     const m = document.createElement('div'); m.className = 'ferr'; m.setAttribute('role','alert'); m.textContent = msg;
     anchor.insertAdjacentElement('afterend', m);
@@ -2108,7 +2108,7 @@
       document.getElementById('resTotal').innerHTML = (A.reserves.length || rc) ? `<div class="restot"><span>Total sur le livret</span><b>${fmt(all)}</b>${(()=>{ const pm = A.reserves.reduce((t,r)=>t+(r.monthly||0),0); return pm ? `<small class="rprev">Prévu chaque mois<em>${fmt(pm)}</em></small>` : ''; })()}</div>`
         + (rc>0 ? `<div class="reclaim"><div class="rtxt"><span>À reprendre du livret</span><b>${fmt(rc)}</b><small>Achats payés avec vos réserves. Faites un virement du livret vers votre compte, puis appuyez sur le bouton.</small></div><button class="btn-main" id="reclaimBtn">J’ai fait le virement</button></div>` : '') : '';
       document.getElementById('resList').innerHTML = A.reserves.length ? A.reserves.map(r=>`<div class="env res" style="${cvars(r)}" data-res="${r.id}">
-          <div class="em">${r.emoji}</div><div class="body"><b>${esc(r.name)}</b>${r.monthly?`<small class="rmon">${fmtS(r.monthly)} / mois</small>`:''}${tot[r.id]<0?`<span class="rfl">À renflouer · ${fmtS(-tot[r.id])}</span>`:''}</div><div class="ramt ${tot[r.id]<0?'neg':''}">${fmt(tot[r.id])}</div></div>`).join('')
+          <div class="em">${r.emoji}</div><div class="body"><b>${esc(r.name)}</b>${r.monthly?`<small class="rmon">${fmtS(r.monthly)} / mois</small>`:''}</div><div class="ramt ${tot[r.id]<0?'neg':''}">${fmt(tot[r.id])}</div></div>`).join('')
         : `<div class="list"><div class="empty"><div class="e">${icon('coins',26)}</div>Aucune réserve pour l'instant.</div></div>`; }
     { const mt = new Date().toLocaleDateString('fr-FR',{month:'long', year:'numeric'}); document.getElementById('envMonth').textContent = '📅 ' + mt.charAt(0).toUpperCase() + mt.slice(1); }
     document.getElementById('envHint').style.display = A.envs.length>1 ? '' : 'none';
@@ -2301,6 +2301,12 @@
       ${isNew?'':`<button class="btn-del" id="del">Supprimer définitivement</button>
       <div class="confirm" id="conf">Supprimer cette ligne pour toujours ?<div class="row2"><button class="btn-cancel" id="no">Non</button><button class="yes" id="yes">Oui, supprimer</button></div></div>`}`);
 
+    // première case mal tapée d'un groupe (ou null)
+    const badIn = cls => [...sheet.querySelectorAll('.'+cls)].find(i=>i.value.trim() && parseMoney(i.value.trim())===null);
+    // erreur sous une ligne de réserve / de rangement
+    const rowErr = (inp, msg) => fieldErr(inp, msg, inp.closest('.resrow, .urow') || inp);
+    // amène à l'écran le total « Rangé / Réparti » déjà affiché en rouge
+    const showSum = id => { const el = $('#'+id); if (!el) return; el.classList.add('sumbad'); el.scrollIntoView({block:'center', behavior:'smooth'}); setTimeout(()=>el.classList.remove('sumbad'), 1600); };
     const vals = cls => { const m = {}; let bad = false; sheet.querySelectorAll('.'+cls).forEach(i=>{ const raw=i.value.trim(); if (!raw) return; const c=parseMoney(raw); if (c===null) bad=true; else if (c>0) m[i.dataset.k]=c; }); return bad ? null : m; };
     let amtTyped = !!op;
     const refresh = () => {
@@ -2313,6 +2319,7 @@
       $('#detF').style.display = kind==='liv' ? 'none' : '';
       const v = parseMoney($('#iAmt').value)||0;
       if (kind==='liv' && $('#livSum')){
+        sheet.querySelectorAll('#livSum + .ferr').forEach(x=>x.remove());
         const m = vals('lin')||{}, t = sumVals(m);
         if (!amtTyped) { $('#iAmt').value = t ? toInput(t) : ''; }
         const vv = parseMoney($('#iAmt').value)||0;
@@ -2468,11 +2475,11 @@
       const note = $('#iNote').value.trim() || null;
       let data;
       if (kind==='liv'){
-        if (!A.reserves.length) return err('Créez d’abord une réserve dans l’onglet Réserves');
-        const res = vals('lin'); if (!res) return err('Un montant de réserve n’est pas valide');
+        if (!A.reserves.length) return fieldErr('#livDir','Créez d’abord une réserve dans l’onglet Réserves.');
+        const res = vals('lin'); if (!res) return rowErr(badIn('lin'), 'Ce montant n’est pas valide, par exemple 50');
         const t = sumVals(res);
-        if (t !== v) return err('Répartissez exactement '+fmt(v)+' entre vos réserves (actuellement '+fmt(t)+')');
-        if (dir==='from'){ const over = Object.keys(res).find(k=>res[k] > (totals[k]||0)); if (over) return err('La réserve « '+resOf(over).name+' » ne contient que '+fmt(totals[over]||0)); }
+        if (t !== v){ const ls = $('#livSum'); return fieldErr(sheet.querySelector('.lin'), t < v ? 'Il manque '+fmt(v-t)+' à répartir entre vos réserves.' : 'Vous avez réparti '+fmt(t-v)+' de trop entre vos réserves.', ls); }
+        if (dir==='from'){ const over = Object.keys(res).find(k=>res[k] > (totals[k]||0)); if (over) return rowErr(sheet.querySelector('.lin[data-k="'+over+'"]'), 'La réserve « '+resOf(over).name+' » ne contient que '+fmt(totals[over]||0)+'.'); }
         data = { label: $('#iLab').value.trim() || (dir==='to'?'Vers le livret':'Depuis le livret'), amount: dir==='to' ? -v : v, date, status, env:null, envSplit:null, fromRes:null, pay:'virement', mark:null, res, note, cat:null };
       } else if (kind==='in'){
         data = { label: $('#iLab').value.trim() || 'Rentrée', amount: v, date, status, env:null, envSplit:null, fromRes:null, res:null, pay: pay||null, mark: mark||null, note, cat:null };
@@ -2483,8 +2490,8 @@
           if (pick.startsWith('e:')) env = pick.slice(2);
           if (pick.startsWith('r:')){ const k = pick.slice(2); fromRes = { [k]: v }; if (overWarn(fromRes)) return; }
         } else {
-          const m = vals('rin'); if (!m) return err('Un montant n’est pas valide');
-          const t = sumVals(m); if (t > v) return err('Vous avez rangé '+fmt(t)+', c’est plus que la dépense ('+fmt(v)+')');
+          const m = vals('rin'); if (!m) return rowErr(badIn('rin'), 'Ce montant n’est pas valide, par exemple 12,50');
+          const t = sumVals(m); if (t > v) return showSum('rangSum');
           Object.entries(m).forEach(([k,c])=>{ const [ty,id] = k.split(':'); if (ty==='e' && envOf(id)) (envSplit=envSplit||{})[id]=c; if (ty==='r' && resOf(id)) (fromRes=fromRes||{})[id]=c; });
           if (fromRes && overWarn(fromRes)) return;
         }
@@ -3626,10 +3633,10 @@
     $('#ok').onclick = async ()=>{
       const v = $('#iKeyA').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
       if (!v) return fieldErr('#iKeyA','Tapez le code administrateur.');
-      if (!f.w || !f.w.admin) return $('#err').textContent = 'Cette sauvegarde ne peut pas s’ouvrir.';
+      if (!f.w || !f.w.admin) return fieldErr('#iKeyA','Cette sauvegarde ne peut pas s’ouvrir.');
       $('#ok').disabled = true; $('#err').textContent = 'Vérification…';
       try { const out = await decryptBackup(f, 'admin', v); confirmRestore(out.D, true); }
-      catch(e){ $('#err').textContent = 'Ce n’est pas le bon code administrateur.'; $('#ok').disabled = false; }
+      catch(e){ $('#err').textContent = ''; fieldErr('#iKeyA','Ce n’est pas le bon code administrateur.'); $('#ok').disabled = false; }
     };
   }
   document.getElementById('fileIn').onchange = async e=>{
@@ -3816,7 +3823,7 @@
       <div class="err" id="err"></div>
       <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Continuer</button></div>`);
     $('#cancel').onclick = close; setTimeout(()=>{ const i=$('#iCur'); if(i) i.focus(); },150);
-    $('#ok').onclick = async ()=>{ const L = lockGet(); if (L && await hashOf(L.salt, $('#iCur').value) === L.code){ close(); then(); } else $('#err').textContent = 'Ce n’est pas le bon code.'; };
+    $('#ok').onclick = async ()=>{ const L = lockGet(); if (L && await hashOf(L.salt, $('#iCur').value) === L.code){ close(); then(); } else fieldErr('#iCur','Ce n’est pas le bon code.'); };
   }
   // what : undefined (activation : code + phrase), 'code' ou 'phrase'
   function openLockSetup(what, forced){
