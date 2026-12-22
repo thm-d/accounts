@@ -850,6 +850,10 @@
   .sug small{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
   .sug:active{background:var(--soft)}
   .clrw{position:relative}
+  .view.swl{animation:swl .24s ease} .view.swr{animation:swr .24s ease}
+  @keyframes swl{from{transform:translateX(36px);opacity:.35}to{transform:none;opacity:1}}
+  @keyframes swr{from{transform:translateX(-36px);opacity:.35}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion: reduce){ .view.swl,.view.swr{animation:none} }
   .money-wrap.mclr::after{display:none}
   .money-wrap.mclr input.money{padding-left:52px;padding-right:52px}
   .money-wrap .meu{position:absolute;top:50%;transform:translateY(-50%);font-weight:800;color:var(--ink);pointer-events:none;font-size:inherit}
@@ -857,7 +861,7 @@
   .money-wrap.mclr .clrb{right:10px;width:32px;height:32px}
   .xclose{flex:none;width:40px;height:40px;border-radius:12px;border:none;padding:0;background:var(--soft);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
   .xclose:active{filter:brightness(.92)}
-  .pp.pbk .ph span svg{transform:translateY(-1.75px)} .pp.psw .ph span svg{transform:translateY(-.9px)}.clrw input{padding-right:46px!important;text-overflow:ellipsis}
+  .pp.pbk .ph span svg{transform:translateY(-1.25px)}.clrw input{padding-right:46px!important;text-overflow:ellipsis}
   .clrb{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:none;padding:0;background:var(--soft);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
   .clrb[hidden]{display:none}.clrb:active{filter:brightness(.92)}
   .sr .srn{flex:1;min-width:0;font-size:14.5px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sr .srn.muted{color:var(--muted);font-weight:600}
@@ -893,7 +897,7 @@
   #homeEnvs:has(+ #markSum:empty) .bcard{margin-bottom:16px}
   .bcard .envmini{background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--line);padding:2px 14px 6px;margin:0}
   .pca{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border:none;border-top:1px solid var(--line);background:none;color:var(--violet);font-weight:800;font-size:14.5px;line-height:1}
-  .pca svg{display:block;transform:translateY(-1.75px)} #anBtn svg{transform:translateY(-2.1px)}   /* centre de l'icône = milieu des majuscules (mesuré) */
+  .pca svg{display:block} #anBtn svg{transform:translateY(-.4px)}   /* centre de l'icône = milieu des majuscules (mesuré avec Plus Jakarta Sans) */
   /* page d'analyse */
   .anv{position:fixed;inset:0;z-index:70;background:var(--bg,#f4f4fa);overflow:auto;-webkit-overflow-scrolling:touch}
   html.dark .anv{background:#111219}
@@ -1451,6 +1455,7 @@
     <div class="hgrp">Les outils pratiques</div>
     <details class="hq"><summary><span class="hqi">🔍</span><span class="hqt">Chercher une dépense</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Sur l'accueil, touchez la <b>loupe</b> (à droite, au-dessus de la liste).</li><li>Tapez un mot. La liste du mois ne garde que les lignes qui le contiennent, au fur et à mesure.</li><li>Pour fermer la recherche et retrouver toute la liste, touchez la <b>croix</b>.</li></ol><figure class="hshot"><div class="hsc"><div class="hxsr">🔍 <b>coiff</b><span>✕</span></div><div class="hxsri"><b>1 résultat</b> en décembre · 6 au total sur 6 mois</div><div class="hxsrn"><span>‹ nov. (1)</span><span></span></div></div></figure><ul class="hlist"><li>La recherche regarde le <b>nom</b> de la ligne et son <b>commentaire</b>.</li><li>Elle trouve un <b>morceau de mot</b> : « coiff » trouve « Coiffeur », et « ur » trouve « Courses », « Fleuriste »… Plus vous tapez de lettres, plus c'est précis.</li><li>Les <b>majuscules et les accents</b> ne comptent pas : « ecole » trouve « École ».</li><li>Sous la recherche : le nombre de résultats <b>dans le mois affiché</b>, et le total sur tous les mois.</li><li>Le bouton <b>‹ nov. (1)</b> emmène directement au mois <b>précédent</b> qui a un résultat, et <b>oct. (2) ›</b> au suivant. Les mois sans résultat sont sautés. Les flèches du mois marchent aussi : la recherche reste active.</li><li>Pendant une recherche, les totaux rouge et vert sous le mois ne comptent <b>que les résultats</b> : pratique pour savoir combien vous avez dépensé chez le coiffeur ce mois-ci.</li></ul></div></details>
     <details class="hq"><summary><span class="hqi">🌙</span><span class="hqt">Mode sombre (soleil / lune)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>En haut à droite de l’accueil, à côté de « Mes comptes », le petit bouton <b>lune</b> passe l’application en <b>mode sombre</b> (fond foncé, plus doux le soir). En mode sombre, il devient un <b>soleil</b> : touchez-le pour revenir en clair.</p><ul class="hlist"><li>Au départ, l’application suit le réglage de votre téléphone : s’il est en mode sombre, elle l’est aussi.</li><li>Dès que vous touchez le bouton, votre choix est gardé, même après avoir fermé l’application.</li><li>Le fond est le même pour tous les comptes ; chaque compte se reconnaît à un léger <b>halo de sa couleur</b> en haut de l’écran (et au petit point à côté de son nom).</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Le mode n’est pas enregistré dans les sauvegardes : sur un nouveau téléphone, l’application repart sur le réglage du téléphone.</div></div></details>
+    <details class="hq"><summary><span class="hqi">👉</span><span class="hqt">Changer d’onglet en glissant le doigt</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>En plus des boutons en bas de l’écran, vous pouvez passer d’un onglet à l’autre en <b>faisant glisser le doigt</b> sur le côté : vers la <b>gauche</b> pour l’onglet suivant (Accueil → Budgets → Réserves → Fixes → Réglages), vers la <b>droite</b> pour revenir.</p><ul class="hlist"><li>Commencez le geste <b>un peu à l’intérieur de l’écran</b>, pas tout au bord : au bord, c’est le téléphone qui réagit (retour en arrière).</li><li>Le geste doit être bien <b>horizontal</b> : en faisant défiler la liste de haut en bas, l’onglet ne change pas.</li><li>Il ne marche pas quand une fenêtre est ouverte (ajout, calculette…), sur l’analyse, ni pendant « Choisir plusieurs lignes ».</li></ul></div></details>
     <details class="hq"><summary><span class="hqi">👆</span><span class="hqt">Le petit menu d’une ligne (rester appuyé)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p><b>Restez appuyé</b> une demi-seconde sur une ligne de la liste : le reste de l’écran s’assombrit et un petit menu s’ouvre.</p><figure class="hshot"><div class="hsc"><div class="hxlpm"><span>✏️ Modifier</span><span>📄 Dupliquer</span><span>📄 Dupliquer à aujourd’hui</span><span>☑️ Sélectionner plusieurs</span><span class="r">🗑 Supprimer</span></div></div></figure><ul class="hlist"><li><b>Modifier</b> : ouvre la fenêtre de la ligne, comme quand on la touche.</li><li><b>Dupliquer</b> : ajoute tout de suite une copie identique de la ligne (même montant, même date, même rond, même catégorie…). Elle apparaît dans la liste, un court instant surlignée.</li><li><b>Dupliquer à aujourd’hui</b> : même chose, mais la copie est datée d’aujourd’hui, avec un rond vide (pas encore passée à la banque). Pour changer le libellé, touchez la <b>petite croix</b> à droite du champ « C’est quoi ? » : il se vide d’un coup et vous pouvez écrire le nouveau. Pratique pour un achat qui revient souvent (boulangerie, pharmacie…).</li><li>Pour changer quelque chose sur la copie, touchez-la ensuite comme d’habitude.</li><li><b>Sélectionner plusieurs</b> : voir « Choisir plusieurs lignes d’un coup ».</li><li><b>Supprimer</b> : l’application demande confirmation avant d’effacer.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Touchez à côté du menu pour le fermer sans rien faire. Si vous bougez le doigt pendant l’appui (pour faire défiler), le menu ne s’ouvre pas. Toucher simplement une ligne ouvre toujours sa fenêtre, comme avant.</div></div></details>
     <details class="hq"><summary><span class="hqi">☑️</span><span class="hqt">Choisir plusieurs lignes d’un coup</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Restez appuyé sur une ligne, puis touchez <b>Sélectionner plusieurs</b>. Cette ligne est déjà cochée.</li><li>Touchez les autres lignes pour les <b>cocher</b> ou les décocher. Une case violette apparaît à gauche de chaque ligne, et le reste de l’écran s’efface pour qu’on la repère. Les lignes cochées s’éclairent ; leurs petits ronds restent visibles, pour voir tout de suite l’effet de « Passées ».</li><li>En bas, un bloc violet montre le <b>nombre de lignes et leur total</b>, et deux boutons.</li></ol><figure class="hshot"><div class="hsc"><div class="hxsel"><b>3 lignes · −87,60 €</b><u>Tout cocher</u><div><span>✓ Passées</span><span class="r">🗑 Supprimer</span></div></div></div></figure><ul class="hlist"><li><b>Passées</b> : met la coche verte (vue sur la banque) sur toutes les lignes choisies. Si elles l’ont déjà toutes, le bouton devient <b>Pas passées</b> et enlève la coche.</li><li><b>Supprimer</b> : efface les lignes choisies, après confirmation.</li><li><b>Tout cocher</b> : coche toutes les lignes du mois affiché (ou seulement les résultats, pendant une recherche). Il devient ensuite « Tout décocher ».</li><li>La <b>croix</b> en haut à droite du bloc ferme la sélection.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Vous voulez savoir combien ont coûté vos trois passages à la pharmacie : cochez-les, le total s’affiche dans le bloc violet, puis touchez la croix. Rien n’a été modifié.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Pendant la sélection, les onglets du bas sont cachés et toucher une ligne la coche au lieu de l’ouvrir. Après « Passées », les lignes restent cochées : vous pouvez enchaîner.</div></div></details>
     <details class="hq"><summary><span class="hqi">🧮</span><span class="hqt">La calculette</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Pour un petit calcul sans quitter l’application : sur l’accueil, touchez la <b>calculette</b>, à gauche de la loupe, au-dessus de la liste.</p><ul class="hlist"><li>Tapez votre calcul avec <b>+ − × ÷</b>. Le résultat s’affiche en grand au fur et à mesure ; <b>=</b> le garde pour continuer à calculer avec.</li><li><b>C</b> efface tout, la touche <b>⌫</b> efface le dernier chiffre.</li><li>Le <b>%</b> marche comme sur une calculette de poche : <b>50 + 10 %</b> donne 55, <b>50 − 20 %</b> donne 40, <b>50 × 10 %</b> donne 5.</li><li>Les multiplications et divisions passent avant les additions : <b>2 + 3 × 4</b> donne 14.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>3 baguettes à 1,20 € et un croissant à 1,10 € : tapez <b>3 × 1,2 + 1,1</b> → <b>4,7</b>.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>La calculette ne note rien dans vos comptes. Pour revenir à la liste, touchez la <b>petite croix</b> en haut à droite (ou à côté de la calculette).</div></div></details>
@@ -3119,7 +3124,7 @@
   document.getElementById('calcOpen').onclick = ()=>{
     let exp = '';
     const keys = [['C','cl'],['⌫','cl'],['%','op2'],['÷','op2'],['7'],['8'],['9'],['×','op2'],['4'],['5'],['6'],['-','op2'],['1'],['2'],['3'],['+','op2'],['0','zero'],[','],['=','eq']];
-    show(`<div class="shead"><h3>Calculette</h3><button class="xclose" id="calcX" aria-label="Fermer la calculette">${icon('x',18,2.6)}</button></div>
+    show(`<div class="shead"><h3>Calculette</h3><button class="trash" id="calcX" aria-label="Fermer la calculette">${icon('x',18,2.6)}</button></div>
       <div class="calcu"><div class="cdisp"><div class="cexp" id="cExp"></div><div class="cres" id="cRes">0</div></div>
       <div class="ckeys">${keys.map(([k,c])=>`<button data-k="${k}" class="${c||''}">${k==='-'?'−':k}</button>`).join('')}</div></div>`);
     const paint = ()=>{ $('#cExp').textContent = exp.replace(/-/g,'−'); const v = calcEval(exp); $('#cRes').textContent = exp ? (v===null ? '…' : calcFmt(v)) : '0'; };
@@ -3317,6 +3322,50 @@
     window.scrollTo({top:0});
   }
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>goto(b.dataset.v));
+
+  /* ----- Glisser vers la gauche / la droite pour changer d'onglet -----
+     Règles : geste nettement horizontal et assez long, pas depuis les bords (gestes du téléphone),
+     pas sur un élément qui défile déjà sur le côté, pas quand une fenêtre, l'analyse, la sélection ou le code sont ouverts. */
+  (()=>{
+    const TABS = ['v-home','v-budgets','v-reserves','v-fixes','v-settings'], EDGE = 24, MIN = 70;
+    let g = null;
+    const curView = () => { const v = document.querySelector('.view.on'); return v ? v.id : ''; };
+    const blocked = t => document.getElementById('modal').classList.contains('open') || document.body.classList.contains('anopen') || selMode
+      || !document.getElementById('lpm').hidden || document.documentElement.classList.contains('locked')
+      || !!t.closest('input, textarea, select, .sheet, nav, .iprow, .chips')
+      || (()=>{ for (let e = t; e && e !== document.body; e = e.parentElement){ const o = getComputedStyle(e).overflowX; if ((o==='auto' || o==='scroll') && e.scrollWidth > e.clientWidth + 2) return true; } return false; })();
+    document.addEventListener('touchstart', e=>{
+      g = null; if (e.touches.length !== 1) return;
+      const t = e.touches[0], i = TABS.indexOf(curView());
+      if (i < 0 || t.clientX < EDGE || t.clientX > innerWidth - EDGE || blocked(e.target)) return;
+      g = { x:t.clientX, y:t.clientY, t:Date.now(), i, dir:0, view:document.getElementById(TABS[i]) };
+    }, { passive:true });
+    document.addEventListener('touchmove', e=>{
+      if (!g) return; const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if (!g.dir){
+        if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) { g = null; return; }       // défilement vertical : on laisse faire
+        if (Math.abs(dx) > 14 && Math.abs(dx) > 2*Math.abs(dy)) g.dir = 1; else return;
+      }
+      const edge = (dx > 0 && g.i === 0) || (dx < 0 && g.i === TABS.length-1);         // premier / dernier onglet : léger rebond
+      g.view.style.transition = 'none'; g.view.style.transform = `translateX(${dx * (edge ? .12 : .35)}px)`;
+      g.dx = dx; g.dy = dy;
+    }, { passive:true });
+    const end = ()=>{
+      if (!g || !g.dir){ g = null; return; }
+      const { dx = 0, dy = 0, view, i } = g, fast = Math.abs(dx) / Math.max(1, Date.now() - g.t) > .5;
+      view.style.transition = 'transform .18s ease'; view.style.transform = '';
+      setTimeout(()=>{ view.style.transition = ''; }, 200);
+      const j = i + (dx < 0 ? 1 : -1);
+      if ((Math.abs(dx) >= MIN || (fast && Math.abs(dx) > 40)) && Math.abs(dx) > 2*Math.abs(dy) && j >= 0 && j < TABS.length){
+        goto(TABS[j]);
+        const nv = document.getElementById(TABS[j]); nv.classList.remove('swl','swr'); void nv.offsetWidth; nv.classList.add(dx < 0 ? 'swl' : 'swr');
+        setTimeout(()=>nv.classList.remove('swl','swr'), 260);
+      }
+      g = null;
+    };
+    document.addEventListener('touchend', end, { passive:true });
+    document.addEventListener('touchcancel', ()=>{ if (g && g.view){ g.view.style.transform = ''; } g = null; }, { passive:true });
+  })();
 
   /* ========== Sauvegarde ========== */
   /* ----- Sauvegardes chiffrées (quand le code d'accès est activé) -----
