@@ -850,9 +850,16 @@
   .sug small{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
   .sug:active{background:var(--soft)}
   .clrw{position:relative}
+  /* glisser entre onglets : rien ne doit jamais dépasser sur le côté (sinon, sur Android, la page se décale et la barre du bas disparaît) */
+  /* listes en grille : une colonne qui ne peut pas s'élargir au-delà de l'écran (un libellé long passe en « … ») */
+  .fixl.list,.envs,.bks{grid-template-columns:minmax(0,1fr)}
+  .fixl .op,.envs > *,.bks > *{min-width:0}
+  html,body{overflow-x:hidden}
+  @supports (overflow:clip){ html,body{overflow-x:clip} }
+  .view{touch-action:pan-y pinch-zoom}
   .view.swl{animation:swl .24s ease} .view.swr{animation:swr .24s ease}
-  @keyframes swl{from{transform:translateX(36px);opacity:.35}to{transform:none;opacity:1}}
-  @keyframes swr{from{transform:translateX(-36px);opacity:.35}to{transform:none;opacity:1}}
+  @keyframes swl{from{transform:translateX(24px);opacity:.35}to{transform:none;opacity:1}}
+  @keyframes swr{from{transform:translateX(-24px);opacity:.35}to{transform:none;opacity:1}}
   @media (prefers-reduced-motion: reduce){ .view.swl,.view.swr{animation:none} }
   .money-wrap.mclr::after{display:none}
   .money-wrap.mclr input.money{padding-left:52px;padding-right:52px}
@@ -3347,7 +3354,8 @@
         if (Math.abs(dx) > 14 && Math.abs(dx) > 2*Math.abs(dy)) g.dir = 1; else return;
       }
       const edge = (dx > 0 && g.i === 0) || (dx < 0 && g.i === TABS.length-1);         // premier / dernier onglet : léger rebond
-      g.view.style.transition = 'none'; g.view.style.transform = `translateX(${dx * (edge ? .12 : .35)}px)`;
+      const off = Math.max(-40, Math.min(40, dx * (edge ? .12 : .3)));     // borné : la page ne déborde jamais
+      g.view.style.transition = 'none'; g.view.style.transform = `translateX(${off}px)`;
       g.dx = dx; g.dy = dy;
     }, { passive:true });
     const end = ()=>{
@@ -3357,7 +3365,7 @@
       setTimeout(()=>{ view.style.transition = ''; }, 200);
       const j = i + (dx < 0 ? 1 : -1);
       if ((Math.abs(dx) >= MIN || (fast && Math.abs(dx) > 40)) && Math.abs(dx) > 2*Math.abs(dy) && j >= 0 && j < TABS.length){
-        goto(TABS[j]);
+        goto(TABS[j]); window.scrollTo(0, 0); document.documentElement.scrollLeft = 0; document.body.scrollLeft = 0;
         const nv = document.getElementById(TABS[j]); nv.classList.remove('swl','swr'); void nv.offsetWidth; nv.classList.add(dx < 0 ? 'swl' : 'swr');
         setTimeout(()=>nv.classList.remove('swl','swr'), 260);
       }
