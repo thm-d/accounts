@@ -302,6 +302,21 @@
   .addbtn{width:38px;height:38px;padding:0;justify-content:center;border-radius:10px}
   .addbtn svg{width:20px;height:20px}
 
+  /* ===== Faire le point avec ma banque ===== */
+  .ptbox{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 14px;margin-top:2px}
+  .ptbox div{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;color:var(--muted);padding:5px 0}.ptbox b{color:var(--ink);font-weight:800;white-space:nowrap}
+  .ptbox .e{border-top:1px solid var(--line);margin-top:4px;padding-top:9px;font-size:15.5px;font-weight:800;color:var(--ink)}.ptbox .e b.neg{color:var(--out)}.ptbox .e b.pos{color:var(--in)}
+  .ptc{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-top:10px}
+  .ptc .lv{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:3px 8px;margin-bottom:7px}
+  .ptc .l3{color:#12805a;background:#dcf5ea}.ptc .l2{color:#a8620a;background:#fdf0d8}.ptc .l1{color:var(--muted);background:var(--soft)}
+  html.dark .ptc .l3{color:#6be0b2;background:#143a2d}html.dark .ptc .l2{color:#f3bf6b;background:#3d2e14}
+  .ptc h4{margin:0 0 3px;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}.ptc p{margin:0;font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.4}
+  .ptc ul{list-style:none;margin:6px 0 0;padding:0}.ptc li{display:flex;gap:8px;font-size:13px;font-weight:600;color:var(--ink2);padding:3px 0}.ptc li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptc li b{white-space:nowrap}
+  .ptc button{margin-top:10px;width:100%;border:none;border-radius:9px;padding:11px;font:inherit;font-size:14.5px;font-weight:800;background:var(--violet-soft);color:var(--violet)}
+  .ptc button.m{background:var(--violet);color:#fff}
+  .ptdone{display:flex;align-items:center;gap:8px;background:var(--in-soft);color:var(--in);border-radius:9px;padding:9px 12px;font-size:13.5px;font-weight:700;margin-bottom:10px}.ptdone span{flex:1;min-width:0}.ptdone button{border:none;background:none;font:inherit;font-weight:800;color:inherit;text-decoration:underline;padding:2px}
+  .ptok{text-align:center;padding:12px 6px 6px}.ptok i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--in-soft);color:var(--in);margin:0 auto 12px}.ptok b{display:block;font-size:18px;font-weight:800;color:var(--ink)}.ptok p{font-size:14px;font-weight:600;color:var(--muted);margin:5px 0 4px;line-height:1.4}
+
   /* ===== Fenêtre centrée + arrondis plus discrets ===== */
   :root{--r:8px}
   .modal{align-items:center;padding:16px}
@@ -1432,7 +1447,7 @@
     <div id="markSum"></div>
     <div class="listhead">
       <button class="addbtn" id="fab" aria-label="Ajouter une dépense ou une rentrée"><span data-i="plus"></span></button>
-      <div class="lh-right"><button class="srbtn" id="calcOpen" aria-label="Calculette"><span data-i="calc"></span></button><button class="srbtn" id="srOpen" aria-label="Rechercher une ligne"><span data-i="search"></span></button><button class="infobtn" id="infoBtn" aria-label="Que veulent dire les ronds ?">?</button></div>
+      <div class="lh-right"><button class="srbtn" id="ptOpen" aria-label="Faire le point avec ma banque"><span data-i="wand"></span></button><button class="srbtn" id="calcOpen" aria-label="Calculette"><span data-i="calc"></span></button><button class="srbtn" id="srOpen" aria-label="Rechercher une ligne"><span data-i="search"></span></button><button class="infobtn" id="infoBtn" aria-label="Que veulent dire les ronds ?">?</button></div>
     </div>
     <div class="srbar" id="srBar" hidden>
       <span class="sri" data-i="search"></span>
@@ -1508,6 +1523,7 @@
     <details class="hq"><summary><span class="hqi">👉</span><span class="hqt">Changer d’onglet en glissant le doigt</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>En plus des boutons en bas de l’écran, vous pouvez passer d’un onglet à l’autre en <b>faisant glisser le doigt</b> sur le côté : vers la <b>gauche</b> pour l’onglet suivant (Accueil → Budgets → Réserves → Fixes → Réglages), vers la <b>droite</b> pour revenir.</p><ul class="hlist"><li>Commencez le geste <b>un peu à l’intérieur de l’écran</b>, pas tout au bord : au bord, c’est le téléphone qui réagit (retour en arrière).</li><li>Le geste doit être bien <b>horizontal</b> : en faisant défiler la liste de haut en bas, l’onglet ne change pas.</li><li>Il ne marche pas quand une fenêtre est ouverte (ajout, calculette…), sur l’analyse, ni pendant « Choisir plusieurs lignes ».</li></ul></div></details>
     <details class="hq"><summary><span class="hqi">👆</span><span class="hqt">Le petit menu d’une ligne (rester appuyé)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p><b>Restez appuyé</b> une demi-seconde sur une ligne de la liste : le reste de l’écran s’assombrit et un petit menu s’ouvre.</p><figure class="hshot"><div class="hsc"><div class="hxlpm"><span>✏️ Modifier</span><span>📄 Dupliquer</span><span>📄 Dupliquer à aujourd’hui</span><span>☑️ Sélectionner plusieurs</span><span class="r">🗑 Supprimer</span></div></div></figure><ul class="hlist"><li><b>Modifier</b> : ouvre la fenêtre de la ligne, comme quand on la touche.</li><li><b>Dupliquer</b> : ajoute tout de suite une copie identique de la ligne (même montant, même date, même rond, même catégorie…). Elle apparaît dans la liste, un court instant surlignée.</li><li><b>Dupliquer à aujourd’hui</b> : même chose, mais la copie est datée d’aujourd’hui, avec un rond vide (pas encore passée à la banque). Pour changer le libellé, touchez la <b>petite croix</b> à droite du champ « C’est quoi ? » : il se vide d’un coup et vous pouvez écrire le nouveau. Pratique pour un achat qui revient souvent (boulangerie, pharmacie…).</li><li>Pour changer quelque chose sur la copie, touchez-la ensuite comme d’habitude.</li><li><b>Sélectionner plusieurs</b> : voir « Choisir plusieurs lignes d’un coup ».</li><li><b>Supprimer</b> : l’application demande confirmation avant d’effacer.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b>Touchez à côté du menu pour le fermer sans rien faire. Si vous bougez le doigt pendant l’appui (pour faire défiler), le menu ne s’ouvre pas. Toucher simplement une ligne ouvre toujours sa fenêtre, comme avant.</div></div></details>
     <details class="hq"><summary><span class="hqi">☑️</span><span class="hqt">Choisir plusieurs lignes d’un coup</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><ol class="hsteps"><li>Restez appuyé sur une ligne, puis touchez <b>Sélectionner plusieurs</b>. Cette ligne est déjà cochée.</li><li>Touchez les autres lignes pour les <b>cocher</b> ou les décocher. Une case violette apparaît à gauche de chaque ligne, et le reste de l’écran s’efface pour qu’on la repère. Les lignes cochées s’éclairent ; leurs petits ronds restent visibles, pour voir tout de suite l’effet de « Passées ».</li><li>En bas, un bloc violet montre le <b>nombre de lignes et leur total</b>, et deux boutons.</li></ol><figure class="hshot"><div class="hsc"><div class="hxsel"><b>3 lignes · −87,60 €</b><u>Tout cocher</u><div><span>✓ Passées</span><span class="r">🗑 Supprimer</span></div></div></div></figure><ul class="hlist"><li><b>Passées</b> : met la coche verte (vue sur la banque) sur toutes les lignes choisies. Si elles l’ont déjà toutes, le bouton devient <b>Pas passées</b> et enlève la coche.</li><li><b>Supprimer</b> : efface les lignes choisies, après confirmation.</li><li><b>Tout cocher</b> : coche toutes les lignes du mois affiché (ou seulement les résultats, pendant une recherche). Il devient ensuite « Tout décocher ».</li><li>La <b>croix</b> en haut à droite du bloc ferme la sélection.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>Vous voulez savoir combien ont coûté vos trois passages à la pharmacie : cochez-les, le total s’affiche dans le bloc violet, puis touchez la croix. Rien n’a été modifié.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Pendant la sélection, les onglets du bas sont cachés et toucher une ligne la coche au lieu de l’ouvrir. Après « Passées », les lignes restent cochées : vous pouvez enchaîner.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🪄</span><span class="hqt">Faire le point avec ma banque</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le montant de l’application n’est pas le même que celui de la banque ? Sur l’accueil, touchez la <b>baguette magique</b>, à gauche de la calculette.</p><ol class="hsteps"><li>Tapez le solde affiché par votre banque <b>aujourd’hui</b> (pas le solde « à venir »).</li><li>Touchez <b>Comparer</b>. Si les deux montants sont pareils, l’application affiche « <b>Tout est juste</b> ».</li><li>Sinon, elle montre l’<b>écart</b> et jusqu’à 3 pistes, de la plus probable à la moins probable : <b>Très probable</b>, <b>Possible</b> ou <b>À vérifier</b>.</li><li>Vérifiez sur votre relevé, puis touchez le bouton de la bonne piste. L’application compare de nouveau toute seule.</li></ol><p>Elle cherche par exemple une ligne oubliée à cocher, une ligne cochée trop tôt, une dépense notée deux fois, des chiffres inversés, ou une charge fixe qui a changé de montant.</p><div class="hbox hauto"><b class="ht">Bon à savoir</b><b>Rien ne change sans votre accord</b>, et le lien « Annuler » revient en arrière juste après un changement. L’application ne peut pas deviner une dépense que vous n’avez jamais notée : elle vous donne le montant à chercher sur le relevé. S’il y a plusieurs erreurs à la fois, elle peut ne pas les trouver.</div></div></details>
     <details class="hq"><summary><span class="hqi">🧮</span><span class="hqt">La calculette</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Pour un petit calcul sans quitter l’application : sur l’accueil, touchez la <b>calculette</b>, à gauche de la loupe, au-dessus de la liste.</p><ul class="hlist"><li>Tapez votre calcul avec <b>+ − × ÷</b>. Le résultat s’affiche en grand au fur et à mesure ; <b>=</b> le garde pour continuer à calculer avec.</li><li><b>C</b> efface tout, la touche <b>⌫</b> efface le dernier chiffre.</li><li>Le <b>%</b> marche comme sur une calculette de poche : <b>50 + 10 %</b> donne 55, <b>50 − 20 %</b> donne 40, <b>50 × 10 %</b> donne 5.</li><li>Les multiplications et divisions passent avant les additions : <b>2 + 3 × 4</b> donne 14.</li></ul><div class="hbox hex"><b class="ht">Exemple</b>3 baguettes à 1,20 € et un croissant à 1,10 € : tapez <b>3 × 1,2 + 1,1</b> → <b>4,7</b>.</div><div class="hbox htip"><b class="ht">Bon à savoir</b>La calculette ne note rien dans vos comptes. Pour revenir à la liste, touchez la <b>petite croix</b> en haut à droite (ou à côté de la calculette).</div></div></details>
     <details class="hq"><summary><span class="hqi">🧾</span><span class="hqt">Le moyen de paiement, le commentaire</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Dans la fenêtre d'une dépense, la carte <b>Détails</b> permet de choisir <b>comment vous avez payé</b> (Carte, Chèque, Virement, Espèces, Prélevé). Il s'affiche à droite de la ligne.</p><figure class="hshot"><div class="hsc"><div class="hxl "><span class="hxst ok">✓</span><span class="hxb"><span class="hxr"><b>Boulangerie</b><em class="">−4,50 €</em></span><span class="hxr"><small>lun. 7 déc. <span class="hxcm">💬</span></small><span class="hxp">💳 Carte</span></span></span></div><div class="hxl "><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Fleuriste</b><em class="">−18,90 €</em></span><span class="hxr"><small>lun. 7 déc.</small><span class="hxp"><span class="hxpe">💳</span></span></span></span></div></div></figure><ul class="hlist"><li><b>Raccourci</b> : touchez directement l'étiquette du moyen de paiement sur la ligne (ou le petit cadre pointillé s'il n'y en a pas) pour le choisir sans ouvrir la dépense.</li><li>Le <b>commentaire</b> (en bas de la fenêtre) sert à noter un détail, ex. « cadeau pour Julie, à rembourser ». Une petite bulle 💬 apparaît sur la ligne. On peut le retrouver avec la recherche.</li></ul></div></details>
     <details class="hq"><summary><span class="hqi">👛</span><span class="hqt">Plusieurs comptes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le nom du compte, en haut de l'accueil (avec une petite flèche), ouvre la liste de vos comptes : touchez-en un pour <b>changer de compte</b>, le crayon pour le <b>renommer ou changer sa couleur</b>, ou « Ajouter un compte ».</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Chaque compte a <b>ses propres</b> lignes, budgets, charges fixes et réserves, et peut avoir sa <b>couleur de fond</b> pour ne pas les confondre (crayon du compte → « Couleur du compte »). Un nouveau compte n’a <b>pas de couleur</b> au départ : fond gris clair, et un petit cercle en pointillés à côté de son nom ; choisissez-en une quand vous voulez. Le montant affiché à côté de chaque compte est celui « Sur mon compte » de la carte violette.</div></div></details>
@@ -1645,6 +1661,7 @@
     copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
     dot:'<circle cx="12" cy="12" r="6"/>',
     boxes:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    wand:'<path d="M4 20L14.5 9.5M12.5 7.5l4 4"/><path d="M18 2.5v4M16 4.5h4M8 3.5v3M6.5 5h3M20 14v3M18.5 15.5h3"/>',
     calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>',
     down:'<path d="M6 9l6 6 6-6"/>', up:'<path d="M6 15l6-6 6 6"/>',
     refresh:'<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>',
@@ -2262,7 +2279,9 @@
 
   /* ========== Fenêtre ========== */
   const modal = document.getElementById('modal'), sheet = document.getElementById('sheet');
-  const close = () => modal.classList.remove('open');
+  // ptBack : solde de la banque en cours de comparaison (« Faire le point ») ; en fermant la ligne ouverte depuis les pistes, on y revient
+  let ptBack = null;
+  const close = () => { modal.classList.remove('open'); if (ptBack !== null){ const b = ptBack; ptBack = null; setTimeout(()=>{ if (!document.documentElement.classList.contains('locked') && !modal.classList.contains('open')) pointResult(b); }, 60); } };
   let modalLocked = false;   // fenêtre obligatoire (nouveau code après « code oublié ») : on ne peut pas la fermer
   modal.addEventListener('click', e=>{ if (e.target===modal && !modalLocked) close(); });
   const $ = s => sheet.querySelector(s);
@@ -3148,6 +3167,128 @@
   document.getElementById('selMk').onclick = ()=>{ const list = selOps().filter(o=>!o.res); const cur = list.length && list.every(o=>o.mark===list[0].mark) ? list[0].mark : null; openMarkPick(cur, m=>{ list.forEach(o=>o.mark = m); save(); render(); }); };
   document.getElementById('selDel').onclick = ()=>{ const n = sel.size; askYes('Supprimer '+(n>1?'ces '+n+' lignes':'cette ligne')+' pour toujours ?', 'Oui, supprimer', ()=>{ A.ops = A.ops.filter(o=>!sel.has(o.id)); save(); endSel(); }); };
   document.addEventListener('keydown', e=>{ if (e.key==='Escape' && selMode) endSel(); });
+
+  /* ===== Faire le point avec ma banque ===== */
+  // solde de l'appli = la même chose que la carte violette
+  const appBank = () => (A.start ? A.start.amount : 0) + A.ops.filter(o=>o.status==='ok' && notFuture(o) && !isSw(o)).reduce((t,o)=>t+o.amount,0);
+  // cherche ce qui peut expliquer l'écart d (banque − appli, en centimes). Règles fixes, aucune modification : renvoie des pistes notées de 0 à 100.
+  function pointFind(all, d, now){
+    const R = [], day = k => { const [y,m,j] = k.split('-').map(Number); return Date.UTC(y,m-1,j)/864e5; }, age = o => day(now) - day(o.date);
+    const add = (type, ops, score, x) => R.push(Object.assign({ type, ops, score }, x));
+    const base = all.filter(o=>!isSw(o) && o.amount);
+    const pend = base.filter(o=>o.status==='note' && age(o) >= 0).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+    const ok = base.filter(o=>o.status==='ok' && notFuture(o)), recent = ok.filter(o=>!o.adjust && age(o) <= 45);
+    // 1. des lignes en attente déjà passées à la banque
+    const slow = o => (o.pay==='cheque' ? (age(o) < 5 ? 20 : 0) : age(o) < 2 ? 12 : 0);      // trop récent pour être sûrement passé
+    pend.filter(o=>o.amount===d).forEach(o=>add('tick', [o], 92 - slow(o)));
+    base.filter(o=>o.status==='note' && age(o) < 0 && notFuture(o) && o.amount===d).forEach(o=>add('tick', [o], 64, { early:true }));   // datée d'avance dans le mois
+    // … toutes celles jusqu'à une certaine date (relevé pas encore pointé depuis ce jour-là)
+    let t = 0; pend.forEach((o,i)=>{ t += o.amount; const last = i===pend.length-1 || pend[i+1].date !== o.date; if (last && i >= 1 && t===d) add('tick', pend.slice(0,i+1), 86, { upto: i < pend.length-1 ? o.date : null, all: i===pend.length-1 }); });
+    const pool = pend.slice(-40), n = pool.length, combos = { 2:[], 3:[], 4:[] };
+    for (let i=0;i<n;i++) for (let j=i+1;j<n;j++){ const s2 = pool[i].amount+pool[j].amount; if (s2===d) combos[2].push([i,j]);
+      for (let k=j+1;k<n;k++){ const s3 = s2+pool[k].amount; if (s3===d) combos[3].push([i,j,k]);
+        if (n <= 25) for (let l=k+1;l<n;l++) if (s3+pool[l].amount===d) combos[4].push([i,j,k,l]); } }
+    [[2, n<=6 ? 82 : 72], [3, n<=6 ? 70 : 52], [4, n<=6 ? 60 : 40]].forEach(([q,sc])=>combos[q].slice(0,3).forEach(c=>{ const ops = c.map(i=>pool[i]); add('tick', ops, sc - 8*(combos[q].length-1) - Math.max(...ops.map(slow))/2); }));
+    // 2. cochée alors que sa date est dans un mois à venir : elle ne compte pas encore
+    base.filter(o=>o.status==='ok' && !notFuture(o) && o.amount===d).forEach(o=>add('date', [o], 84));
+    // 3. notée deux fois
+    const dup = new Set();
+    recent.filter(o=>o.amount===-d).forEach(o=>{ const o2 = ok.find(x=>x!==o && x.amount===o.amount && Math.abs(day(x.date)-day(o.date)) <= 3 && norm(x.label).trim()===norm(o.label).trim()); if (o2 && !dup.has(o2)){ dup.add(o); add('dup', [o], 85); } if (o2) dup.add(o); });
+    // 4. cochée trop tôt
+    recent.filter(o=>o.amount===-d && !dup.has(o)).forEach(o=>{ const a = age(o), chq = o.pay==='cheque'; if (a <= 12 || (chq && a <= 40)) add('untick', [o], a < 0 ? 80 : chq ? 70 : a <= 3 ? 72 : a <= 6 ? 58 : 44); });
+    // 5. mise de côté alors qu'elle est passée
+    base.filter(o=>o.status==='off' && o.amount===d && age(o) >= 0 && age(o) <= 60).forEach(o=>add('tick', [o], 66, { off:true }));
+    // 6. dépense notée en rentrée, ou l'inverse
+    recent.filter(o=>-2*o.amount===d).forEach(o=>add('edit', [o], 74, { real:-o.amount, why:'sign' }));
+    // 7. faute de frappe sur une ligne cochée : si le vrai montant était v, le compte serait bon
+    recent.forEach(o=>{ const v = o.amount + d; if (!v || Math.sign(v) !== Math.sign(o.amount) || o.res) return;
+      const p = String(Math.abs(o.amount)), q = String(Math.abs(v));
+      if (Math.abs(v)===10*Math.abs(o.amount) || 10*Math.abs(v)===Math.abs(o.amount) || Math.abs(v)===100*Math.abs(o.amount) || 100*Math.abs(v)===Math.abs(o.amount)) return add('edit', [o], 68, { real:v, why:'zero' });
+      if (p.length===q.length) for (let i=0;i<p.length-1;i++) if (p[i]!==p[i+1] && p.slice(0,i)+p[i+1]+p[i]+p.slice(i+2)===q) return add('edit', [o], 60 - Math.min(20, age(o)/2), { real:v, why:'swap' });
+    });
+    { const c = recent.filter(o=>o.amount % 100===0 && !o.fixedId && !o.res && Math.sign(d)===Math.sign(o.amount)); if (Math.abs(d) < 100 && c.length===1) add('edit', [c[0]], 46, { real:c[0].amount+d, why:'cents' }); }
+    // 8. en attente, mais passée avec un montant un peu différent
+    { const c = pend.filter(o=>o.amount!==d && Math.sign(o.amount)===Math.sign(d) && !o.res).map(o=>({ o, r:Math.abs(o.amount-d)/Math.abs(o.amount) })).filter(x=>x.r <= (x.o.fixedId ? .15 : .03)).sort((a,b)=>a.r-b.r)[0]; if (c) add('fix', [c.o], c.o.fixedId ? 68 : 54, { real:d }); }
+    // 9. charge fixe cochée dont le montant a changé
+    { const c = ok.filter(o=>o.fixedId && age(o) <= 45 && age(o) >= 0 && Math.abs(d) <= .12*Math.abs(o.amount)); if (c.length===1) add('edit', c, Math.abs(d) <= .03*Math.abs(c[0].amount) ? 52 : 40, { real:c[0].amount+d, why:'fixe' }); else if (c.length > 1) add('list', c.sort((a,b)=>a.date<b.date?1:-1).slice(0,4), 34); }
+    // 10. une ligne à cocher et une autre cochée trop tôt
+    pend.forEach(a=>ok.forEach(b=>{ if (age(b) >= 0 && age(b) <= 4 && !b.adjust && a.amount-b.amount===d) add('swap', [a,b], 38 - age(b)); }));
+    // les meilleures d'abord ; pas deux pistes sur les mêmes lignes ; deux « très probables » se neutralisent
+    R.sort((a,b)=>b.score-a.score);
+    const seen = new Set(), out = [], sure = R.length && R[0].score >= 78;
+    for (const r of R){ if (sure && (r.type==='list' || r.why==='fixe')) continue;   // inutile de brouiller une piste très probable
+      const key = r.ops.map(o=>o.id).sort().join(); if (seen.has(key)) continue; seen.add(key); out.push(r); if (out.length===3) break; }
+    out.forEach(r=>r.lv = r.score >= 78 ? 3 : r.score >= 50 ? 2 : 1);
+    if (out.filter(r=>r.lv===3).length > 1 && out[0].score - out[1].score < 5) out.forEach(r=>{ if (r.lv===3) r.lv = 2; });
+    return out;
+  }
+  let ptUndo = null;   // dernière correction faite depuis les pistes, pour « Annuler »
+  const ptHead = '<div class="shead"><h3>Faire le point avec ma banque</h3></div>';
+  function openPoint(){
+    ptUndo = null; let neg = appBank() < 0;
+    show(`${ptHead}
+      <div class="accline">Compte : <b>${esc(A.name)}</b></div>
+      <div class="f"><label for="iAmt">Quel est le solde affiché par votre banque ?</label><div class="money-wrap"><input id="iAmt" class="money" inputmode="decimal" placeholder="0" autocomplete="off"></div></div>
+      <p class="accline">Prenez le solde <b>d’aujourd’hui</b>, pas le solde « à venir ». Rien ne sera changé sans votre accord.</p>
+      <div class="f"><div class="toggle">Mon compte est à découvert<button class="sw ${neg?'on':''}" id="neg" aria-label="À découvert"></button></div></div>
+      <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Comparer</button></div>`);
+    addMoneyClear($('#iAmt'));
+    $('#iAmt').addEventListener('input', ()=>{ if (/^\s*[-\u2212]/.test($('#iAmt').value) && !neg){ neg = true; $('#neg').classList.add('on'); } });
+    $('#neg').onclick = ()=>{ neg = !neg; $('#neg').classList.toggle('on', neg); };
+    $('#cancel').onclick = close;
+    setTimeout(()=>{ const el = $('#iAmt'); if (el) el.focus(); }, 150);
+    $('#ok').onclick = ()=>{ const v = parseMoney($('#iAmt').value, true); if (v===null) return fieldErr('#iAmt','Indiquez le solde affiché par votre banque, par exemple 1 250,40.'); pointResult(neg ? -v : v); };
+  }
+  function pointResult(bank){
+    const app = appBank(), d = bank - app;
+    const sg = v => (v<0 ? '−' : '+')+fmt(Math.abs(v)), sold = v => (v<0 ? '−' : '')+fmt(Math.abs(v));
+    const done = ptUndo ? `<div class="ptdone">${icon('check',15,3)}<span>${ptUndo.txt}</span><button type="button" id="ptUndo">Annuler</button></div>` : '';
+    const wire = ()=>{ $('#ok').onclick = close; if ($('#ptUndo')) $('#ptUndo').onclick = ()=>{ const u = ptUndo; ptUndo = null; u.back(); save(); render(); pointResult(bank); }; };
+    if (!d){
+      show(`${ptHead}${done}<div class="ptok"><i>${icon('check',30,3)}</i><b>Tout est juste</b><p>L’application et la banque sont d’accord : ${sold(bank)}.</p></div><div class="row2"><button class="btn-main" id="ok" style="grid-column:1/-1;flex:1">Fermer</button></div>`);
+      return wire();
+    }
+    const H = pointFind(A.ops, d, today()), when = o => 'le '+dateFr(o.date).replace(/^\S+ /,''), LV = ['','À vérifier','Possible','Très probable'];
+    const list = r => `<ul>${r.ops.slice(0,6).map(o=>`<li><span>${esc(o.label)} · ${dateFr(o.date).replace(/^\S+ /,'')}</span><b>${sg(o.amount)}</b></li>`).join('')}${r.ops.length>6?`<li><span>et ${r.ops.length-6} autres</span></li>`:''}</ul>`;
+    const card = r => {
+      const o = r.ops[0], n = r.ops.length, one = `${esc(o.label)} · ${sg(o.amount)}`;
+      if (r.type==='tick' && n===1) return [one, r.off ? `Datée du ${dateFr(o.date).replace(/^\S+ /,'')} et mise de côté (croix grise). Elle fait exactement l’écart : elle est peut-être passée quand même.` : r.early ? `Pas encore cochée. Elle est datée du ${dateFr(o.date).replace(/^\S+ /,'')}, mais elle est peut-être passée plus tôt : elle fait exactement l’écart.` : `Notée ${when(o)} et pas encore cochée. Elle fait exactement l’écart.`, 'C’est ça, cocher cette ligne'];
+      if (r.type==='tick') return [r.all ? `Vos ${n} lignes en attente` : r.upto ? `Vos ${n} lignes en attente jusqu’au ${dateFr(r.upto).replace(/^\S+ /,'')}` : `${n} lignes en attente`, `Ensemble, elles font exactement l’écart.${list(r)}`, `Cocher ces ${n} lignes`];
+      if (r.type==='date') return [one, `Elle est cochée, mais sa date est dans un mois à venir (${dateFr(o.date)}) : elle ne compte pas encore. Vérifiez la date.`, 'Ouvrir la ligne'];
+      if (r.type==='dup') return [one, `Elle est notée deux fois à quelques jours d’écart, avec le même montant. Une seule est peut-être passée.`, 'Mettre celle-ci de côté'];
+      if (r.type==='untick') return [one, o.date > today() ? `Elle est cochée, mais sa date (${dateFr(o.date).replace(/^\S+ /,'')}) n’est pas encore arrivée. Elle n’est sans doute pas passée sur la banque.` : `Elle est cochée, ${when(o)}, mais elle n’est peut-être pas encore passée sur la banque.`, 'Décocher cette ligne'];
+      if (r.type==='swap') return ['Une ligne à cocher, une à décocher', `« ${esc(o.label)} » serait passée, et « ${esc(r.ops[1].label)} » pas encore.${list(r)}`, 'Faire ces 2 changements'];
+      if (r.type==='fix') return [one, `Pas encore cochée. Elle est peut-être passée pour <b>${sg(r.real)}</b> au lieu de ${sg(o.amount)}.`, `Corriger à ${fmt(Math.abs(r.real))} et cocher`];
+      if (r.type==='list') return ['Une charge fixe a peut-être changé', `Comparez le montant de ces lignes avec votre relevé : l’une d’elles a pu varier de ${fmt(Math.abs(d))}.${list(r)}`, ''];
+      const w = { sign:`C’est peut-être une ${o.amount<0?'rentrée':'dépense'} notée en ${o.amount<0?'dépense':'rentrée'}.`, zero:`Il y a peut-être un zéro ou une virgule mal placée : avec ${fmt(Math.abs(r.real))}, le compte serait bon.`, swap:`Deux chiffres sont peut-être inversés : avec ${fmt(Math.abs(r.real))}, le compte serait bon.`, cents:`Les centimes ont peut-être été oubliés : avec ${fmt(Math.abs(r.real))}, le compte serait bon.`, fixe:`Cette charge fixe a peut-être changé de montant : avec ${fmt(Math.abs(r.real))}, le compte serait bon.` }[r.why];
+      return [one, w, 'Ouvrir la ligne'];
+    };
+    const lost = d < 0 ? 'dépense' : 'rentrée';
+    show(`${ptHead}${done}
+      <div class="ptbox"><div><span>Votre banque</span><b>${sold(bank)}</b></div><div><span>L’application</span><b>${sold(app)}</b></div><div class="e"><span>Écart</span><b class="${d<0?'neg':'pos'}">${sg(d)}</b></div></div>
+      ${H.map((r,i)=>{ const [t,p,b] = card(r); return `<div class="ptc"><span class="lv l${r.lv}">${LV[r.lv]}</span><h4>${t}</h4><p>${p}</p>${b?`<button type="button" class="${i===0 && r.lv===3?'m':''}" data-pt="${i}">${b}</button>`:''}</div>`; }).join('')}
+      <div class="ptc"><h4>${H.length ? 'Ce n’est rien de tout ça ?' : 'Je n’ai pas trouvé d’explication dans vos lignes'}</h4><p>Cherchez sur votre relevé une ${lost} de <b>${fmt(Math.abs(d))}</b> que vous n’auriez pas notée${d<0 && d>=-3000 ? ' (des frais bancaires, par exemple)' : ''}. Il peut aussi y avoir plusieurs oublis à la fois.</p><button type="button" id="ptAdd">Ajouter une ${lost} de ${fmt(Math.abs(d))}</button></div>
+      <div class="row2"><button class="btn-main" id="ok" style="grid-column:1/-1;flex:1">Fermer</button></div>`);
+    wire();
+    const open = o => { ptUndo = null; ptBack = bank; openOp(o); };
+    $('#ptAdd').onclick = ()=>{ ptUndo = null; ptBack = bank; openOp({ label:'', amount:d, _amt:Math.abs(d), date:today(), status:'ok', pay:'' }, null, 'sugg'); };
+    sheet.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{
+      const r = H[+b.dataset.pt], o = r.ops[0]; if (r.type==='edit' || r.type==='date') return open(o);
+      const old = r.ops.map(x=>[x, x.status, x.amount]), n = r.ops.length;
+      if (r.type==='fix'){
+        // une ligne rangée à plusieurs endroits ne peut pas être corrigée toute seule : on l'ouvre
+        if (o.envSplit || o.fromRes || (o.cat && o.cat.length > 1)) return open(o);
+        o.amount = r.real; o.status = 'ok';
+      } else if (r.type==='tick') r.ops.forEach(x=>x.status='ok');
+      else if (r.type==='untick') o.status = 'note';
+      else if (r.type==='dup') o.status = 'off';
+      else if (r.type==='swap'){ o.status = 'ok'; r.ops[1].status = 'note'; }
+      ptUndo = { txt: r.type==='tick' ? (n>1 ? n+' lignes cochées' : `« ${esc(o.label)} » cochée`) : r.type==='untick' ? `« ${esc(o.label)} » décochée` : r.type==='dup' ? `« ${esc(o.label)} » mise de côté` : r.type==='fix' ? `« ${esc(o.label)} » corrigée et cochée` : '2 lignes changées',
+        back: ()=>old.forEach(([x,st,am])=>{ x.status = st; x.amount = am; }) };
+      save(); render(); pointResult(bank);
+    });
+  }
+  document.getElementById('ptOpen').onclick = openPoint;
 
   /* ===== Calculette ===== */
   function calcEval(exp){
