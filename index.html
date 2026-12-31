@@ -2341,6 +2341,9 @@
     b.addEventListener('pointerdown', e=>e.preventDefault());
     b.addEventListener('click', ()=>{ inp.value = ''; inp.dispatchEvent(new Event('input', {bubbles:true})); upd(); inp.focus(); });
     inp.addEventListener('input', upd); inp.addEventListener('focus', upd);
+    // montant rempli par l'appli elle-même (versement sur le livret…) : le « € » et la croix suivent aussi
+    const pv = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    Object.defineProperty(inp, 'value', { configurable:true, get(){ return pv.get.call(this); }, set(v){ pv.set.call(this, v); upd(); } });
     requestAnimationFrame(upd); if (document.fonts) document.fonts.ready.then(upd);
   }
   function show(html){
