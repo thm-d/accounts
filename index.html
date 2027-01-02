@@ -1008,6 +1008,15 @@
   .dvr.ex{background:var(--violet-soft)}.dvr.ex .to{color:var(--violet);font-weight:800}
   .dvr .go{flex:none;display:flex;color:var(--muted)}.dvr .go svg{display:block}
   .row2 .btn-main:disabled{opacity:.4}
+  /* supprimer une réserve */
+  .rdh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--violet-soft);border-radius:10px;padding:12px 14px;font-size:15px;font-weight:700;color:var(--violet);margin:4px 0 14px}.rdh b{font-size:18px;font-weight:800;white-space:nowrap}
+  .rdl{font-size:15px;font-weight:800;color:var(--ink);margin:0 2px 8px}.rdb{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+  .rdr{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border:none;border-top:1px solid var(--line);background:none;font:inherit;text-align:left;color:var(--ink)}.rdr:first-child{border-top:none}
+  .rdr .e{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:18px;flex:none}.rdr .n{flex:1;min-width:0}
+  .rdr .n b{display:block;font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rdr .n small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+  .rdr i{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}.rdr i svg{display:block}
+  .rdr.on{background:var(--violet-soft)}.rdr.on .n small{color:var(--violet);font-weight:800}.rdr.on i{background:#5b4bf5;border-color:#5b4bf5;color:#fff}
+  .resrow.gone{color:var(--muted)}.resrow.gone .re{display:grid;place-items:center}.resrow.gone .rn{flex:1;white-space:nowrap}.resrow.gone b{font-size:15px;font-weight:700;white-space:nowrap}
   /* fenêtre « Déplacer vers » */
   .dvp{position:fixed;inset:0;z-index:120;background:rgba(21,22,43,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:dtf .18s ease}
   .dvp .bx{width:100%;max-width:440px;max-height:88vh;max-height:calc(100dvh - 32px);background:var(--card);border-radius:11px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -20px rgba(21,22,43,.45);animation:pop .18s ease}
@@ -1515,7 +1524,7 @@
     <details class="hq"><summary><span class="hqi">🧩</span><span class="hqt">Choisir mes icônes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Chaque budget et chaque réserve a une petite <b>icône</b> (🛒, 🏠, 🎁…). Vous choisissez vous-même <b>lesquelles sont proposées</b> : <b>Réglages</b> → carte <b>« Mes icônes »</b> → <b>Choisir mes icônes</b>.</p><ul class="hlist"><li>Environ 70 icônes, rangées par thème (maison, factures, courses, transport, santé, loisirs, famille, fêtes, argent…).</li><li><b>Touchez</b> une icône pour la cocher (petite coche violette), touchez encore pour la retirer. Prenez-en 3 ou 30, comme vous voulez.</li><li>En haut : <b>Tout cocher</b>, <b>Tout décocher</b>, ou <b>Icônes d’origine</b> pour revenir au choix de départ.</li><li>Touchez <b>Enregistrer</b> (il faut garder au moins 1 icône).</li></ul><p>Ensuite, la fenêtre d’un budget ou d’une réserve ne propose <b>que vos icônes</b>. Il en manque une ? Touchez <b>« ＋ Plus d’icônes… »</b> sous la liste : le choix s’ouvre directement, et vous revenez à votre budget ensuite.</p><div class="hbox htip"><b class="ht">Bon à savoir</b>Retirer une icône du choix ne change rien aux budgets et réserves qui l’utilisent déjà : ils la gardent, et elle reste proposée dans leur fenêtre. Le choix vaut pour <b>tous vos comptes</b> et est gardé dans les sauvegardes.</div></div></details>
     <details class="hq"><summary><span class="hqi">🔁</span><span class="hqt">Les charges fixes</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Ce qui revient tout seul : loyer, électricité, téléphone, retraite… Onglet <b>Fixes</b> → « Ajouter une charge fixe » → à payer ou à recevoir, le nom, <b>Chaque mois</b> ou <b>Chaque année</b>, le jour (et le mois pour une annuelle), le montant.</p><p><b>Le récapitulatif en haut de l’onglet</b> fait les comptes pour vous : <b>« Reste chaque mois »</b>, c’est vos rentrées fixes (pension, salaire…) moins vos charges fixes mensuelles, avec le détail des deux juste dessous. La ligne <b>« Une fois par an »</b> donne le total des charges et rentrées annuelles (en vert si ça rapporte, en rouge si ça coûte), et ce que ça représente ramené à un mois. S’il n’y a que des charges, la carte affiche simplement « Charges fixes chaque mois ».</p><figure class="hshot"><div class="hsc"><div class="hxl fix"><span class="hxst "></span><span class="hxb"><span class="hxr"><b>Loyer</b><em class="">−650,00 €</em></span><span class="hxr"><small>ven. 1 déc.</small><span class="hxp">⬇ Prélevé</span></span></span></div></div><figcaption>Une charge fixe dans la liste : fond bleu clair</figcaption></figure><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b><ul class="hlist"><li><b>Charges mensuelles</b> : au début de chaque mois, elles s'ajoutent toutes seules dans la liste, au jour choisi, en <b>notée</b> (rond vide). Quand vous les voyez passer à la banque, cochez-les comme les autres.</li><li><b>Charges annuelles</b> (ex. la taxe foncière) : elles sont <b>déjà placées à l'avance</b> dans les mois à venir. Vous pouvez les voir en avançant les mois. Elles ne comptent dans la carte violette qu'une fois leur mois arrivé.</li><li>Si vous <b>modifiez</b> une charge fixe, la ligne du mois en cours (si elle n'est pas encore cochée) et celles des mois à venir sont mises à jour. Les mois passés ne bougent pas.</li></ul></div><div class="hbox htip"><b class="ht">Bon à savoir</b>Dans l'onglet Fixes, elles sont rangées par jour (<b>Du 1 au 31</b>) et les annuelles par date (<b>De janvier à décembre</b>). Le bouton à droite du titre inverse l'ordre.<br><br>Pour arrêter une charge : ouvrez-la → poubelle → « Oui, arrêter ». Elle ne s'ajoutera plus, l'historique reste.</div></div></details>
     <div class="hgrp">Le livret et les réserves</div>
-    <details class="hq"><summary><span class="hqi">🎄</span><span class="hqt">À quoi servent les réserves</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le livret contient de l'argent mis de côté pour plusieurs choses à la fois. Les <b>réserves</b> servent à savoir <b>combien est prévu pour quoi</b> : par exemple 100 € pour Noël, 300 € pour les impôts. Vous les trouvez dans l'onglet <b>Réserves</b>.</p><figure class="hshot"><div class="hsc"><div class="hxtot"><span>Total sur le livret</span><b>150,00 €</b><small>Prévu chaque mois<em>80,00 €</em></small></div><div class="hxres"><span>🎄</span><span><b>Noël</b><small>50 € / mois</small></span><em>100,00 €</em></div><div class="hxres"><span>✨</span><span><b>Sport</b><small>30 € / mois</small></span><em style="color:#6d5dfc">50,00 €</em></div></div></figure><ul class="hlist"><li><b>Total sur le livret</b> : l'addition de toutes les réserves. Il devrait correspondre à ce que la banque affiche pour le livret.</li><li><b>« 50 € / mois »</b> sous le nom : le montant que vous avez prévu de mettre <b>chaque mois</b> dans cette réserve (fenêtre de la réserve → « Chaque mois, je prévois »). C'est <b>un simple rappel</b> : rien n'est versé automatiquement.</li><li><b>Prévu chaque mois</b> : l'addition de ces rappels, c'est-à-dire le virement à faire chaque mois vers le livret.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Corriger une réserve</b> : touchez-la → « Corriger la réserve » → Ajouter ou Retirer un montant. Cela change la réserve <b>sans</b> ajouter de ligne sur le compte (pour rattraper un oubli, par exemple).<br><br>Chaque compte a ses propres réserves. Restez appuyée sur une réserve pour la déplacer dans la liste.</div></div></details>
+    <details class="hq"><summary><span class="hqi">🎄</span><span class="hqt">À quoi servent les réserves</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Le livret contient de l'argent mis de côté pour plusieurs choses à la fois. Les <b>réserves</b> servent à savoir <b>combien est prévu pour quoi</b> : par exemple 100 € pour Noël, 300 € pour les impôts. Vous les trouvez dans l'onglet <b>Réserves</b>.</p><figure class="hshot"><div class="hsc"><div class="hxtot"><span>Total sur le livret</span><b>150,00 €</b><small>Prévu chaque mois<em>80,00 €</em></small></div><div class="hxres"><span>🎄</span><span><b>Noël</b><small>50 € / mois</small></span><em>100,00 €</em></div><div class="hxres"><span>✨</span><span><b>Sport</b><small>30 € / mois</small></span><em style="color:#6d5dfc">50,00 €</em></div></div></figure><ul class="hlist"><li><b>Total sur le livret</b> : l'addition de toutes les réserves. Il devrait correspondre à ce que la banque affiche pour le livret.</li><li><b>« 50 € / mois »</b> sous le nom : le montant que vous avez prévu de mettre <b>chaque mois</b> dans cette réserve (fenêtre de la réserve → « Chaque mois, je prévois »). C'est <b>un simple rappel</b> : rien n'est versé automatiquement.</li><li><b>Prévu chaque mois</b> : l'addition de ces rappels, c'est-à-dire le virement à faire chaque mois vers le livret.</li></ul><div class="hbox htip"><b class="ht">Bon à savoir</b><b>Corriger une réserve</b> : touchez-la → « Corriger la réserve » → Ajouter ou Retirer un montant. Cela change la réserve <b>sans</b> ajouter de ligne sur le compte (pour rattraper un oubli, par exemple).<br><br><b>Supprimer une réserve</b> : si elle contient de l’argent ou a déjà servi, l’application demande dans quelle autre réserve le mettre. Les lignes déjà notées suivent toutes seules, et le total du livret ne change pas.<br><br>Chaque compte a ses propres réserves. Restez appuyée sur une réserve pour la déplacer dans la liste.</div></div></details>
     <details class="hq"><summary><span class="hqi">🏦</span><span class="hqt">Verser sur le livret ou en reprendre (lignes « Livret »)</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Quand vous faites un <b>virement entre votre compte et votre livret</b>, notez-le avec le choix <b>Livret</b> en haut de la fenêtre d'ajout :</p><ul class="hlist"><li><b>Vers le livret</b> : l'argent quitte le compte (ligne en rouge) et va dans les réserves que vous choisissez.</li><li><b>Depuis le livret</b> : l'argent revient sur le compte (ligne en vert) et sort des réserves choisies.</li></ul><p>Ensuite, indiquez <b>dans quelles réserves</b> va l'argent (ou d'où il vient). La phrase en dessous vérifie le compte :</p><figure class="hshot"><div class="hsc"><div class="hxsum">Réparti : <b>0,00 €</b> sur 10,00 €</div><div class="hxsum">Réparti : <b class="ok">10,00 €</b> sur 10,00 €</div></div></figure><p>« <b>Réparti : 0 € sur 10 €</b> » veut dire que, sur un virement de 10 €, vous n'avez encore rien réparti. Il faut répartir <b>exactement</b> le montant du virement : la phrase passe au <b style="color:#13946f">vert</b> quand c'est juste. Sinon, l'application refuse d'enregistrer.</p><div class="hbox hex"><b class="ht">Exemple</b>Vous virez 80 € sur le livret : 50 € pour Noël et 30 € pour le sport. + → Livret → Vers le livret → Noël <b>50</b>, Sport <b>30</b>. Le montant du virement se remplit tout seul (80 €).</div><div class="hbox htip"><b class="ht">Bon à savoir</b>On ne peut pas reprendre plus que ce que contient une réserve : l'application le signale.</div></div></details>
     <details class="hq"><summary><span class="hqi">💳</span><span class="hqt">Payer un achat avec une réserve, et l’argent « à reprendre »</span><span class="hqc" data-i="down"></span></summary><div class="hqb"><p>Parfois, vous payez à la carte depuis votre compte quelque chose qui était prévu dans une réserve (ex. les cadeaux de Noël). L'argent est encore sur le livret : il faudra le faire revenir.</p><ol class="hsteps"><li>Notez la dépense normalement, et dans <b>« Ranger dans »</b>, partie <b>PAYÉ AVEC UNE RÉSERVE</b>, touchez la réserve (ex. Noël).</li><li>Un petit encadré violet le rappelle : « Cet argent sera à reprendre du livret ».</li></ol><div class="hbox hauto"><b class="ht">Ce qui se passe tout seul</b>La réserve <b>baisse tout de suite</b>. Le montant s'ajoute à <b>« À reprendre du livret »</b> : un encadré dans l'onglet Réserves et un rappel sur l'accueil, sous la carte violette.</div><figure class="hshot"><div class="hsc"><div class="hxrec"><div><b>À reprendre du livret</b><em>110,00 €</em></div><small>Achats payés avec vos réserves. Faites un virement du livret vers votre compte, puis appuyez sur le bouton.</small><span class="hxbtn">J’ai fait le virement</span></div></div></figure><p>Quand vous avez fait le virement du livret vers le compte (sur l'appli de la banque), touchez <b>« J’ai fait le virement »</b>. Le montant est déjà rempli. Une seule ligne <b>« Retour du livret »</b> s'ajoute sur le compte, et le compteur revient à zéro.</p><div class="hbox hex"><b class="ht">Exemple</b>Vous achetez 50 € de cadeaux puis 60 € de sapin et décorations, payés avec la réserve Noël. Noël baisse de 110 €, et « À reprendre du livret » affiche 110 €. Vous faites <b>un seul virement</b> de 110 € du livret vers le compte, puis « J’ai fait le virement ».</div><div class="hbox htip"><b class="ht">Bon à savoir</b>Si vous n'avez viré qu'une partie, corrigez le montant dans la fenêtre : le reste restera « à reprendre ».<br><br>Le « Total sur le livret » compte aussi cet argent pas encore repris : il est toujours sur le livret.</div><p><b>Payer plus que ce que contient la réserve.</b> Si l’achat dépasse la réserve (par exemple 400 € avec une réserve Vacances de 250 €), l’application ne bloque pas : un <b>encadré orange</b> prévient que la réserve passera en négatif (ici −150 €), et le bouton devient <b>« Oui, enregistrer »</b>. Touchez-le une deuxième fois pour confirmer.</p><ul class="hlist"><li>Dans l’onglet Réserves, son montant s’affiche <b>en rouge</b>, avec un moins devant (ici −150 €).</li><li>Les prochains versements sur cette réserve la remettent à flot tout seuls : elle redevient normale quand elle revient à zéro ou plus.</li></ul><div class="hbox htip"><b class="ht">À savoir</b>L’argent qui manque est en fait <b>avancé par vos autres réserves</b> sur le livret (dans l’exemple, 150 € pris sur l’argent de Noël). Les autres réserves gardent leur montant affiché : tout redevient juste une fois la réserve renflouée. Si le livret ne contient pas assez en tout, la différence vient de votre compte.</div></div></details>
     <div class="hgrp">Les outils pratiques</div>
@@ -2447,6 +2456,9 @@
       if (fr) Object.entries(fr).forEach(([k,c])=>splitVals['r:'+k]=c);
     }
     const livVals = op && op.res ? Object.assign({}, op.res) : {};
+    // part d'une réserve qui n'existe plus (supprimée avant que l'appli demande où mettre l'argent) : on la garde telle quelle, sans la recompter ailleurs
+    const gone = m => { const g = {}; if (real) Object.entries(m||{}).forEach(([k,c])=>{ if (!resOf(k)) g[k] = c; }); return g; };
+    const livGone = gone(op && op.res), frGone = gone(op && op.fromRes), livGoneT = sumVals(livGone);
     // catégories (fonction en test) : un seul choix, ou une répartition par catégorie et sous-catégorie
     const CO = catsOn();
     let cParts = op && op.cat ? op.cat.map(p=>({ c:p.c, s:p.s||null, n:p.n||null, a:p.a||0 })) : [];
@@ -2499,7 +2511,7 @@
     const livDirBlock = () => `<div class="seg livdir" id="livDir"><button data-v="to" class="${dir==='to'?'on':''}">Vers le livret</button><button data-v="from" class="${dir==='from'?'on':''}">Depuis le livret</button></div>`;
     const livBlock = () => `<div class="f" id="livF"><div class="gbox"><div class="ghead"><label>Virement</label></div>
         ${livDirBlock()}
-        ${A.reserves.length ? `<div class="grp">Quelles réserves ?</div><div class="splitbox">${A.reserves.map(r=>row(r.id, r, fmtS(totals[r.id]||0)+' dispo', livVals[r.id], 'lin')).join('')}<div class="ressum" id="livSum"></div></div>`
+        ${A.reserves.length ? `<div class="grp">Quelles réserves ?</div><div class="splitbox">${A.reserves.map(r=>row(r.id, r, fmtS(totals[r.id]||0)+' dispo', livVals[r.id], 'lin')).join('')}${livGoneT ? `<div class="resrow gone"><span class="re">${icon('trash',15,2.2)}</span><span class="rn">Réserve supprimée</span><b>${fmt(livGoneT)}</b></div>` : ''}<div class="ressum" id="livSum"></div></div>`
           : `<div class="help">Créez d'abord une réserve dans l'onglet Réserves.</div>`}</div></div>`;
     show(`
       <div class="shead"><h3>${isNew ? 'Ajouter' : 'Modifier'}</h3>${isNew?'':'<button class="trash" id="delTop" aria-label="Supprimer"><span data-i="trash"></span></button>'}</div>
@@ -2545,7 +2557,7 @@
       const v = parseMoney($('#iAmt').value)||0;
       if (kind==='liv' && $('#livSum')){
         sheet.querySelectorAll('#livSum + .ferr').forEach(x=>x.remove());
-        const m = vals('lin')||{}, t = sumVals(m);
+        const m = vals('lin')||{}, t = sumVals(m) + livGoneT;
         if (!amtTyped) { $('#iAmt').value = t ? toInput(t) : ''; }
         const vv = parseMoney($('#iAmt').value)||0;
         $('#livSum').innerHTML = 'Réparti : <b class="'+(t===vv&&vv>0?'ok':'')+'">'+fmt(t)+'</b> sur '+fmt(vv);
@@ -2707,7 +2719,7 @@
     // payer avec une réserve plus que ce qu'elle contient : permis, après un encadré et un 2e appui (« Oui, enregistrer »)
     let overAck = null;
     const overWarn = fr => {
-      const over = Object.keys(fr).filter(k=>fr[k] > (totals[k]||0));
+      const over = Object.keys(fr).filter(k=>resOf(k) && fr[k] > (totals[k]||0));
       sheet.querySelectorAll('.avb').forEach(x=>x.remove());
       if (!over.length){ overAck = null; return false; }
       const key = JSON.stringify(fr); if (overAck === key) return false;
@@ -2730,10 +2742,10 @@
       if (kind==='liv'){
         if (!A.reserves.length) return fieldErr('#livDir','Créez d’abord une réserve dans l’onglet Réserves.');
         const res = vals('lin'); if (!res) return rowErr(badIn('lin'), 'Ce montant n’est pas valide, par exemple 50');
-        const t = sumVals(res);
+        const t = sumVals(res) + livGoneT;
         if (t !== v){ const ls = $('#livSum'); return fieldErr(sheet.querySelector('.lin'), t < v ? 'Il manque '+fmt(v-t)+' à répartir entre vos réserves.' : 'Vous avez réparti '+fmt(t-v)+' de trop entre vos réserves.', ls); }
         if (dir==='from'){ const over = Object.keys(res).find(k=>res[k] > (totals[k]||0)); if (over) return rowErr(sheet.querySelector('.lin[data-k="'+over+'"]'), 'La réserve « '+resOf(over).name+' » ne contient que '+fmt(totals[over]||0)+'.'); }
-        data = { label: $('#iLab').value.trim() || (dir==='to'?'Vers le livret':'Depuis le livret'), amount: dir==='to' ? -v : v, date, status, env:null, envSplit:null, fromRes:null, pay:'virement', mark:null, res, note, cat:null };
+        data = { label: $('#iLab').value.trim() || (dir==='to'?'Vers le livret':'Depuis le livret'), amount: dir==='to' ? -v : v, date, status, env:null, envSplit:null, fromRes:null, pay:'virement', mark:null, res: Object.assign(res, livGone), note, cat:null };
       } else if (kind==='in' && isReclaim){
         data = { label: $('#iLab').value.trim() || 'Rentrée', amount: v, date, status, env:null, envSplit:null, fromRes:null, res:null, pay: pay||null, mark: mark||null, note, cat:null, reclaim: v };
       } else {
@@ -2748,6 +2760,7 @@
           const t = sumVals(m); if (t > v) return showSum('rangSum');
           Object.entries(m).forEach(([k,c])=>{ const [ty,id] = k.split(':'); if (ty==='e' && envOf(id)) (envSplit=envSplit||{})[id]=c; if (!isIn && ty==='r' && resOf(id)) (fromRes=fromRes||{})[id]=c; });
           if (fromRes && overWarn(fromRes)) return;
+          if (!isIn && sumVals(frGone) && t + sumVals(frGone) <= v) fromRes = Object.assign(fromRes || {}, frGone);
         }
         data = { label: $('#iLab').value.trim() || (isIn ? 'Rentrée' : 'Dépense'), amount: isIn ? v : -v, date, status, env, envSplit, fromRes, res:null, pay: pay||null, mark: mark||null, note };
         if (CO){
@@ -2971,10 +2984,45 @@
       if (isNew) A.reserves.push(Object.assign({ id:uid() }, data)); else Object.assign(r, data);
       save(); close(); render();
     };
-    if (!isNew) confirmDel(()=>{
-      A.reserves = A.reserves.filter(x=>x!==r);
-      save(); close(); render();
-    });
+    if (!isNew){
+      // vide et jamais utilisée : simple confirmation ; sinon on demande où mettre l'argent et les lignes
+      const used = A.ops.some(o=>(o.res && r.id in o.res) || (o.fromRes && r.id in o.fromRes));
+      if (!used && !cur) confirmDel(()=>{ A.reserves = A.reserves.filter(x=>x!==r); save(); close(); render(); });
+      else { if ($('#del')) $('#del').onclick = ()=>deleteRes(r); if ($('#delTop')) $('#delTop').onclick = ()=>deleteRes(r); }
+    }
+  }
+  // supprimer une réserve : son argent et toutes ses lignes passent à une autre réserve. Le total du livret ne change jamais.
+  function deleteRes(r){
+    const T = resTotals(), cur = T[r.id] || 0, others = A.reserves.filter(x=>x!==r), sgn = v => (v<0 ? '−' : '')+fmt(Math.abs(v));
+    const lines = A.ops.filter(o=>(o.res && r.id in o.res) || (o.fromRes && r.id in o.fromRes)), n = lines.length;
+    const head = `<div class="shead"><h3>Supprimer « ${esc(r.name)} »</h3></div>`;
+    if (!others.length){
+      show(`${head}<p class="accline">C’est votre seule réserve${cur ? ' et elle contient '+sgn(cur) : ''}. Créez d’abord une autre réserve, pour que l’application sache où ${cur ? 'mettre cet argent' : 'ranger ses lignes'}.</p>
+        <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main" id="ok">Créer une réserve</button></div>`);
+      $('#cancel').onclick = ()=>openRes(r); $('#ok').onclick = ()=>openRes(); return;
+    }
+    let to = null;
+    show(`${head}
+      <div class="rdh"><span>Cette réserve contient</span><b>${sgn(cur)}</b></div>
+      <div class="rdl">${cur ? 'Où mettre cet argent ?' : 'Où ranger les lignes de cette réserve ?'}</div>
+      <div class="rdb">${others.map(x=>`<button type="button" class="rdr" data-to="${x.id}"><span class="e" style="background:${x.soft}">${x.emoji}</span><span class="n"><b>${esc(x.name)}</b><small></small></span><i></i></button>`).join('')}</div>
+      <p class="accline" style="margin-top:12px">${n ? (n>1 ? n+' lignes déjà notées seront mises à jour.' : '1 ligne déjà notée sera mise à jour.')+' ' : ''}Le total de votre livret ne change pas.</p>
+      <div class="row2"><button class="btn-cancel" id="cancel">Annuler</button><button class="btn-main danger" id="ok">Supprimer</button></div>`);
+    const paint = ()=>{
+      sheet.querySelectorAll('.rdr').forEach(b=>{ const on = b.dataset.to===to, v = T[b.dataset.to]||0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+        b.querySelector('small').textContent = on && cur ? sgn(v)+' → '+sgn(v+cur) : sgn(v); b.querySelector('i').innerHTML = on ? icon('check',14,3.4) : ''; });
+      $('#ok').disabled = !to;
+    };
+    paint();
+    sheet.querySelectorAll('.rdr').forEach(b=>b.onclick=()=>{ to = b.dataset.to; paint(); });
+    $('#cancel').onclick = ()=>openRes(r);
+    $('#ok').onclick = ()=>{
+      const dst = resOf(to); if (!dst) return;
+      const move = m => { if (m && r.id in m){ m[to] = (m[to]||0) + m[r.id]; delete m[r.id]; } };
+      lines.forEach(o=>{ move(o.res); move(o.fromRes); });
+      dst.start = (dst.start||0) + (r.start||0);
+      A.reserves = others; save(); close(); render();
+    };
   }
 
   // Solde
